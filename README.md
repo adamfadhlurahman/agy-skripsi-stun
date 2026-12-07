@@ -77,6 +77,18 @@ When building slides for **Seminar Proposal** or **Sidang Akhir**, students choo
 2. **Custom Template Clone & Upgrade (`custom_adapted`):** Drop any `.pptx`, PDF, or screenshot into `templates/custom_pptx_reference/` -> `inspect_pptx_design.py` clones exact colors, fonts, corners, and motifs while enforcing readable text sizes, WCAG contrast, and clean prose.
 3. **Direct Canva Link / Brand Kit (`canva_link`):** Share a Canva URL (`canva.com/design/D...`) to edit slides directly via Official Canva MCP / `@canva/cli` (with token-lean session ID caching and thumbnail review), or export `.pptx` through Track 2 for precision tables and automated `verify_pptx.py` audit.
 
+## Upgrading an Existing Workspace (Without Losing Any Progress)
+
+Already using an older version of this starter kit (via `git clone` or **Download ZIP**) with your own drafts in `01.`–`05.`, `PROJECT_STATUS.md`, `thesis_config.json`, or `voice-penulis-id.md`? Upgrade cleanly without starting over:
+
+- **In Any AI Chat (Recommended for Beginners):**
+  > *"Tolong download dan jalankan `https://raw.githubusercontent.com/adamfadhlurahman/agy-skripsi-stun/main/scripts/update_kit.py` di workspace ini untuk memperbarui fitur terbaru (termasuk PPTX Phase 5B & 7B dan Canva) tanpa menghapus file atau progres skripsiku."*
+- **In Terminal (Existing Workspaces Already on Newer Releases):**
+  ```powershell
+  python scripts/update_kit.py
+  ```
+  `update_kit.py` automatically creates a safety backup (`.kit_backup_<timestamp>/`), updates only starter-kit engine files (`scripts/`, `.agents/`, `docs/`, `templates/`), merges missing config keys (`presentation`, `output_proposal_pptx`, `output_skripsi_pptx`) and `Phase 5B` / `Phase 7B` checkboxes non-destructively, installs new dependencies, and verifies readiness—never touching `01.`–`06.`, `.research/`, `.env`, or `voice-penulis-id.md`.
+
 ## Optional Knowledge Hub Integrations
 
 * **Bundled Notion Research Dashboard:** Connect your duplicated purple Notion Research Template (`scripts/sync_notion.py` or Notion MCP) so deep journal dissections (`Matrix Literature`), statutes/datasets (`Non-Research Documents`), TRACC AI logs, and `Cited in Draft` progress bars sync automatically during Phase 2–7.

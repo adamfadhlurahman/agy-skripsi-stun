@@ -17,6 +17,7 @@ Thumbs.db
 06. Output PPTX/_backup_*.pptx
 06. Output PPTX/~$*.pptx
 
-# Local secrets / environment variables
+# Local secrets / environment variables & pre-update backups
 .env
 .env.*
+.kit_backup_*/
