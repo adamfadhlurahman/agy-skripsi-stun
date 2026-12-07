@@ -65,7 +65,7 @@ Your AI agent detects what you already have (or asks in the first chat) and **au
 * `04. Output DOCX/` — Built `Proposal_Thesis.docx` and `Complete_Thesis.docx` files.
 * `05. Voice Reference/` — Place 1–2 of your own earlier essays/papers here for style calibration.
 * `06. Output PPTX/` — Built 100% editable `Proposal_Presentation.pptx` & `Defense_Presentation.pptx` decks (Default PKN STAN Editorial or Custom Adapted Design).
-* `.agents/skills/` — **19 local AGY skills pre-bundled** out of the box (`18` core research/Notion/PKN STAN skills + `thesis-pptx-builder`).
+* `.agents/skills/` — **18 local AGY skills pre-bundled** out of the box (`17` core research/Notion/PKN STAN skills + `thesis-pptx-builder`).
 * `scripts/` — Ready-to-run Python utilities (`search_papers.py` for OpenAlex/CrossRef + OA PDFs, `build_zotero_map.py` for hybrid Zotero & Mendeley `.bib`/`.ris`/SQLite, `sync_notion.py` for optional Notion Research Dashboard sync, voice extractor, manuscript auditor, `.docx` builder/verifier, and editable `.pptx` toolkit/inspector/verifier/QA renderer).
 * `templates/` — Clean blank Word template conforming to the latest STUN formatting standards, PKN STAN emblem assets (`pptx_assets/`), and `custom_pptx_reference/` drop-in folder for custom slide designs.
 
