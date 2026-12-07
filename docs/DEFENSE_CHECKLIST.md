@@ -19,6 +19,6 @@ Before submitting your Proposal or Complete Thesis to your advisor, portal, or T
 - [ ] Turnitin similarity index for Chapters I–V (excluding References and Appendices) is strictly **<= 30%**.
 
 ## 4. Presentation Deck (`06. Output PPTX/`, if Generated)
-- [ ] Every slide shape, table, vector diagram, and superscript/subscript opens cleanly and remains editable in PowerPoint / Google Slides.
-- [ ] Deck passed `python scripts/verify_pptx.py` (0 citation mismatches, 0 contrast errors, legible `>= 10 pt` body typography, 0 em-dashes/placeholders).
-- [ ] Rendered slide PNGs (`scripts/render_pptx_qa.py`) reviewed visually with zero text clipping or overlapping labels, plus oral Indonesian Speaker Notes & `Lampiran B1/B2` backup Q&A slides included.
+- [ ] Every slide shape, table, vector diagram, and superscript/subscript opens cleanly and remains editable in PowerPoint / Google Slides (or live in Canva).
+- [ ] Deck passed `python scripts/verify_pptx.py` (0 citation mismatches, WCAG `>= 4.5:1` contrast, legible `>= 10 pt` body typography, varied slide layouts, zero em-dashes, AI clichés, or placeholders).
+- [ ] Rendered slide PNGs (`scripts/render_pptx_qa.py`) or Canva page thumbnails reviewed visually with zero text clipping or overlapping labels, plus oral Indonesian Speaker Notes & `Lampiran B1/B2` backup Q&A slides included.

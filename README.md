@@ -50,10 +50,10 @@ Your AI agent detects what you already have (or asks in the first chat) and **au
 | **Phase 3 (Voice Calibration)** | Analyzes 1–2 of your own past writing samples (`05. Voice Reference/` or your existing chapters) so prose sounds like you. | Auto-runs before drafting |
 | **Phase 4 (Research Blueprint)** | Locks Research Questions, Operational Definitions, Data Map, and Subchapter Outline in `03. Drafts/Thesis Blueprint.md`. | Yes (existing outline/notes) |
 | **Phase 5** | Imports/aligns your existing Blueprint (if provided), drafts Chapters I–III, runs formatting/anti-AI/n-gram audits, and exports `Proposal_Thesis.docx`. | Yes (existing Blueprint) |
-| **Phase 5B *(Optional)*** | Builds a 100% native editable **Proposal Presentation** (`06. Output PPTX/Proposal_Presentation.pptx`) in either **Default PKN STAN Editorial** or **Custom Adapted Design** with 300 DPI charts, visuals, oral Speaker Notes, backup Q&A slides, and visual PNG QA. | After Proposal (recommended) |
+| **Phase 5B *(Optional)*** | Builds a 100% native editable **Proposal Presentation** (`06. Output PPTX/Proposal_Presentation.pptx`) or edits your **Canva link** across 3 tracks (**Default PKN STAN**, **Custom Design Clone**, or **Canva Live/Export**) with 300 DPI charts, visuals, oral Speaker Notes, backup Q&A slides, WCAG contrast, anti-AI-slop audit, and visual PNG QA. | After Proposal (recommended) |
 | **Phase 6 (Analysis & Chapters IV–V)** | Imports/audits your existing Chapters I–III (if provided), analyzes data in `02. Data & Analysis/`, generates 300 DPI figures, and drafts Chapters IV–V + Abstract (<= 250 words). | Yes (existing Proposal / post-Sempro) |
 | **Phase 7 (Final Thesis `.docx`)** | Polishes language/citations and compiles the complete document (`Cover` through `CV`) into `04. Output DOCX/Complete_Thesis.docx`. | Yes (existing Chapters I–V) |
-| **Phase 7B *(Optional)*** | Builds a 100% native editable **Final Defense Presentation** (`06. Output PPTX/Defense_Presentation.pptx`) synced to Chapters I–V findings, robustness verdicts, policy recommendations, oral Speaker Notes, and examiner Q&A backup slides. | Before Sidang (recommended) |
+| **Phase 7B *(Optional)*** | Builds a 100% native editable **Final Defense Presentation** (`06. Output PPTX/Defense_Presentation.pptx`) or upgrades your **Canva defense deck** with Chapters I–V findings, robustness verdicts, policy recommendations, oral Speaker Notes, Q&A backup slides, and strict WCAG/anti-slop QA. | Before Sidang (recommended) |
 
 ---
 
@@ -64,10 +64,18 @@ Your AI agent detects what you already have (or asks in the first chat) and **au
 * `03. Drafts/` — `Thesis Blueprint.md`, `Chapter I`–`Chapter V`, `Abstract.md`, and `Appendices`.
 * `04. Output DOCX/` — Built `Proposal_Thesis.docx` and `Complete_Thesis.docx` files.
 * `05. Voice Reference/` — Place 1–2 of your own earlier essays/papers here for style calibration.
-* `06. Output PPTX/` — Built 100% editable `Proposal_Presentation.pptx` & `Defense_Presentation.pptx` decks (Default PKN STAN Editorial or Custom Adapted Design).
-* `.agents/skills/` — **18 local AGY skills pre-bundled** out of the box (`17` core research/Notion/PKN STAN skills + `thesis-pptx-builder`).
+* `06. Output PPTX/` — Built 100% editable `Proposal_Presentation.pptx` & `Defense_Presentation.pptx` decks (3 tracks: Default PKN STAN Editorial, Custom Template Clone, or Canva Link Edit/Export — all verified for WCAG `>= 4.5:1` contrast, layout variety, zero em-dash/AI slop, and visual PNG QA).
+* `.agents/skills/` — **19 local AGY skills pre-bundled** out of the box (`17` core research/Notion/PKN STAN skills + `thesis-pptx-builder` + `canva-thesis-studio`).
 * `scripts/` — Ready-to-run Python utilities (`search_papers.py` for OpenAlex/CrossRef + OA PDFs, `build_zotero_map.py` for hybrid Zotero & Mendeley `.bib`/`.ris`/SQLite, `sync_notion.py` for optional Notion Research Dashboard sync, voice extractor, manuscript auditor, `.docx` builder/verifier, and editable `.pptx` toolkit/inspector/verifier/QA renderer).
 * `templates/` — Clean blank Word template conforming to the latest STUN formatting standards, PKN STAN emblem assets (`pptx_assets/`), and `custom_pptx_reference/` drop-in folder for custom slide designs.
+
+## Presentation Tracks & Anti-AI-Slop Guarantees (Phase 5B & 7B)
+
+When building slides for **Seminar Proposal** or **Sidang Akhir**, students choose freely between three tracks—every single output enforces strict legibility (`>= 10 pt` body), WCAG `>= 4.5:1` contrast, zero em-dashes, Indonesian `humanizer-indonesia` oral cadence, varied slide rhythms (no monotonous repeated card grids), and per-slide visual thumbnail/PNG QA:
+
+1. **Default PKN STAN Editorial (`stan_default`):** Clean crisp canvas (`#FFFFFF`), dual-tone Navy (`#002060`) & Gold (`#E5CE1A`), zero drop shadows, horizontal-rule tables, native vector flow diagrams, XML superscripts/subscripts (`CO₂e`, `R²`), 300 DPI Matplotlib charts, Speaker Notes, and `Lampiran B1/B2` backup Q&A slides.
+2. **Custom Template Clone & Upgrade (`custom_adapted`):** Drop any `.pptx`, PDF, or screenshot into `templates/custom_pptx_reference/` -> `inspect_pptx_design.py` clones exact colors, fonts, corners, and motifs while enforcing readable text sizes, WCAG contrast, and clean prose.
+3. **Direct Canva Link / Brand Kit (`canva_link`):** Share a Canva URL (`canva.com/design/D...`) to edit slides directly via Official Canva MCP / `@canva/cli` (with token-lean session ID caching and thumbnail review), or export `.pptx` through Track 2 for precision tables and automated `verify_pptx.py` audit.
 
 ## Optional Knowledge Hub Integrations
 
@@ -79,4 +87,4 @@ Your AI agent detects what you already have (or asks in the first chat) and **au
 ## License & Third-Party Attributions
 
 * **Original Starter Kit Components:** See [`LICENSE`](./LICENSE).
-* **Open-Source Skills & Attributions:** This starter kit integrates permissive open-source agent skills licensed under **MIT** and **CC0 1.0 Universal** (`humanizer-indonesia` by Pribadi Mumpuni Adhi, `ai-research-skills` by Wenyu Chiou, and `EconAgentSkills` by Jonas Weinert). Full copyright notices, upstream repository links, and license texts are provided in [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md).
+* **Open-Source Skills & Attributions:** This starter kit integrates permissive open-source agent skills licensed under **MIT**, **Apache License 2.0**, and **CC0 1.0 Universal** (`humanizer-indonesia` by Pribadi Mumpuni Adhi, `ai-research-skills` by Wenyu Chiou, `canva-skills` by Canva, and `EconAgentSkills` by Jonas Weinert). Full copyright notices, upstream repository links, and license texts are provided in [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md).

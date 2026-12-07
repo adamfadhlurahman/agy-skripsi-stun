@@ -11,14 +11,15 @@ Activate this skill whenever the user wants presentation slides (**.pptx**) afte
 
 ---
 
-## 1. Mandatory User Choice Gate (2 Design Tracks)
+## 1. Mandatory User Choice Gate (3 Design Tracks)
 
 Before designing slides, check `thesis_config.json` (`presentation.design_mode`). If not yet chosen, ask the student in plain Bahasa Indonesia:
 
 1. **Desain Default PKN STAN (Editorial Navy-Gold):** Minimalist clean canvas (`#FFFFFF`), dual-tone Navy (`#002060`) + Gold (`#E5CE1A`) left accent bar, Cobalt (`#161794`) section kickers, high-contrast semantic bands, zero drop shadows, horizontal-rule tables, 300 DPI Matplotlib charts, and PKN STAN emblem header (`templates/pptx_assets/logo_pknstan.png`).
 2. **Adaptasi Desain Pilihan Sendiri ("Strict Clone & Upgrade"):** The student uploads screenshots/PDF or puts a reference `.pptx` file into `templates/custom_pptx_reference/`. AGY **faithfully extracts and clones** the reference palette, slide aspect ratio, font pair, accent strip/top banner placement, and corner motif, **without inventing colors or breaking layout geometry**, while strictly upgrading any reference flaws (tiny fonts, low contrast, walls of text, or AI prose).
+3. **Link / Desain Canva Sendiri (`canva-thesis-studio`):** The student shares a Canva design link (`https://www.canva.com/design/D...` / `canva.link/...`) or Canva Brand Kit. AGY loads `.agents/skills/canva-thesis-studio/SKILL.md` to either edit the Canva deck directly (via Official Canva MCP or `@canva/cli` + anti-slop thumbnail QA) or export `.pptx` to `templates/custom_pptx_reference/` and upgrade it through Track 2 for precision tables, formulas, and strict `verify_pptx.py` verification.
 
-Follow [`references/custom-design-adaptation.md`](./references/custom-design-adaptation.md) whenever **Track 2** is chosen.
+Follow [`references/custom-design-adaptation.md`](./references/custom-design-adaptation.md) whenever **Track 2** is chosen, and `.agents/skills/canva-thesis-studio/SKILL.md` whenever **Track 3** is chosen.
 
 ---
 
@@ -39,11 +40,12 @@ Every single deck—whether STAN Default or Custom Adapted—MUST enforce all si
    - Always configure `matplotlib` with `configure_matplotlib_theme(theme)` from `scripts/pptx_kit.py` so every chart (`300 DPI`, zero top/right spines, exact palette sync) blends seamlessly onto the slide canvas.
    - Generate or pull real empirical figures (`02. Data & Analysis/figures/` + proposal Gantt timeline / diagnostic / benchmark charts) sourced strictly from verified project data.
    - Where AGY's `image-generator` subagent is available and `presentation.include_illustrations` is `true`, generate 2–4 clean editorial illustrations matching the deck canvas (`Cover hero`, `Closing architectural/concept visual`, plus 1–2 conceptual scope/audit spot illustrations) and insert them cleanly using `add_picture_fit(..., auto_trim=True)` (which trims excess white borders via Pillow). If `image-generator` is unavailable or skipped, build crisp native vector diagrams (`add_circle_num`, `add_rect`, flow arrows) instead of leaving blank boxes or stock clichés.
-4. **Contrast, Clean Flat Geometry & Zero Shadows:**
+4. **Contrast, Anti-Monotony Layout Rhythm & Zero Shadows:**
    - `pptx_kit.py` strips PowerPoint default drop shadows (`clear_effects`).
-   - Dark solid-filled cards (`add_dark_card`) MUST render white body text and bright gold/accent bold highlights (`theme.contrast_pair(...)`). Never place dark text on dark fill!
+   - Dark solid-filled cards (`add_dark_card`) MUST render white body text and WCAG AA (`>= 4.5:1`) highlight colors (`pick_contrast_colors`). Never place dark text on dark fill or pale accent text on white!
+   - **Ban Cookie-Cutter Card Grid Monotony:** Never build 3+ consecutive content slides with the exact same 3-column text-card grid. Alternate slide structures intentionally: Split Cover -> 300 DPI Chart + KPI Stack -> Side-by-Side Comparison / Dark Contrast Card -> Native Vector Flowchart -> Horizontal-Rule Table -> Closing.
 5. **Anti-AI Indonesian Prose & Source Traceability (`PER-9` & `PER-4`):**
-   - Polish visible slide copy and **Speaker Notes** through `.agents/skills/humanizer-indonesia/SKILL.md` (`voice-penulis-id.md`): **zero em-dash (`—`)**, zero AI clichés (*di tengah era...*, *secara komprehensif...*), zero first/second-person pronouns (`saya`, `aku`, `kita`, `kami`, `Anda`) on visible slide faces, and soft scholarly claims (*"Sepengetahuan penulis, belum ditemukan..."*).
+   - Polish visible slide copy and **Speaker Notes** through `.agents/skills/humanizer-indonesia/SKILL.md` (`voice-penulis-id.md`): **zero em-dash (`—`)**, zero AI clichés (*revolusioner*, *holistik*, *sinergitas*, *di tengah era*, *tak terbantahkan*, *delve*, *tapestry*, *game-changer*, *seamless*), zero first/second-person pronouns (`saya`, `aku`, `kita`, `kami`, `Anda`) on visible slide faces, and soft scholarly claims (*"Sepengetahuan penulis, belum ditemukan..."*).
    - Write natural **oral Indonesian Speaker Notes** (`notes_slide`) for every single slide in spoken bimbingan/sidang cadence (*kalimat tutur pembimbing/penguji*).
    - Every inline `[n]` tag on a slide MUST map 1-to-1 to `[n]` in that slide's `**Sumber:**` strip, tracing directly to `03. Drafts/`, `01. Literature/`, and `02. Data & Analysis/`.
 6. **Mandatory Automated Audit + Visual PNG QA Loop:**

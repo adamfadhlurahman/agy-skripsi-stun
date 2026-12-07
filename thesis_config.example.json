@@ -71,6 +71,7 @@
   "presentation": {
     "design_mode": "stan_default",
     "custom_reference_path": "",
+    "canva_design_url": "",
     "campus_logo": "templates/pptx_assets/logo_pknstan.png",
     "footer_tagline": "pknstan.ac.id   |   #PKNSTANberKARAKTER",
     "include_illustrations": true,

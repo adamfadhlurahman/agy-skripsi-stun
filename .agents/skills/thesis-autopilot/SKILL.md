@@ -175,13 +175,14 @@ Then lock **`03. Drafts/Blueprint Skripsi.md`** (written in Bahasa Indonesia) as
 
 ## Phase 5B — Editable Proposal Presentation Deck (`06. Output PPTX/Proposal_Presentation.pptx`, Optional)
 
-Right after `Proposal_Thesis.docx` passes verification, ask the student in plain Bahasa Indonesia whether they also want a **100% native editable `.pptx` deck** for advisor guidance or Seminar Proposal:
+Right after `Proposal_Thesis.docx` passes verification, ask the student in plain Bahasa Indonesia whether they also want a **100% native editable `.pptx` deck** (or direct Canva edit) for advisor guidance or Seminar Proposal:
 
-1. Internally activate **`.agents/skills/thesis-pptx-builder/SKILL.md`**.
-2. Ask the student to choose between **2 design tracks**:
+1. Internally activate **`.agents/skills/thesis-pptx-builder/SKILL.md`** (and **`.agents/skills/canva-thesis-studio/SKILL.md`** if Canva is chosen).
+2. Ask the student to choose between **3 design tracks**:
    - **Track 1 · Default PKN STAN Editorial Navy-Gold** (clean canvas, minimal horizontal-rule tables, native vector diagrams, 300 DPI charts, optional bespoke editorial art).
-   - **Track 2 · Adaptasi Desain Pilihan Sendiri** (student drops a reference `.pptx`, screenshot, or PDF into `templates/custom_pptx_reference/` -> extract tokens via `scripts/inspect_pptx_design.py`, visually inspect reference PNGs, and clone faithfully while upgrading typography, contrast, visuals, and anti-AI Indonesian prose).
-3. Run both `python scripts/verify_pptx.py "06. Output PPTX/Proposal_Presentation.pptx"` and `python scripts/render_pptx_qa.py` visual PNG inspection before handing over the file.
+   - **Track 2 · Adaptasi Desain Pilihan Sendiri** (student drops a reference `.pptx`, screenshot, or PDF into `templates/custom_pptx_reference/` -> extract tokens via `scripts/inspect_pptx_design.py`, visually inspect reference PNGs, and clone faithfully while upgrading typography, WCAG contrast, layout variety, visuals, and anti-AI Indonesian prose).
+   - **Track 3 · Link / Desain Canva Sendiri** (student pastes their Canva URL -> edit directly in Canva via Official Canva MCP / `@canva/cli` OR export `.pptx` into Track 2 with full anti-AI-slop & thumbnail QA).
+3. Run both `python scripts/verify_pptx.py "06. Output PPTX/Proposal_Presentation.pptx"` and `python scripts/render_pptx_qa.py` visual PNG inspection (or Canva thumbnail QA for live Canva links) before handing over the deliverable.
 
 ---
 
@@ -221,6 +222,6 @@ Right after `Proposal_Thesis.docx` passes verification, ask the student in plain
 
 After `Complete_Thesis.docx` is finalized, offer to build the **100% native editable Final Defense `.pptx`** (`06. Output PPTX/Defense_Presentation.pptx`) via **`.agents/skills/thesis-pptx-builder/SKILL.md`**:
 
-1. Reuse the student's selected design track (`stan_default` or `custom_adapted` in `thesis_config.json`), or let them switch tracks.
+1. Reuse the student's selected design track (`stan_default`, `custom_adapted`, or `canva_link` in `thesis_config.json`), or let them switch tracks.
 2. Compile Chapters I–V, verified empirical findings (`02. Data & Analysis/`), 300 DPI Matplotlib charts, robustness verdicts, policy recommendations, oral Bahasa tutur Speaker Notes, and deep technical `Lampiran B1–B3` backup Q&A slides.
 3. Run `python scripts/verify_pptx.py "06. Output PPTX/Defense_Presentation.pptx"` and visually inspect every slide PNG via `python scripts/render_pptx_qa.py` before final handoff.

@@ -4,8 +4,8 @@
 
 This starter kit **works immediately right after extracting the ZIP**—no manual plugin or external MCP installation required:
 
-* **18 Local Skills Bundled Inside `.agents/skills/`:**
-  * **PKN STAN Orchestration & Standards:** `thesis-autopilot`, `pkn-stan-thesis-writer`, `thesis-pptx-builder`, `humanizer-indonesia` (+ `scripts/metrik.py`)
+* **19 Local Skills Bundled Inside `.agents/skills/`:**
+  * **PKN STAN Orchestration, Slides & Canva:** `thesis-autopilot`, `pkn-stan-thesis-writer`, `thesis-pptx-builder`, `canva-thesis-studio`, `humanizer-indonesia` (+ `scripts/metrik.py`)
   * **Ideation & Gap Testing:** `research-ideation`, `gap-to-topic`, `research-design-helper`
   * **Literature, Knowledge Sync & Peer Review:** `lit-review-assistant`, `literature-triage-matrix`, `paper-summarize`, `paper-review`, `notion-research-sync`
   * **Data Analysis & Publication Figures:** `working-with-data`, `python-panel-data`, `r-econometrics`, `stata-data-cleaning`, `stata-regression`, `econ-visualization`
@@ -62,6 +62,7 @@ Even **without any MCP server**, your AI agent can already find real peer-review
 If you want direct cloud/chat integrations inside Antigravity (`~/.gemini/config/mcp_config.json`) or Claude Code (`.mcp.json`), you may optionally install these open-source MCP servers:
 
 1. **`paper-search`** (`https://github.com/openags/paper-search-mcp`) — Extended multi-database search (arXiv, Semantic Scholar, CrossRef, OpenAlex, PubMed, SSRN).
+2. **`canva`** (`https://mcp.canva.com/mcp`, Official Canva Plugin) — Connect directly to your Canva account via OAuth 2.1 (or install `@canva/cli` via `npm install -g @canva/cli@latest` with Node v24+) for Track 3 live Canva slide editing & exports.
 2. **`zotero`** (`https://github.com/54yyyu/zotero-mcp`) — Read/write Zotero collections, items, tags, and annotations directly from chat.
 3. **`mendeley-mcp`** (`https://github.com/pallaprolus/mendeley-mcp`, MIT License) — Read/write Mendeley Reference Manager collections, abstracts, highlights, and BibTeX exports directly from chat (`uv tool install mendeley-mcp`; requires registering an OAuth app at `https://dev.mendeley.com/myapps.html` with `http://localhost:8585/callback` to obtain `MENDELEY_CLIENT_ID`, `MENDELEY_CLIENT_SECRET`, and `MENDELEY_REFRESH_TOKEN`). Example snippet for `mcp_config.json`:
    ```json

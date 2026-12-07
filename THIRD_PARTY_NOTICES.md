@@ -1,6 +1,6 @@
 # Third-Party Notices & Attributions
 
-The **AGY Thesis Starter Kit (STUN Edition)** combines original STUN thesis automation workflows with permissive open-source agent skills licensed under **MIT** and **CC0 1.0 Universal**. This notice provides complete attribution and license compliance for all upstream authors.
+The **AGY Thesis Starter Kit (STUN Edition)** combines original STUN thesis automation workflows with permissive open-source agent skills licensed under **MIT**, **Apache License 2.0**, and **CC0 1.0 Universal**. This notice provides complete attribution and license compliance for all upstream authors.
 
 ---
 
@@ -54,6 +54,14 @@ The following files are original works designed for end-to-end STUN proposal and
   * `.agents/skills/stata-regression/`
   * `.agents/skills/econ-visualization/`
 * **Attribution Note:** While CC0 1.0 does not legally require attribution, full credit and CC0 1.0 `LICENSE` files are preserved in every directory out of academic respect for the original authors.
+
+---
+
+### D. Canva Skills (`canva-sdks/canva-skills`)
+* **Author / Copyright Holder:** Canva
+* **Upstream Repository:** <https://github.com/canva-sdks/canva-skills>
+* **License:** **Apache License 2.0** — Copyright Canva
+* **Location in This Repo:** `.agents/skills/canva-thesis-studio/` (original Apache-2.0 `LICENSE` and `NOTICE` preserved inside; contains core agent guide, design editing, design feedback, brand check, and CLI references bundled alongside thesis anti-AI-slop & token-efficiency guardrails).
 
 ---
 

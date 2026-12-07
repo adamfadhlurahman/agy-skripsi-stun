@@ -63,6 +63,14 @@ def relative_luminance(rgb: RGBColor | str) -> float:
     return 0.2126 * _lin(r) + 0.7152 * _lin(g) + 0.0722 * _lin(b)
 
 
+def contrast_ratio(c1: RGBColor | str, c2: RGBColor | str) -> float:
+    """Compute WCAG 2.1 contrast ratio in [1.0, 21.0]."""
+    l1 = relative_luminance(c1)
+    l2 = relative_luminance(c2)
+    hi, lo = max(l1, l2), min(l1, l2)
+    return (hi + 0.05) / (lo + 0.05)
+
+
 def clamp_font_pt(size_pt: float, role: str = "body") -> float:
     """Enforce strict readability floor so text never shrinks into illegible micro-print."""
     floor = MIN_FONT_FLOORS.get(role, 10.0)
@@ -85,7 +93,7 @@ class ThemeTokens:
     accent_soft_hex: str = "#FBF5CE"
     positive_hex: str = "#0F766E"
     positive_soft_hex: str = "#E6F7F5"
-    warning_hex: str = "#C25E00"
+    warning_hex: str = "#9A4300"
     warning_soft_hex: str = "#FFF4E5"
     surface_soft_hex: str = "#F8FAFC"
     row_alt_hex: str = "#F1F5F9"
@@ -93,7 +101,7 @@ class ThemeTokens:
     border_light_hex: str = "#E2E8F0"
     ink_hex: str = "#0F172A"
     slate_hex: str = "#334155"
-    muted_hex: str = "#64748B"
+    muted_hex: str = "#59677B"
     white_hex: str = "#FFFFFF"
 
     font_head: str = "SF Pro Display"
@@ -207,12 +215,14 @@ def load_theme_from_config(cfg_path: pathlib.Path, design_spec_path: pathlib.Pat
 
 
 def pick_contrast_colors(bg_color: RGBColor, theme: ThemeTokens) -> tuple[RGBColor, RGBColor]:
-    """Return high-contrast (body_text_color, bold_highlight_color) for any card fill."""
+    """Return WCAG AA (>= 4.5:1) (body_text_color, bold_highlight_color) for any card fill."""
     if relative_luminance(bg_color) < 0.28:
-        accent_lum = relative_luminance(theme.accent)
-        bold_c = theme.accent if accent_lum > 0.45 else theme.white
-        return theme.white, bold_c
-    return theme.slate, theme.primary
+        body_c = theme.white if contrast_ratio(theme.white, bg_color) >= 4.5 else rgb_from_hex("#F8FAFC")
+        bold_c = theme.accent if contrast_ratio(theme.accent, bg_color) >= 4.5 else body_c
+        return body_c, bold_c
+    body_c = theme.slate if contrast_ratio(theme.slate, bg_color) >= 4.5 else theme.ink
+    bold_c = theme.primary if contrast_ratio(theme.primary, bg_color) >= 4.5 else body_c
+    return body_c, bold_c
 
 
 # ==========================================================

@@ -10,6 +10,6 @@ trigger: always_on
 3. **Zero Fabricated Facts:** Never invent numbers, citations, authors, statutory provisions, or statistical results. Every empirical claim must trace to `01. Literature/`, `02. Data & Analysis/`, or verified search outputs.
 4. **Formatting & Anti-Plagiarism Compliance (`PER-9/PKN/2020` & `PER-4/PKN/2020`):**
    - Always load `.agents/skills/pkn-stan-thesis-writer/SKILL.md` when drafting or auditing thesis text.
-   - Always load `.agents/skills/thesis-pptx-builder/SKILL.md` whenever building or adapting Proposal / Defense `.pptx` slides into `06. Output PPTX/`, and run `scripts/verify_pptx.py` + `scripts/render_pptx_qa.py` visual inspection.
+   - Always load `.agents/skills/thesis-pptx-builder/SKILL.md` (and `.agents/skills/canva-thesis-studio/SKILL.md` when editing a student Canva link) whenever building or adapting Proposal / Defense slides into `06. Output PPTX/`, enforcing anti-AI-slop rules and running `scripts/verify_pptx.py` + `scripts/render_pptx_qa.py` visual inspection.
    - When editing Indonesian-language thesis prose, slide text, or speaker notes, load `.agents/skills/humanizer-indonesia/SKILL.md` using the student's own calibrated voice profile (`voice-penulis-id.md`, never an example preset).
    - Always update `PROJECT_STATUS.md` after completing any phase or chapter.
