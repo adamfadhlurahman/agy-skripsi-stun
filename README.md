@@ -79,15 +79,31 @@ When building slides for **Seminar Proposal** or **Sidang Akhir**, students choo
 
 ## Upgrading an Existing Workspace (Without Losing Any Progress)
 
-Already using an older version of this starter kit (via `git clone` or **Download ZIP**) with your own drafts in `01.`–`05.`, `PROJECT_STATUS.md`, `thesis_config.json`, or `voice-penulis-id.md`? Upgrade cleanly without starting over:
+Already using an older version of this starter kit (via `git clone` or **Download ZIP**) with your own drafts in `01.`–`05.`, `PROJECT_STATUS.md`, `thesis_config.json`, or `voice-penulis-id.md`? Upgrade cleanly in seconds without starting over:
 
-- **In Any AI Chat (Recommended for Beginners):**
-  > *"Tolong download dan jalankan `https://raw.githubusercontent.com/adamfadhlurahman/agy-skripsi-stun/main/scripts/update_kit.py` di workspace ini untuk memperbarui fitur terbaru (termasuk PPTX Phase 5B & 7B dan Canva) tanpa menghapus file atau progres skripsiku."*
-- **In Terminal (Existing Workspaces Already on Newer Releases):**
+* **Option A · In Any AI Chat (Recommended for Complete Beginners / Any Old Version):**
+  Open your old thesis folder in AGY / Claude Code / Cursor and paste this single sentence:
+  > *"Tolong download `https://raw.githubusercontent.com/adamfadhlurahman/agy-skripsi-stun/main/scripts/update_kit.py` ke `scripts/update_kit.py`, lalu jalankan `python scripts/update_kit.py` agar fitur PPTX (Phase 5B & 7B) dan Canva masuk tanpa menghapus progres dan file skripsiku."*
+
+* **Option B · One-Line Terminal Command (From Any Old Version Missing `update_kit.py`):**
+  * **Windows (PowerShell):**
+    ```powershell
+    python -c "import urllib.request, pathlib; pathlib.Path('scripts').mkdir(exist_ok=True); pathlib.Path('scripts/update_kit.py').write_bytes(urllib.request.urlopen('https://raw.githubusercontent.com/adamfadhlurahman/agy-skripsi-stun/main/scripts/update_kit.py').read())"; python scripts/update_kit.py
+    ```
+  * **macOS / Linux:**
+    ```bash
+    curl -fsSL https://raw.githubusercontent.com/adamfadhlurahman/agy-skripsi-stun/main/scripts/update_kit.py -o scripts/update_kit.py && python3 scripts/update_kit.py
+    ```
+
+* **Option C · Workspaces Already Including `update_kit.py`:**
   ```powershell
   python scripts/update_kit.py
   ```
-  `update_kit.py` automatically creates a safety backup (`.kit_backup_<timestamp>/`), updates only starter-kit engine files (`scripts/`, `.agents/`, `docs/`, `templates/`), merges missing config keys (`presentation`, `output_proposal_pptx`, `output_skripsi_pptx`) and `Phase 5B` / `Phase 7B` checkboxes non-destructively, installs new dependencies, and verifies readiness—never touching `01.`–`06.`, `.research/`, `.env`, or `voice-penulis-id.md`.
+
+### What `update_kit.py` Protects vs Updates Automatically
+* **100% Protected (Never Overwritten):** `01. Literature/`, `02. Data & Analysis/`, `03. Drafts/`, `04. Output DOCX/`, `05. Voice Reference/`, existing files in `06. Output PPTX/` & `templates/custom_pptx_reference/`, `.research/`, `.env`, and `.agents/skills/humanizer-indonesia/references/voice-penulis-id.md`.
+* **Automatic Safety Backup:** Saves a timestamped snapshot of `PROJECT_STATUS.md`, `thesis_config.json`, `.env`, and `voice-penulis-id.md` into `.kit_backup_<timestamp>/` before writing anything.
+* **Non-Destructive Merge:** Preserves your student profile and `[x]` checkmarks while inserting new `Phase 5B` / `Phase 7B` checkboxes and new `thesis_config.json` keys (`presentation`, `output_proposal_pptx`, `output_skripsi_pptx`), installs new packages (`python-pptx`, `Pillow`), and runs `setup_check.py`.
 
 ## Optional Knowledge Hub Integrations
 
