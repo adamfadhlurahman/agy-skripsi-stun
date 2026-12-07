@@ -10,8 +10,12 @@ Thumbs.db
 *.tmp
 *.bak
 
-# Temporary DOCX build artifacts
+# Temporary DOCX & PPTX build artifacts
 04. Output DOCX/_base_*.docx
+04. Output DOCX/~$*.docx
+06. Output PPTX/qa_preview/
+06. Output PPTX/_backup_*.pptx
+06. Output PPTX/~$*.pptx
 
 # Local secrets / environment variables
 .env

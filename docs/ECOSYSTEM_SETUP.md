@@ -4,10 +4,10 @@
 
 This starter kit **works immediately right after extracting the ZIP**—no manual plugin or external MCP installation required:
 
-* **16 Local Skills Bundled Inside `.agents/skills/`:**
-  * **PKN STAN Orchestration & Standards:** `thesis-autopilot`, `pkn-stan-thesis-writer`, `humanizer-indonesia` (+ `scripts/metrik.py`)
+* **19 Local Skills Bundled Inside `.agents/skills/`:**
+  * **PKN STAN Orchestration & Standards:** `thesis-autopilot`, `pkn-stan-thesis-writer`, `thesis-pptx-builder`, `humanizer-indonesia` (+ `scripts/metrik.py`)
   * **Ideation & Gap Testing:** `research-ideation`, `gap-to-topic`, `research-design-helper`
-  * **Literature & Peer Review:** `lit-review-assistant`, `literature-triage-matrix`, `paper-summarize`, `paper-review`
+  * **Literature, Knowledge Sync & Peer Review:** `lit-review-assistant`, `literature-triage-matrix`, `paper-summarize`, `paper-review`, `notion-research-sync`, `research-hub`
   * **Data Analysis & Publication Figures:** `working-with-data`, `python-panel-data`, `r-econometrics`, `stata-data-cleaning`, `stata-regression`, `econ-visualization`
 * **Built-In Academic Paper Search (`scripts/search_papers.py`):** Uses Python's standard library to query **OpenAlex & CrossRef** (no API key or MCP required), verify real DOIs/citation counts/abstracts, download legal Open Access PDFs directly to `01. Literature/`, and export CSL-JSON to `03. Drafts/zotero_map.json`.
 

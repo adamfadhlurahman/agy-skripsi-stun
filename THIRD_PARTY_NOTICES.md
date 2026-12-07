@@ -10,10 +10,10 @@ The following files are original works designed for end-to-end STUN proposal and
 
 * `AGENTS.md`, `GEMINI.md`, `README.md`, `PROJECT_STATUS.md`, `.gitignore`, `LICENSE`
 * `.agents/skills/thesis-autopilot/`
-* `.agents/skills/stun-thesis-writer/`
+* `.agents/skills/stun-thesis-writer/` & `.agents/skills/thesis-pptx-builder/`
 * `.agents/rules/` & `docs/`
-* `scripts/` (`build_thesis_docx.py`, `verify_thesis_docx.py`, `audit_manuscript.py`, `build_zotero_map.py`, `extract_voice_sample.py`, `update_word_fields.py`, `setup_check.py`, `setup.ps1`)
-* `templates/Template_STUN_Blank.docx`, `thesis_config.example.json`, `03. Drafts/citation_specs.example.json`
+* `scripts/` (`build_thesis_docx.py`, `verify_thesis_docx.py`, `audit_manuscript.py`, `build_zotero_map.py`, `extract_voice_sample.py`, `update_word_fields.py`, `pptx_kit.py`, `inspect_pptx_design.py`, `verify_pptx.py`, `render_pptx_qa.py`, `setup_check.py`, `setup.ps1`)
+* `templates/Template_STUN_Blank.docx`, `templates/pptx_assets/`, `thesis_config.example.json`, `03. Drafts/citation_specs.example.json`
 
 ---
 

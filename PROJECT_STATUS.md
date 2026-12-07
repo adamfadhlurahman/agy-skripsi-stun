@@ -21,8 +21,10 @@
 - [ ] **Phase 3:** Author Voice Calibration (`05. Voice Reference/` -> `voice-penulis-id.md`)
 - [ ] **Phase 4:** Study Design (`.research/design_brief.md`) & Lock `03. Drafts/Blueprint Skripsi.md` (*Gate 2*)
 - [ ] **Phase 5:** Draft, Audit (`PER-9`/`PER-4`), Review & Export Proposal (`Proposal_Thesis.docx`)
+- [ ] **Phase 5B *(Optional)*:** Build Editable Proposal Deck (`06. Output PPTX/Proposal_Presentation.pptx`)
 - [ ] **Phase 6:** Data Analysis (`02. Data & Analysis/`), Figures & Draft Chapters IV–V (+ Sync Chapters I–III)
 - [ ] **Phase 7:** Compile Complete Thesis (`Complete_Thesis.docx`), Update Word Fields & Zotero Refresh
+- [ ] **Phase 7B *(Optional)*:** Build Editable Defense Deck (`06. Output PPTX/Defense_Presentation.pptx`)
 
 ## 3. Latest Notes & Decisions
 - No notes yet. Start from Phase 0.

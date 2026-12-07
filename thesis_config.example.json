@@ -53,6 +53,9 @@
     "template_docx": "templates/Template_Proposal_PKN_STAN_Blank.docx",
     "output_proposal_docx": "04. Output DOCX/Proposal_Thesis.docx",
     "output_skripsi_docx": "04. Output DOCX/Complete_Thesis.docx",
+    "output_proposal_pptx": "06. Output PPTX/Proposal_Presentation.pptx",
+    "output_skripsi_pptx": "06. Output PPTX/Defense_Presentation.pptx",
+    "pptx_assets_dir": "06. Output PPTX/assets",
     "chapters": [
       {"num": 1, "label": "BAB I", "title": "PENDAHULUAN", "md": "03. Drafts/Bab I - Pendahuluan.md"},
       {"num": 2, "label": "BAB II", "title": "LANDASAN TEORI", "md": "03. Drafts/Bab II - Landasan Teori.md"},
@@ -64,6 +67,16 @@
     "appendices": [],
     "figures": {},
     "table_col_widths": {}
+  },
+  "presentation": {
+    "design_mode": "stan_default",
+    "custom_reference_path": "",
+    "campus_logo": "templates/pptx_assets/logo_pknstan.png",
+    "footer_tagline": "pknstan.ac.id   |   #PKNSTANberKARAKTER",
+    "include_illustrations": true,
+    "include_backup_slides": true,
+    "font_head": "SF Pro Display",
+    "font_body": "SF Pro Text"
   },
   "riwayat_hidup": {
     "enabled": true,

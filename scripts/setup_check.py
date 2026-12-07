@@ -17,6 +17,8 @@ CORE_PACKAGES = [
     ("pypdf", "pypdf"),
     ("openpyxl", "openpyxl"),
     ("matplotlib", "matplotlib"),
+    ("pptx", "python-pptx"),
+    ("PIL", "Pillow"),
 ]
 
 OPTIONAL_DATA_PACKAGES = [

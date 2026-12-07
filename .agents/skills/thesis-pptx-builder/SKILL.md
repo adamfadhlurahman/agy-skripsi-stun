@@ -1,0 +1,81 @@
+---
+name: thesis-pptx-builder
+description: Builds 100% native editable, editorial-grade PKN STAN Thesis Proposal (Chapters I-III) and Final Defense (Chapters I-V) PowerPoint decks in `06. Output PPTX/`. Supports both the Default PKN STAN Editorial Navy-Gold design and strict Custom User Design Adaptation with legible typography, bespoke charts/illustrations, anti-AI Indonesian prose, speaker notes, citation verification, and mandatory visual PNG QA.
+---
+
+# Thesis Editable PPTX Builder (`Proposal` & `Final Defense`)
+
+Activate this skill whenever the user wants presentation slides (**.pptx**) after finishing the Thesis Proposal (**Phase 5B**) or the Complete Thesis (**Phase 7B**), or asks to adapt a custom slide template to their thesis.
+
+> **Golden Beginner Rule:** Never expose raw Python scripts or CSS/XML terms in chat. Ask simple choices in friendly Bahasa Indonesia, run all inspection, verification, and visual QA loops behind the scenes, and deliver a polished `.pptx` that the student can freely edit directly inside PowerPoint or Google Slides.
+
+---
+
+## 1. Mandatory User Choice Gate (2 Design Tracks)
+
+Before designing slides, check `thesis_config.json` (`presentation.design_mode`). If not yet chosen, ask the student in plain Bahasa Indonesia:
+
+1. **Desain Default PKN STAN (Editorial Navy-Gold):** Minimalist clean canvas (`#FFFFFF`), dual-tone Navy (`#002060`) + Gold (`#E5CE1A`) left accent bar, Cobalt (`#161794`) section kickers, high-contrast semantic bands, zero drop shadows, horizontal-rule tables, 300 DPI Matplotlib charts, and PKN STAN emblem header (`templates/pptx_assets/logo_pknstan.png`).
+2. **Adaptasi Desain Pilihan Sendiri ("Strict Clone & Upgrade"):** The student uploads screenshots/PDF or puts a reference `.pptx` file into `templates/custom_pptx_reference/`. AGY **faithfully extracts and clones** the reference palette, slide aspect ratio, font pair, accent strip/top banner placement, and corner motif, **without inventing colors or breaking layout geometry**, while strictly upgrading any reference flaws (tiny fonts, low contrast, walls of text, or AI prose).
+
+Follow [`references/custom-design-adaptation.md`](./references/custom-design-adaptation.md) whenever **Track 2** is chosen.
+
+---
+
+## 2. Hard Craft & Quality Guardrails (Non-Negotiable for Both Tracks)
+
+Every single deck—whether STAN Default or Custom Adapted—MUST enforce all six rules below:
+
+1. **100% Native Editable PowerPoint Elements:**
+   - Use `scripts/pptx_kit.py` primitives (`add_cover_slide`, `add_chrome`, `add_textbox`, `add_rect`, `add_tint_band`, `add_dark_card`, `add_circle_num`, `add_arrow_right`, `add_arrow_down`, `add_styled_table`, `add_closing_slide`).
+   - Formulas, symbols, and inline citations MUST use native XML superscript/subscript markup (`CO~2~e`, `R^2^`, `^[1,2]^`) inside editable text boxes—**never** screenshot tables or paste images of text!
+2. **Minimum Legible Typography ("No Tiny Text"):**
+   - **Titles:** `20–26 pt` (`18 pt` absolute floor).
+   - **Body / Cards / Callouts:** `10.5–12.0 pt` target (`10.0 pt` hard floor).
+   - **Tables:** `9.0–10.0 pt` target (`8.5 pt` hard floor).
+   - **Sumber & Footer:** `8.0–9.0 pt`.
+   - **De-crowding Rule:** Limit main content slides to 1 key takeaway line + at most 3 columns/cards or 4–5 concise scannable bullets. Move dense equation derivations, multi-row robustness tables, and full protocol matrices into **`Lampiran B1 / B2`** backup slides!
+3. **Relevant Visuals & 300 DPI Charts on Visual Slides:**
+   - Always configure `matplotlib` with `configure_matplotlib_theme(theme)` from `scripts/pptx_kit.py` so every chart (`300 DPI`, zero top/right spines, exact palette sync) blends seamlessly onto the slide canvas.
+   - Generate or pull real empirical figures (`02. Data & Analysis/figures/` + proposal Gantt timeline / diagnostic / benchmark charts) sourced strictly from verified project data.
+   - Where AGY's `image-generator` subagent is available and `presentation.include_illustrations` is `true`, generate 2–4 clean editorial illustrations matching the deck canvas (`Cover hero`, `Closing architectural/concept visual`, plus 1–2 conceptual scope/audit spot illustrations) and insert them cleanly using `add_picture_fit(..., auto_trim=True)` (which trims excess white borders via Pillow). If `image-generator` is unavailable or skipped, build crisp native vector diagrams (`add_circle_num`, `add_rect`, flow arrows) instead of leaving blank boxes or stock clichés.
+4. **Contrast, Clean Flat Geometry & Zero Shadows:**
+   - `pptx_kit.py` strips PowerPoint default drop shadows (`clear_effects`).
+   - Dark solid-filled cards (`add_dark_card`) MUST render white body text and bright gold/accent bold highlights (`theme.contrast_pair(...)`). Never place dark text on dark fill!
+5. **Anti-AI Indonesian Prose & Source Traceability (`PER-9` & `PER-4`):**
+   - Polish visible slide copy and **Speaker Notes** through `.agents/skills/humanizer-indonesia/SKILL.md` (`voice-penulis-id.md`): **zero em-dash (`—`)**, zero AI clichés (*di tengah era...*, *secara komprehensif...*), zero first/second-person pronouns (`saya`, `aku`, `kita`, `kami`, `Anda`) on visible slide faces, and soft scholarly claims (*"Sepengetahuan penulis, belum ditemukan..."*).
+   - Write natural **oral Indonesian Speaker Notes** (`notes_slide`) for every single slide in spoken bimbingan/sidang cadence (*kalimat tutur pembimbing/penguji*).
+   - Every inline `[n]` tag on a slide MUST map 1-to-1 to `[n]` in that slide's `**Sumber:**` strip, tracing directly to `03. Drafts/`, `01. Literature/`, and `02. Data & Analysis/`.
+6. **Mandatory Automated Audit + Visual PNG QA Loop:**
+   Never hand a `.pptx` file to the student until BOTH checks pass with zero unresolved errors:
+   - **Programmatic Audit:**
+     ```powershell
+     python scripts/verify_pptx.py "06. Output PPTX/<DeckName>.pptx"
+     ```
+   - **Visual PNG Render & Inspection:**
+     ```powershell
+     python scripts/render_pptx_qa.py "06. Output PPTX/<DeckName>.pptx" --out-dir "06. Output PPTX/qa_preview"
+     ```
+     Then inspect EVERY generated `sl_01.png .. sl_NN.png` visually via `read_file` to verify zero overlapping labels, zero clipped text boxes, crisp margins, readable contrast, and balanced slide density. Fix and re-verify any slide that looks cramped before finalizing.
+
+---
+
+## 3. Deck Workflow (`Phase 5B` Proposal & `Phase 7B` Final Defense)
+
+Read [`references/slide-blueprints.md`](./references/slide-blueprints.md) for the exact slide-by-slide outlines across all 4 `PER-9/PKN/2020` archetypes.
+
+1. **Resolve Inputs & Theme:**
+   - Read `thesis_config.json`, `03. Drafts/Blueprint Skripsi.md`, and relevant chapters (`Bab I–III` for Proposal mode; `Bab I–V` + `02. Data & Analysis/results_summary.json` for Defense mode).
+   - Confirm Design Track (STAN Default vs Custom Adaptation). For Custom Track, run `scripts/inspect_pptx_design.py` and visually inspect reference PNGs first to lock `06. Output PPTX/design_spec.json`.
+2. **Generate Data Charts & Editorial Visuals into `06. Output PPTX/assets/`:**
+   - Build bespoke `300 DPI` Matplotlib charts matched via `configure_matplotlib_theme(theme)`.
+   - Optionally generate + auto-trim `2–4` minimal editorial spot illustrations (`Cover`, `Closing`, and key conceptual slides).
+3. **Compile Deck via Dedicated Python Builder (`06. Output PPTX/build_proposal_pptx.py` or `build_defense_pptx.py`):**
+   - Use `scripts/pptx_kit.py` primitives so every shape, table, vector diagram, superscript/subscript, and speaker note stays 100% editable.
+   - Include `Lampiran B1 / B2` backup slides at the end for technical matrices, model equations, or Q&A defense ammunition.
+4. **Run Multi-Gate Audit & Visual QA:**
+   - Execute `scripts/verify_pptx.py` -> fix all reported issues until exit `0`.
+   - Execute `scripts/render_pptx_qa.py` -> visually inspect every `sl_*.png` -> fix layout/spacing polish -> re-run `verify_pptx.py`.
+5. **Update Status & Hand Off Cleanly:**
+   - Save final artifact to `06. Output PPTX/Proposal_Presentation.pptx` (Phase 5B) or `06. Output PPTX/Defense_Presentation.pptx` (Phase 7B).
+   - Update `PROJECT_STATUS.md` and present a concise summary (slide count, editability tips, speaker notes tip, and Q&A backup slides included).
