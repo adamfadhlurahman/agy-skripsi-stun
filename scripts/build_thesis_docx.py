@@ -1040,12 +1040,15 @@ def add_booktabs_table(doc, rows_md, widths_cm, cit_engine: CitationEngine):
         XSD_TBLPR_ORDER,
     )
     font_pt = 8.5 if n_cols >= 7 else 9.5 if n_cols >= 5 else 10.0
+    n_rows = len(rows_md)
+    keep_whole = n_rows <= 8
     for r_i, row_data in enumerate(rows_md):
         is_hdr = r_i == 0
         trPr = tbl.rows[r_i]._tr.get_or_add_trPr()
         trPr.append(OxmlElement("w:cantSplit"))
         if is_hdr:
             trPr.append(OxmlElement("w:tblHeader"))
+        kwn = True if keep_whole else (is_hdr or r_i == n_rows - 1)
         for c_i, cell_txt in enumerate(row_data):
             cell = tbl.cell(r_i, c_i)
             cell.width = Cm(widths_cm[c_i])
@@ -1059,6 +1062,7 @@ def add_booktabs_table(doc, rows_md, widths_cm, cit_engine: CitationEngine):
             p = cell.paragraphs[0]
             p.paragraph_format.space_before = Pt(0); p.paragraph_format.space_after = Pt(0)
             p.paragraph_format.line_spacing = 1.0; p.paragraph_format.first_line_indent = Cm(0)
+            p.paragraph_format.keep_with_next = kwn
             p.alignment = WD_ALIGN_PARAGRAPH.CENTER if (is_hdr or c_i == 0) else WD_ALIGN_PARAGRAPH.LEFT
             cit_engine.append_rich_line(p, cell_txt.strip(), size_pt=font_pt, base_bold=is_hdr)
 
@@ -1386,8 +1390,23 @@ def add_daftar_pustaka(doc, cfg: dict, zmap: dict, cited_keys: list[str], provid
         set_run_font(p.add_run("[Klik Zotero -> Refresh di Microsoft Word untuk memunculkan Daftar Pustaka otomatis.]"), size_pt=12)
         return
 
+    try:
+        bib_style = doc.styles["Bibliography"]
+        bib_style.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+        bib_style.paragraph_format.left_indent = Cm(1.27)
+        bib_style.paragraph_format.first_line_indent = Cm(-1.27)
+        bib_style.paragraph_format.line_spacing = 1.0
+        bib_style.paragraph_format.space_before = Pt(0)
+        bib_style.paragraph_format.space_after = Pt(12)
+    except KeyError:
+        pass
+
     for idx, segs in enumerate(bib_runs_list):
         bp = doc.add_paragraph()
+        try:
+            bp.style = doc.styles["Bibliography"]
+        except KeyError:
+            pass
         bp.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
         bp.paragraph_format.left_indent = Cm(1.27); bp.paragraph_format.first_line_indent = Cm(-1.27)
         bp.paragraph_format.line_spacing = 1.0; bp.paragraph_format.space_after = Pt(12)

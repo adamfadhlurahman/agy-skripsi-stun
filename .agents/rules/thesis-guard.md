@@ -13,3 +13,7 @@ trigger: always_on
    - Always load `.agents/skills/thesis-pptx-builder/SKILL.md` (and `.agents/skills/canva-thesis-studio/SKILL.md` when editing a student Canva link) whenever building or adapting Proposal / Defense slides into `06. Output PPTX/`, enforcing anti-AI-slop rules and running `scripts/verify_pptx.py` + `scripts/render_pptx_qa.py` visual inspection.
    - When editing Indonesian-language thesis prose, slide text, or speaker notes, load `.agents/skills/humanizer-indonesia/SKILL.md` using the student's own calibrated voice profile (`voice-penulis-id.md`, never an example preset).
    - Always update `PROJECT_STATUS.md` after completing any phase or chapter.
+5. **Academic Figure, Table-Flow, & Bibliography Guard (`PER-9/PKN/2020`):**
+   - **Figures/Charts:** Match manuscript font (`Times New Roman`), use muted international-journal color palettes with clean `a`/`b` panel tags (zero rounded AI callout boxes, zero flashy backgrounds, zero AI-slop phrasing).
+   - **Tables & Figures Flow:** Keep figures and short tables (`<= 8` rows) whole on one page (`keep_with_next` + `cantSplit`); let long tables flow naturally with `cantSplit` + `tblHeader` (auto-repeating header row) without forcing large blank gaps.
+   - **Bibliography (`DAFTAR PUSTAKA`):** Lock `Bibliography` style (`styles.xml`) AND paragraphs to `justify`, hanging indent `1.27 cm`, single line spacing inside each entry, and `12 pt` spacing after each entry so Zotero Refresh never breaks formatting.
