@@ -18,6 +18,7 @@ import argparse
 import json
 import pathlib
 import re
+import sys
 from datetime import datetime, timezone
 
 from docx import Document
@@ -720,6 +721,7 @@ def main() -> None:
     parser.add_argument("--mode", choices=["proposal_form", "routing_slip"], default="proposal_form")
     parser.add_argument("--out", type=pathlib.Path, default=None, help="Override output .docx path")
     parser.add_argument("--allow-bullets", action="store_true", help="Allow bullet lists inside Kegiatan/Pembahasan")
+    parser.add_argument("--force", action="store_true", help="Overwrite existing manually edited or untracked output DOCX after user confirmation")
     args = parser.parse_args()
 
     cfg_path = args.config.resolve() if args.config.exists() else None
@@ -741,6 +743,13 @@ def main() -> None:
         )
         out_path = ws_root / cfg.get("paths", {}).get(default_key, fallback_rel)
 
+    scripts_dir = str(pathlib.Path(__file__).resolve().parent)
+    if scripts_dir not in sys.path:
+        sys.path.insert(0, scripts_dir)
+    from output_guard import check_overwrite_allowed, record_output
+
+    check_overwrite_allowed(out_path, workspace_root=ws_root, force=args.force)
+
     if args.mode == "proposal_form":
         warnings = build_proposal_form_docx(data, cfg, out_path, allow_bullets=args.allow_bullets)
     else:
@@ -749,6 +758,7 @@ def main() -> None:
     for w in warnings:
         print(w)
     verify_built_docx(out_path, args.mode)
+    record_output(out_path, workspace_root=ws_root, generator=f"build_consultation_docx.py:{args.mode}")
 
 
 if __name__ == "__main__":

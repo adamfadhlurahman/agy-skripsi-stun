@@ -21,3 +21,5 @@ Thumbs.db
 .env
 .env.*
 .kit_backup_*/
+.kit_backup_outputs/
+.kit_output_manifest.json

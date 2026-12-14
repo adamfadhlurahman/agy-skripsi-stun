@@ -14,6 +14,7 @@ import pathlib
 import re
 import secrets
 import string
+import sys
 import urllib.request
 import zipfile
 from datetime import datetime, timezone
@@ -1523,6 +1524,7 @@ def main():
     parser = argparse.ArgumentParser(description="Build Proposal or Complete Thesis DOCX from Markdown + Config.")
     parser.add_argument("--config", type=pathlib.Path, required=True, help="Path to thesis_config.json")
     parser.add_argument("--mode", choices=["proposal", "thesis", "skripsi"], default="thesis")
+    parser.add_argument("--force", action="store_true", help="Overwrite existing manually edited or untracked output DOCX after user confirmation")
     args = parser.parse_args()
     mode = "thesis" if args.mode in ("thesis", "skripsi") else "proposal"
 
@@ -1530,6 +1532,15 @@ def main():
     ws_root = cfg_path.parent
     cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
     apply_archetype_chapter_titles(cfg)
+
+    scripts_dir = str(pathlib.Path(__file__).resolve().parent)
+    if scripts_dir not in sys.path:
+        sys.path.insert(0, scripts_dir)
+    from output_guard import check_overwrite_allowed, record_output
+
+    out_key = "output_proposal_docx" if mode == "proposal" else "output_skripsi_docx"
+    out_path = ws_root / cfg["paths"][out_key]
+    check_overwrite_allowed(out_path, workspace_root=ws_root, force=args.force)
 
     zmap_path = ws_root / cfg["zotero"]["map_file"]
     specs_path = ws_root / cfg["zotero"]["citation_specs_file"]
@@ -1589,12 +1600,11 @@ def main():
     if mode == "thesis":
         add_daftar_riwayat_hidup(doc, cfg)
 
-    out_key = "output_proposal_docx" if mode == "proposal" else "output_skripsi_docx"
-    out_path = ws_root / cfg["paths"][out_key]
     out_path.parent.mkdir(parents=True, exist_ok=True)
     doc.save(str(out_path))
     if tmp_tpl.exists():
         tmp_tpl.unlink()
+    record_output(out_path, workspace_root=ws_root, generator=f"build_thesis_docx.py:{mode}")
     print(f"OK: Built {mode.upper()} DOCX -> {out_path} ({len(cit_engine.emitted_keys)} {cit_provider} items)")
 
 

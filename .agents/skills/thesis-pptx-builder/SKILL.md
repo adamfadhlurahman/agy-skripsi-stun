@@ -73,7 +73,7 @@ Read [`references/slide-blueprints.md`](./references/slide-blueprints.md) for th
    - Build bespoke `300 DPI` Matplotlib charts matched via `configure_matplotlib_theme(theme)`.
    - Optionally generate + auto-trim `2–4` minimal editorial spot illustrations (`Cover`, `Closing`, and key conceptual slides).
 3. **Compile Deck via Dedicated Python Builder (`06. Output PPTX/build_proposal_pptx.py` or `build_defense_pptx.py`):**
-   - Use `scripts/pptx_kit.py` primitives so every shape, table, vector diagram, superscript/subscript, and speaker note stays 100% editable.
+   - Use `scripts/pptx_kit.py` primitives (`save_presentation_guarded` for saving!) so every shape, table, vector diagram, superscript/subscript, and speaker note stays 100% editable and protects manual PowerPoint edits from silent overwrite (pass `--force` only after user confirmation).
    - Include `Lampiran B1 / B2` backup slides at the end for technical matrices, model equations, or Q&A defense ammunition.
 4. **Run Multi-Gate Audit & Visual QA:**
    - Execute `scripts/verify_pptx.py` -> fix all reported issues until exit `0`.

@@ -106,9 +106,22 @@ try {{
 def main() -> None:
     parser = argparse.ArgumentParser(description="Refresh Word TOC/SEQ/PAGE fields via Microsoft Word COM.")
     parser.add_argument("docx", type=pathlib.Path, help="Path to built .docx file")
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Refresh Word TOC/SEQ/PAGE fields via Microsoft Word COM.")
+    parser.add_argument("docx", type=pathlib.Path, help="Path to built .docx file")
     parser.add_argument("--author", default=None, help="Optional author override for core.xml metadata")
+    parser.add_argument("--force", action="store_true", help="Refresh existing manually edited or untracked output DOCX after user confirmation")
     args = parser.parse_args()
+
+    scripts_dir = str(pathlib.Path(__file__).resolve().parent)
+    if scripts_dir not in sys.path:
+        sys.path.insert(0, scripts_dir)
+    from output_guard import check_overwrite_allowed, record_output
+
+    ws_root = pathlib.Path(__file__).resolve().parent.parent
+    check_overwrite_allowed(args.docx, workspace_root=ws_root, force=args.force)
     update_word_fields(args.docx, author_override=args.author)
+    record_output(args.docx, workspace_root=ws_root, generator="update_word_fields.py")
 
 
 if __name__ == "__main__":

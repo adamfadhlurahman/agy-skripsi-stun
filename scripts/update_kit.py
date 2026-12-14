@@ -53,6 +53,7 @@ PROTECTED_EXACT_FILES = {
     "PROJECT_STATUS.md",
     "thesis_config.json",
     ".env",
+    ".kit_output_manifest.json",
     ".agents/skills/humanizer-indonesia/references/voice-penulis-id.md",
 }
 

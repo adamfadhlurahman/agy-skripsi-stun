@@ -52,6 +52,7 @@ Whenever a student arrives with existing work (a blueprint, outline, literature 
    - Present a short checklist showing: **(a) Phases already covered by their files** (marked `[x]`), **(b) Any small missing prerequisites** (e.g., Zotero map, voice calibration, or dataset check), and **(c) Exact next phase AGY will execute through Phase 7**. Ask for confirmation before editing or drafting.
 4. **Execute Through Completion (Phase 7):**
    - Run all remaining phases seamlessly—always finishing with `audit_manuscript.py`, `humanizer-indonesia`, `generate_citation_specs.py`, `build_thesis_docx.py`, `update_word_fields.py`, and `verify_thesis_docx.py` so the final `.docx` is genuinely complete and verified.
+   - **Manual-Edit Safeguard:** If any build or refresh command hits `[GUARD_BLOCKED]` (exit code `2`), stop immediately, tell the student in Bahasa Indonesia which `.docx`/`.pptx` file appears to have manual edits (or predates manifest tracking), and ask whether to overwrite (`--force`, auto-saving a snapshot to `.kit_backup_outputs/`), export to a new filename, or cancel.
 
 ---
 
