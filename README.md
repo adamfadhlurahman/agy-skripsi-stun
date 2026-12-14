@@ -79,13 +79,19 @@ When building slides for **Seminar Proposal** or **Sidang Akhir**, students choo
 
 ## Upgrading an Existing Workspace (Without Losing Any Progress)
 
-Already using an older version of this starter kit (via `git clone` or **Download ZIP**) with your own drafts in `01.`–`05.`, `PROJECT_STATUS.md`, `thesis_config.json`, or `voice-penulis-id.md`? Upgrade cleanly in seconds without starting over:
+Already using an older version of this starter kit (via `git clone` or **Download ZIP**) with your own drafts in `01.`–`05.`, `PROJECT_STATUS.md`, `thesis_config.json`, or `voice-penulis-id.md`? You always jump **directly to the latest release in one step** (no incremental step-by-step upgrades needed):
 
-* **Option A · In Any AI Chat (Recommended for Complete Beginners / Any Old Version):**
-  Open your old thesis folder in AGY / Claude Code / Cursor and paste this single sentence:
-  > *"Tolong download `https://raw.githubusercontent.com/adamfadhlurahman/agy-skripsi-stun/main/scripts/update_kit.py` ke `scripts/update_kit.py`, lalu jalankan `python scripts/update_kit.py` agar fitur PPTX (Phase 5B & 7B) dan Canva masuk tanpa menghapus progres dan file skripsiku."*
+* **Fastest Path · Already on the Canva / PPTX Release (or any workspace that already has `scripts/update_kit.py`):**
+  Simply run one command in your thesis folder (or ask your AI agent: *"Jalankan `python scripts/update_kit.py` biar masuk fitur Formulir Konsultasi Proposal & update terbaru"*):
+  ```powershell
+  python scripts/update_kit.py
+  ```
 
-* **Option B · One-Line Terminal Command (From Any Old Version Missing `update_kit.py`):**
+* **From Early Versions (No PPTX / Canva / `update_kit.py` Yet) — In Any AI Chat (Recommended for Beginners):**
+  Open your old thesis folder in AGY / Claude Code / Cursor and paste this single sentence (it installs PPTX Phase 5B/7B, Canva integration, and Formulir Konsultasi Proposal all at once):
+  > *"Tolong download `https://raw.githubusercontent.com/adamfadhlurahman/agy-skripsi-stun/main/scripts/update_kit.py` ke `scripts/update_kit.py`, lalu jalankan `python scripts/update_kit.py` agar seluruh fitur terbaru (PPTX, Canva, dan Formulir Konsultasi Proposal) masuk tanpa menghapus progres dan file skripsiku."*
+
+* **From Early Versions — One-Line Terminal Command (No `update_kit.py` Yet):**
   * **Windows (PowerShell):**
     ```powershell
     python -c "import urllib.request, pathlib; pathlib.Path('scripts').mkdir(exist_ok=True); pathlib.Path('scripts/update_kit.py').write_bytes(urllib.request.urlopen('https://raw.githubusercontent.com/adamfadhlurahman/agy-skripsi-stun/main/scripts/update_kit.py').read())"; python scripts/update_kit.py
@@ -94,11 +100,6 @@ Already using an older version of this starter kit (via `git clone` or **Downloa
     ```bash
     curl -fsSL https://raw.githubusercontent.com/adamfadhlurahman/agy-skripsi-stun/main/scripts/update_kit.py -o scripts/update_kit.py && python3 scripts/update_kit.py
     ```
-
-* **Option C · Workspaces Already Including `update_kit.py`:**
-  ```powershell
-  python scripts/update_kit.py
-  ```
 
 ### What `update_kit.py` Protects vs Updates Automatically
 * **100% Protected (Never Overwritten):** `01. Literature/`, `02. Data & Analysis/`, `03. Drafts/`, `04. Output DOCX/`, `05. Voice Reference/`, existing files in `06. Output PPTX/` & `templates/custom_pptx_reference/`, `.research/`, `.env`, and `.agents/skills/humanizer-indonesia/references/voice-penulis-id.md`.
