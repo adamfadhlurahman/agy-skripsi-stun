@@ -170,6 +170,14 @@ Then lock **`03. Drafts/Blueprint Skripsi.md`** (written in Bahasa Indonesia) as
    python scripts/verify_thesis_docx.py --config thesis_config.json --mode proposal
    ```
    *(If Notion is connected: update `Stage` to `"4. Drafting"` and run `python scripts/sync_notion.py mark-cited --config thesis_config.json` so cited papers flip to `"Cited in Draft"` and the Notion dashboard progress bar updates automatically).*
+5. **Supplementary Proposal Consultation Form (`04. Output DOCX/Formulir_Konsultasi_Proposal.docx` — Separate File):**
+   - Proactively ask the student if they also need the standalone consultation form alongside their Proposal `.docx` (and also support users who jump straight here with guidance notes or a portal *Riwayat Bimbingan* screenshot).
+   - **Proactive Data Collection:** Ask cleanly for any missing fields: **`Nama Lengkap`**, **`NIM`**, session numbers (**`Bimbingan ke-`**), **`Tanggal Pelaksanaan`**, and raw topics/advisor feedback discussed (`Kegiatan/Pembahasan`). Gently remind them if fewer than 2 sessions are supplied (`PER-9/PKN/2020` Art. 6(9)(a) requires at least **2 proposal consultations**).
+   - **Narrative Paragraph Formatting Rule:** Rewrite/polish the student's raw notes into **flowing formal narrative paragraph prose** (never use bullet points `-`/`*`/`1.` unless the student explicitly requests bullets), matching the columns of the standalone form without adding extraneous fields. Save to `03. Drafts/konsultasi_proposal.json` and run:
+     ```powershell
+     python scripts/build_consultation_docx.py --config thesis_config.json --mode proposal_form
+     ```
+     *(Or pass `--mode routing_slip` if the student's study program specifically asks for the complete `PER-9/PKN/2020` Annex II Routing Slip Cover + Sections A–R using `NPM` instead).*
 
 ---
 

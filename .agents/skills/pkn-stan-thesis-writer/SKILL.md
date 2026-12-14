@@ -37,6 +37,10 @@ This skill enforces physical typography, complete front-to-back manuscript struc
 1. Front Matter: Title Page (Cover), Proposal Approval Page (`PERSETUJUAN PROPOSAL SKRIPSI`), Table of Contents (+ Lists of Tables/Figures/Appendices if applicable).
 2. Main Body: Chapter I Introduction, Chapter II Literature Review, Chapter III Research Methodology (or archetype equivalent).
 3. Back Matter: References + Research Schedule Appendix (+ survey/interview instruments if applicable).
+4. **Standalone Supplementary Form (Generated Separately via `scripts/build_consultation_docx.py`):**
+   - **Default Proposal Form (`--mode proposal_form`):** Generates separate `04. Output DOCX/Formulir_Konsultasi_Proposal.docx` matching the official standalone form (`FORMULIR KONSULTASI PENYUSUNAN PROPOSAL SKRIPSI DENGAN DOSEN PEMBIMBING`), **without an outer page border (`bingkai`)**, using **`NIM`**, a 4-column grid (`Bimbingan ke-`, `Kegiatan/Pembahasan`, `Tanggal Pelaksanaan`, `Paraf Dosen Pembimbing`), the accountability statement (*"lembar konsultasi penyusunan skripsi ini..."*), and right-aligned `Mahasiswa` + Name + `NIM` signature lines.
+   - **Narrative-Only Cell Rule:** Inside `Kegiatan/Pembahasan`, always write **clean, formal narrative paragraph prose** (NO bullet points or numbered sub-lists unless the student explicitly requests bullets), zero em-dashes, and zero first/second-person pronouns.
+   - **Optional Full Routing Slip (`--mode routing_slip`):** Generates the complete `PER-9/PKN/2020` Annex II *Routing Slip Penyusunan Skripsi* (`NPM`, Cover + Sections A–R) into `04. Output DOCX/Routing_Slip_Skripsi.docx`, pre-filling Section D from `03. Drafts/konsultasi_proposal.json`.
 
 ### B. Complete Thesis Structure (`PER-9` 3.1.1–3.1.3)
 * **Recommended Word Count (`3.1.2.2`):** **`5,000` to `20,000` words** across Chapters I–V.

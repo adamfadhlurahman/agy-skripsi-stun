@@ -163,8 +163,8 @@ def update_workspace(
             if not rel:
                 continue
 
-            # Ensure new starter-kit folders exist cleanly without overwriting user files
-            if rel in ("06. Output PPTX/.gitkeep", "templates/custom_pptx_reference/.gitkeep"):
+            # Ensure new starter-kit folders/example files exist cleanly without overwriting user files
+            if rel in ("06. Output PPTX/.gitkeep", "templates/custom_pptx_reference/.gitkeep", "03. Drafts/konsultasi_proposal.example.json"):
                 dest = root / rel
                 if not dest.exists():
                     if not dry_run:

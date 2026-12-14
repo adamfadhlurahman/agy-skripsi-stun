@@ -45,6 +45,9 @@ You **never need to memorize commands**. Open the AGY chat panel and send whiche
 * **If you already passed Proposal (have Chapters I–III) and need Data Analysis + Chapters IV–V:**
   > *"Hi, I already have my Proposal (Chapters I–III) and my dataset in `02. Data & Analysis/`. Please audit my Chapters I–III, run the analysis, write Chapters IV–V, and compile `Complete_Thesis.docx`."*
 
+* **If you just need your Proposal Consultation Form (`Formulir Konsultasi Proposal.docx`) ready to sign:**
+  > *"Hi, please generate `Formulir_Konsultasi_Proposal.docx` for my proposal submission. Tell me what guidance dates and discussion details you need, or check my attached guidance screenshot/notes."*
+
 * **If you already finished Chapters I–V and just need humanizing, compliance audits, or Word `.docx` formatting:**
   > *"Hi, I already drafted Chapters I–V in `03. Drafts/`. Please polish the Indonesian prose, run compliance/anti-plagiarism checks, link citations, and export the final `.docx`."*
 

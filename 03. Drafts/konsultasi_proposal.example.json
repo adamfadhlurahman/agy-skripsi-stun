@@ -1,0 +1,16 @@
+{
+  "nama": "[Full Student Name]",
+  "nim": "[Student ID / NIM]",
+  "sessions": [
+    {
+      "bimbingan_ke": 1,
+      "tanggal": "23 Oktober 2026",
+      "kegiatan_pembahasan": "Pembahasan latar belakang masalah, perumusan masalah, dan penentuan variabel penelitian pada draf proposal skripsi. Dosen memberikan masukan terkait penajaman *research gap* dari jurnal terdahulu, penyelarasan objek dan periode data penelitian, serta penambahan batasan ruang lingkup agar rancangan analisis tetap fokus dan terukur."
+    },
+    {
+      "bimbingan_ke": 2,
+      "tanggal": "4 Desember 2026",
+      "kegiatan_pembahasan": "Reviu Bab II dan Bab III serta finalisasi rancangan metode penelitian proposal skripsi. Dosen menyetujui garis besar proposal dengan catatan penyempurnaan minor pada definisi operasional variabel, penetapan teknik pengujian statistik, dan penyesuaian tata tulis sesuai `PER-9/PKN/2020` sebelum proposal disahkan."
+    }
+  ]
+}

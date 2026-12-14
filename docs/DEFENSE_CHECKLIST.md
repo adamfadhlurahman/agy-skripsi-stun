@@ -7,7 +7,7 @@ Before submitting your Proposal or Complete Thesis to your advisor, portal, or T
 - [ ] **Margins & Typography:** A4 paper (`4 cm` left/top, `3 cm` right/bottom, `7.5 cm` top on every new `BAB` first page), `Times New Roman 12 pt`, `2.0` line spacing, `1.27 cm` first-line indent.
 - [ ] **Page Numbering:** Lowercase Roman (`i, ii, ...`) at top-right for Front Matter (Title Page unnumbered); Arabic (`1, 2, ...`) at bottom-center on chapter first pages and top-right on continuation pages.
 - [ ] **Lists & Abstract:** List of Tables / Figures / Appendices included when `>= 3` items; Abstract `<= 250` words at `1.0` spacing with Keywords.
-- [ ] **Back Matter:** References, Appendices, and Curriculum Vitae (`DAFTAR RIWAYAT HIDUP`) are complete and legible.
+- [ ] **Back Matter & Forms:** References, Appendices, Curriculum Vitae (`DAFTAR RIWAYAT HIDUP`), and standalone Proposal Consultation Form (`04. Output DOCX/Formulir_Konsultasi_Proposal.docx` or `Routing_Slip_Skripsi.docx` if required) are complete and legible.
 
 ## 2. Live Zotero & Word Fields
 - [ ] Open the built `.docx` in Microsoft Word -> click **Zotero -> Refresh** and verify all in-text citations and `DAFTAR PUSTAKA` update cleanly.

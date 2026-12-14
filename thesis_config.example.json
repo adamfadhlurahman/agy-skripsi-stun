@@ -52,7 +52,10 @@
   "paths": {
     "template_docx": "templates/Template_Proposal_PKN_STAN_Blank.docx",
     "output_proposal_docx": "04. Output DOCX/Proposal_Thesis.docx",
+    "output_formulir_konsultasi_proposal_docx": "04. Output DOCX/Formulir_Konsultasi_Proposal.docx",
+    "output_routing_slip_docx": "04. Output DOCX/Routing_Slip_Skripsi.docx",
     "output_skripsi_docx": "04. Output DOCX/Complete_Thesis.docx",
+    "konsultasi_proposal_file": "03. Drafts/konsultasi_proposal.json",
     "output_proposal_pptx": "06. Output PPTX/Proposal_Presentation.pptx",
     "output_skripsi_pptx": "06. Output PPTX/Defense_Presentation.pptx",
     "pptx_assets_dir": "06. Output PPTX/assets",
