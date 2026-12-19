@@ -27,9 +27,11 @@ Follow [`references/custom-design-adaptation.md`](./references/custom-design-ada
 
 Every single deck—whether STAN Default or Custom Adapted—MUST enforce all six rules below:
 
-1. **100% Native Editable PowerPoint Elements:**
-   - Use `scripts/pptx_kit.py` primitives (`add_cover_slide`, `add_chrome`, `add_textbox`, `add_rect`, `add_tint_band`, `add_dark_card`, `add_circle_num`, `add_arrow_right`, `add_arrow_down`, `add_styled_table`, `add_closing_slide`).
-   - Formulas, symbols, and inline citations MUST use native XML superscript/subscript markup (`CO~2~e`, `R^2^`, `^[1,2]^`) inside editable text boxes—**never** screenshot tables or paste images of text!
+1. **100% Native Editable PowerPoint Elements (Zero Fake `|` Tables & Flat-Bold Walls):**
+   - Use `scripts/pptx_kit.py` primitives (`add_cover_slide`, `add_chrome`, `add_textbox`, `add_rect`, `add_tint_band`, `add_dark_card`, `add_circle_num`, `add_arrow_right`, `add_arrow_down`, `add_styled_table`, `add_kpi_stack`, `add_closing_slide`).
+   - **Real visual hierarchy:** ALWAYS pair **bold** headings/kickers (`theme.primary` or accent) with **regular** muted body/bullets (`theme.slate`). Never leave an entire card or paragraph bold.
+   - **Real native tables & KPI strips:** Always use `add_styled_table(..., highlight_rows={...})` (horizontal rules only, subtle zebra rows, soft highlight on pivot/baseline rows) and `add_kpi_stack` / thin vertical hairlines. **Never** simulate tables or KPI bars with `|` pipe characters (`verify_pptx.py` blocks this!).
+   - Formulas, symbols, and inline citations MUST use native XML superscript/subscript markup (`CO~2~e`, `R^2^`, `^[1,2]^`) or clean Unicode math (`×`, `−`, `≤`, `≥`, `≠`, `Σ`, `α`, `τ`, `φ`) inside editable text boxes — **never** screenshot tables or paste raw ASCII (`CO2`, `<=`, `>=`, `!=`)!
 2. **Minimum Legible Typography ("No Tiny Text"):**
    - **Titles:** `20–26 pt` (`18 pt` absolute floor).
    - **Body / Cards / Callouts:** `10.5–12.0 pt` target (`10.0 pt` hard floor).
@@ -39,7 +41,7 @@ Every single deck—whether STAN Default or Custom Adapted—MUST enforce all si
 3. **Relevant Visuals & 300 DPI Charts on Visual Slides:**
    - Always configure `matplotlib` with `configure_matplotlib_theme(theme)` from `scripts/pptx_kit.py` so every chart (`300 DPI`, zero top/right spines, exact palette sync) blends seamlessly onto the slide canvas.
    - Generate or pull real empirical figures (`02. Data & Analysis/figures/` + proposal Gantt timeline / diagnostic / benchmark charts) sourced strictly from verified project data.
-   - Where AGY's `image-generator` subagent is available and `presentation.include_illustrations` is `true`, generate 2–4 clean editorial illustrations matching the deck canvas (`Cover hero`, `Closing architectural/concept visual`, plus 1–2 conceptual scope/audit spot illustrations) and insert them cleanly using `add_picture_fit(..., auto_trim=True)` (which trims excess white borders via Pillow). If `image-generator` is unavailable or skipped, build crisp native vector diagrams (`add_circle_num`, `add_rect`, flow arrows) instead of leaving blank boxes or stock clichés.
+   - Where AGY's `image-generator` subagent is available and `presentation.include_illustrations` is `true`, generate 2–4 clean editorial illustrations matching the deck canvas (`Cover hero`, `Closing architectural/concept visual`, plus 1–2 conceptual scope/audit spot illustrations) and insert them cleanly using `add_picture_fit(..., auto_trim=True, snap_bg_hex=theme.canvas_hex)` so exterior background pixels snap seamlessly to **both white and tinted** slide canvases with zero faint box seams! If `image-generator` is unavailable or skipped, build crisp native vector diagrams (`add_circle_num`, `add_rect`, flow arrows) instead of leaving blank boxes or stock clichés.
 4. **Contrast, Anti-Monotony Layout Rhythm & Zero Shadows:**
    - `pptx_kit.py` strips PowerPoint default drop shadows (`clear_effects`).
    - Dark solid-filled cards (`add_dark_card`) MUST render white body text and WCAG AA (`>= 4.5:1`) highlight colors (`pick_contrast_colors`). Never place dark text on dark fill or pale accent text on white!
@@ -58,7 +60,7 @@ Every single deck—whether STAN Default or Custom Adapted—MUST enforce all si
      ```powershell
      python scripts/render_pptx_qa.py "06. Output PPTX/<DeckName>.pptx" --out-dir "06. Output PPTX/qa_preview"
      ```
-     Then inspect EVERY generated `sl_01.png .. sl_NN.png` visually via `read_file` to verify zero overlapping labels, zero clipped text boxes, crisp margins, readable contrast, and balanced slide density. Fix and re-verify any slide that looks cramped before finalizing.
+     Then inspect EVERY generated `sl_01.png .. sl_NN.png` visually via `read_file` acting as a strict **thesis examiner + art director** (check 1-second bold/regular hierarchy, zero fake `|` tables, zero wrapped kickers, zero accent bars crossing titles, zero illustration box seams, zero clipped chart legends/footnotes, readable contrast, and varied slide rhythm). Fix and re-verify any slide that looks cramped or amateur before finalizing.
 
 ---
 

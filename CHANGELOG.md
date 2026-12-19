@@ -4,6 +4,21 @@ Semua perubahan nyata dicatat berdasarkan riwayat commit di repository `adamfadh
 
 ---
 
+## v1.6.2 (2026-12-19) - Cross-Track Editorial Craft Parity (STAN Default & Custom Template)
+
+Menyamakan standar selera desain `v1.6.1` ke seluruh jalur pembuatan slide (**Default PKN STAN** & **Adaptasi Template Sendiri `.pptx`**), tidak hanya Canva.
+
+- **Audit otomatis baru di `scripts/verify_pptx.py`:**
+  - **`ERROR`** jika ditemukan tabel/strip palsu berbasis karakter `|` di textbox (`>= 2` pipe); wajib pakai `add_styled_table()` atau strip KPI native.
+  - **`WARN`** untuk blok isi/kartu yang **100% bold rata** (`>= 80` karakter tanpa pembeda judul bold vs isi reguler).
+  - **`WARN`** untuk notasi ASCII mentah (`CO2`, `CO2e`, `<=`, `>=`, `!=`); wajib subscript/superscript XML (`CO~2~e`) atau simbol Unicode (`≤`, `≥`, `≠`).
+- **Peningkatan `scripts/pptx_kit.py`:**
+  - `add_styled_table()` kini mendukung `highlight_rows` & `highlight_color` untuk menyorot baris pivot/baseline secara halus pada tabel zebra bergaris horizontal.
+  - `add_picture_fit()` kini mendukung `snap_bg_hex` & `snap_tolerance` (terhubung ke `snap_canvas_bg.py`) agar ilustrasi menyatu mulus tanpa bingkai samar di kanvas putih **maupun berwarna/tinted** milik template custom.
+- **Panduan lintas track (`thesis-pptx-builder/SKILL.md` & `custom-design-adaptation.md`):** mewajibkan *Art-Director Critic Pass* pada setiap PNG hasil render `render_pptx_qa.py` sebelum deck diserahkan ke mahasiswa.
+
+---
+
 ## v1.6.1 (2026-12-19) - Canva First-Try Craft & 2-Click Connect
 
 Pembaruan kualitas desain dan kemudahan koneksi Canva agar hasil percobaan pertama langsung rapi (tetap mengikuti warna/tema template pilihan mahasiswa).
