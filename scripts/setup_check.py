@@ -80,7 +80,7 @@ def main() -> None:
     print(f"6. Author Voice Profile     : {'Calibrated (voice-penulis-id.md found)' if voice_exists else '[INFO] Not calibrated yet (will be created in Phase 3)'}")
 
     canva_cli = shutil.which("canva")
-    print(f"7. Optional Canva CLI       : {'[OK] Installed (' + canva_cli + ')' if canva_cli else '[INFO] Not installed (optional for Canva REST workflows; use Canva MCP or .pptx export)'}")
+    print(f"7. Optional Canva CLI       : {'[OK] Installed (' + canva_cli + ')' if canva_cli else '[INFO] Not installed (optional for REST scripts; in AGY use the 2-click Official Canva plugin card or .pptx export)'}")
 
     lo_or_win = (sys.platform == "win32") or bool(shutil.which("soffice") or shutil.which("libreoffice"))
     print(f"8. PPTX Visual PNG Renderer : {'[OK] Available (PowerPoint COM / LibreOffice)' if lo_or_win else '[INFO] Install LibreOffice for automated slide PNG previews'}")

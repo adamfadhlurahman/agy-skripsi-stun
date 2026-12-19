@@ -1088,6 +1088,7 @@ def configure_matplotlib_theme(theme: ThemeTokens = STAN_DEFAULT_THEME) -> dict[
     plt.rcParams["savefig.dpi"] = 300
     plt.rcParams["axes.spines.top"] = False
     plt.rcParams["axes.spines.right"] = False
+    plt.rcParams["text.parse_math"] = False
     return {
         "primary": theme.primary_hex,
         "secondary": theme.secondary_hex,

@@ -4,6 +4,22 @@ Semua perubahan nyata dicatat berdasarkan riwayat commit di repository `adamfadh
 
 ---
 
+## v1.6.1 (2026-12-19) - Canva First-Try Craft & 2-Click Connect
+
+Pembaruan kualitas desain dan kemudahan koneksi Canva agar hasil percobaan pertama langsung rapi (tetap mengikuti warna/tema template pilihan mahasiswa).
+
+- **Playbook kualitas Canva lintas template (`.agents/skills/canva-thesis-studio/references/canva-craft-playbook.md`):**
+  - Wajib memisahkan elemen **judul/kicker bold** dan **deskripsi/bullet reguler** (karena `format_text` Canva MCP memformat seluruh elemen teks sekaligus) sehingga hierarki langsung terbaca.
+  - Melarang tabel palsu berbasis karakter `|`; wajib menyusun kolom sejajar native, zebra striping, highlight baris kunci, dan pemisah vertikal tipis untuk strip KPI.
+  - Wajib memakai simbol matematika Unicode nyata (`CO₂e`, `R²`, `×`, `−`, `≤`, `≥`, `Σ`, `α`, `τ`, `φ`) dan menjaga grafik `300 DPI` bebas tabrakan label/legend.
+  - Menambahkan **Art-Director Critic Gate**: wajib memeriksa thumbnail tiap slide yang diubah dan memperbaiki semua cacat *sebelum* meminta konfirmasi *commit*.
+  - Mencatat jujur keterbatasan `font_family` di MCP serta cara unggah PNG paling stabil (`curl.exe --data-binary` untuk `create-upload-url`).
+- **Script baru `scripts/snap_canvas_bg.py` (Pillow, tanpa dependency tambahan):** melakukan *border-seeded flood fill* untuk menyamakan latar luar ilustrasi dengan kode hex kanvas slide (atau transparan) agar tidak muncul kotak/bingkai samar, sekaligus menjaga detail terang di dalam ilustrasi tetap utuh.
+- **Perbaikan `scripts/pptx_kit.py`:** menambahkan `plt.rcParams["text.parse_math"] = False` di `configure_matplotlib_theme()` agar simbol mata uang seperti `US$18–32` tidak salah diparsing sebagai mode matematika Matplotlib.
+- **Koneksi Canva 2 klik lebih ramah pemula (`SKILL.md`, `docs/ECOSYSTEM_SETUP.md`, `docs/BEGINNER_GUIDE.md`, `setup_check.py`):** memprioritaskan kartu plugin resmi Canva (`<plugin-card catalog-id="canva">`) langsung di chat Antigravity (tanpa terminal/API key), membedakan jelas login Canva MCP vs `@canva/cli` opsional, serta merapikan penomoran daftar MCP di `ECOSYSTEM_SETUP.md`.
+
+---
+
 ## v1.6.0 (2026-12-19) - Sempro-Ready Update
 
 Pembaruan besar untuk persiapan Seminar Proposal (`Phase 5C`) dan peningkatan struktur PPT Sempro (`Phase 5B`) lintas seluruh metode penelitian.
