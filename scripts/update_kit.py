@@ -99,6 +99,14 @@ def _patch_project_status(status_path: pathlib.Path) -> list[str]:
             txt = txt[: m5.end()] + "\n" + line_5b + txt[m5.end() :]
             changes.append("Phase 5B")
 
+    if "Phase 5C" not in txt:
+        p5b_pat = re.compile(r"(^- \[[ xX]\] \*\*Phase 5B.*$)", re.MULTILINE)
+        m5b = p5b_pat.search(txt)
+        line_5c = "- [ ] **Phase 5C *(Sempro-Ready)*:** Run Readiness Audit & Build Sempro Defense Studio (`06. Output PPTX/Sempro_Defense_Studio.html`)"
+        if m5b:
+            txt = txt[: m5b.end()] + "\n" + line_5c + txt[m5b.end() :]
+            changes.append("Phase 5C")
+
     if "Phase 7B" not in txt:
         p7_pat = re.compile(r"(^- \[[ xX]\] \*\*Phase 7:.*$)", re.MULTILINE)
         m7 = p7_pat.search(txt)

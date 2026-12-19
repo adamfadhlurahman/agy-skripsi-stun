@@ -1,0 +1,1257 @@
+{
+  "version": "1.0.0",
+  "note": "Bank pola pertanyaan Sempro teranonimisasi berbasis sintesis 2.188 baris pertanyaan riil lintas ASP/MKN/MAP (648 Tentang Skripsi, 91 penguji dengan >=3 catatan untuk kalibrasi arketipe) dan pedoman PER-9/PKN/2020. Bebas nama dosen asli.",
+  "empirical_basis": {
+    "total_responses": 87,
+    "total_question_rows": 2188,
+    "tentang_skripsi_rows": 648,
+    "komprehensif_rows": 1257,
+    "current_issue_rows": 279,
+    "normalized_examiners_approx": 135,
+    "archetype_sample_n": 91
+  },
+  "archetypes": [
+    {
+      "id": "metodologis",
+      "label": "Metodologis & Uji Ketat",
+      "empirical_share_pct": 42.9,
+      "summary": "Fokus membedah pemilihan model/metode dibanding alternatif, validitas proksi/data, asumsi dasar, dan alur uji langkah demi langkah."
+    },
+    {
+      "id": "substansi",
+      "label": "Substansi, Ekspektasi & Implikasi",
+      "empirical_share_pct": 17.6,
+      "summary": "Fokus pada keselarasan rumusan masalah dengan tujuan dan ekspektasi output, serta manfaat praktis yang konkret dan tidak normatif bagi instansi."
+    },
+    {
+      "id": "format",
+      "label": "Perfeksionis Format, Sistematika & Grafik",
+      "empirical_share_pct": 12.1,
+      "summary": "Fokus pada kerapian tata tulis PER-9/PKN/2020, kalimat efektif, konsistensi judul dengan isi, serta kejelasan sumber dan interpretasi grafik."
+    },
+    {
+      "id": "urgensi",
+      "label": "Skeptis Urgensi, Gap & Logika Berpikir",
+      "empirical_share_pct": 11.0,
+      "summary": "Menguji apakah masalah benar-benar urgent, apa kebaruan nyata dibanding studi terdahulu, dan apakah mahasiswa paham alur logika tanpa membaca slide."
+    },
+    {
+      "id": "sitasi",
+      "label": "Auditor Sitasi & Literatur Asli",
+      "empirical_share_pct": 9.9,
+      "summary": "Memverifikasi keakuratan kutipan langsung ke PDF sumber asli, kelengkapan aplikasi referensi (Zotero/Mendeley), dan kualitas jurnal rujukan."
+    },
+    {
+      "id": "teori_regulasi",
+      "label": "Konseptual, Teori & Regulasi",
+      "empirical_share_pct": 6.6,
+      "summary": "Meminta penjelasan istilah teknis dengan bahasa sederhana, menguji kedekatan grand theory dengan topik, dan mengecek dasar hukum terbaru."
+    }
+  ],
+  "difficulty_levels": [
+    {
+      "id": "hijau",
+      "label": "Standar / Konfirmasi",
+      "description": "Pertanyaan dasar alur proposal, konsistensi RM, definisi, dan kerapian format."
+    },
+    {
+      "id": "kuning",
+      "label": "Kritis / Substantif",
+      "description": "Menguji urgensi, keterkaitan teori, regulasi, justifikasi sampel/proksi, dan manfaat instansi."
+    },
+    {
+      "id": "merah",
+      "label": "Killer / Probe Tajam",
+      "description": "Menyerang titik lemah metode alternatif, bias/endogenitas, bukti kalimat asli PDF, dan blind pitch."
+    },
+    {
+      "id": "biru",
+      "label": "Bonus Opsional (Di Luar Proposal)",
+      "description": "Current issue kebijakan publik/APBN dan konsep dasar lintas prodi (terpisah dari inti Bab I-III)."
+    }
+  ],
+  "core_sempro_patterns": [
+    {
+      "id": "S01",
+      "section": "Bab I",
+      "difficulty": "hijau",
+      "archetype": "urgensi",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Apa alasan utama memilih topik dan objek penelitian ini dibandingkan topik lain di program studi?",
+      "probe_goal": "Menguji motivasi ilmiah berbasis fenomena nyata, bukan sekadar mudah atau ikut-ikutan.",
+      "answer_framework": "Sampaikan 1 data/fenomena resmi + 1 celah kebijakan/literatur + kaitan langsung dengan bidang keilmuan prodi.",
+      "followup_trap": "Apakah fenomena tersebut juga terjadi di instansi/daerah lain? Mengapa bukan objek pembanding itu?"
+    },
+    {
+      "id": "S02",
+      "section": "Bab I",
+      "difficulty": "kuning",
+      "archetype": "urgensi",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Seberapa kuat urgensi masalah ini? Apa konsekuensi konkret jika penelitian ini tidak dilakukan?",
+      "probe_goal": "Membedakan masalah riset yang berdampak fiskal/tata kelola dari sekadar deskripsi rutin.",
+      "answer_framework": "Tautkan masalah dengan besaran angka (anggaran/penerimaan/risiko audit/layanan) dari dokumen resmi yang tercantum di Bab I.",
+      "followup_trap": "Apakah masalah itu baru muncul sementara saja atau memang masalah struktural?"
+    },
+    {
+      "id": "S03",
+      "section": "Bab I",
+      "difficulty": "merah",
+      "archetype": "urgensi",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Apa kebaruan (novelty) proposal ini dibanding penelitian terdahulu yang paling mirip? Rasanya topik ini sudah sering diteliti.",
+      "probe_goal": "Menguji pemahaman jujur atas posisi riset dalam peta literatur.",
+      "answer_framework": "Akui studi terdekat secara eksplisit, lalu tunjukkan perbedaan spesifik pada periode/regulasi baru, metode, proksi, atau unit analisis dengan klaim lembut.",
+      "followup_trap": "Kalau perbedaannya hanya menambah tahun atau mengganti objek, apakah kontribusinya cukup untuk level D-IV?"
+    },
+    {
+      "id": "S04",
+      "section": "Bab I",
+      "difficulty": "hijau",
+      "archetype": "format",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Mengapa judul ditulis demikian? Apakah seluruh kata kunci pada judul sudah tercermin dalam rumusan masalah dan metode?",
+      "probe_goal": "Mengecek konsistensi judul, RM, dan lingkup desain.",
+      "answer_framework": "Petakan tiap frasa penting judul langsung ke RM, variabel/fokus, periode, dan metode.",
+      "followup_trap": "Apakah ada istilah di judul yang menjanjikan pengujian kausal padahal metodenya hanya deskriptif?"
+    },
+    {
+      "id": "S05",
+      "section": "Bab I",
+      "difficulty": "kuning",
+      "archetype": "format",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Pada grafik atau tabel di Latar Belakang, itu data apa, diambil dari mana, dan bagaimana cara menginterpretasikannya?",
+      "probe_goal": "Memastikan mahasiswa benar-benar memahami dan memverifikasi visual pembuka di Bab I.",
+      "answer_framework": "Sebutkan nama indikator, satuan, periode, instansi penerbit, cara pengolahan (langsung/diolah), dan 1 pesan utama grafik.",
+      "followup_trap": "Mengapa periode grafik berhenti di tahun tersebut? Apakah ada revisi angka terbaru?"
+    },
+    {
+      "id": "S06",
+      "section": "Bab I",
+      "difficulty": "merah",
+      "archetype": "urgensi",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Jelaskan rumusan masalah dan alur logika proposalmu tanpa melihat slide atau naskah!",
+      "probe_goal": "Menguji penguasaan substantif murni, bukan hafalan teks presentasi.",
+      "answer_framework": "Rangkum dalam 4 kalimat: fenomena inti, celah riset, inti RM1..RMk, dan cara menjawab tiap RM.",
+      "followup_trap": "Dari RM yang baru disebutkan, mana yang paling berat untuk dijawab dan mengapa?"
+    },
+    {
+      "id": "S07",
+      "section": "Bab I",
+      "difficulty": "hijau",
+      "archetype": "substansi",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Apakah setiap rumusan masalah sudah memiliki pasangan tujuan penelitian yang selaras satu-ke-satu?",
+      "probe_goal": "Mengecek koherensi struktural Bab I.",
+      "answer_framework": "Bacakan pasangan RM1->T1, RM2->T2, dst., sambil menegaskan kata kerja operasionalnya (menganalisis/menguji/merancang).",
+      "followup_trap": "Mengapa menggunakan kata 'pengaruh' jika RM berbunyi 'bagaimana'?"
+    },
+    {
+      "id": "S08",
+      "section": "Bab I",
+      "difficulty": "kuning",
+      "archetype": "substansi",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Siapa yang akan benar-benar menggunakan hasil penelitian ini? Manfaat praktis yang ditulis masih terasa terlalu normatif.",
+      "probe_goal": "Mendorong manfaat yang terukur bagi instansi spesifik, bukan kalimat umum 'menambah wawasan'.",
+      "answer_framework": "Sebutkan unit kerja konkret (mis. direktorat/KPP/Pemda/auditor internal), keputusan spesifik yang dibantu, dan bentuk output penelitian.",
+      "followup_trap": "Data atau temuan spesifik apa yang membuat rekomendasi itu bisa langsung ditindaklanjuti?"
+    },
+    {
+      "id": "S09",
+      "section": "Bab I",
+      "difficulty": "hijau",
+      "archetype": "substansi",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Apa batasan ruang lingkup penelitian ini, dan mengapa batasan tersebut ditetapkan?",
+      "probe_goal": "Memastikan fokus realistis agar selesai tepat waktu.",
+      "answer_framework": "Sebutkan batas objek, periode, lokasi, dan aspek yang sengaja tidak dicakup, disertai alasan data/regulasi.",
+      "followup_trap": "Apakah batasan itu tidak justru menghilangkan konteks terpenting dari fenomena?"
+    },
+    {
+      "id": "S10",
+      "section": "Bab I",
+      "difficulty": "kuning",
+      "archetype": "urgensi",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Mengapa periode penelitian dimulai dari tahun X dan berakhir di tahun Y?",
+      "probe_goal": "Menguji relevansi batas waktu terhadap regulasi, kejadian ekstrem (mis. pandemi), atau ketersediaan data.",
+      "answer_framework": "Kaitkan tahun awal dengan berlakunya aturan/ketersediaan seri data dan tahun akhir dengan data final/audited terbaru.",
+      "followup_trap": "Apakah adanya guncangan khusus di salah satu tahun itu tidak membiaskan tren keseluruhan?"
+    },
+    {
+      "id": "S11",
+      "section": "Bab I",
+      "difficulty": "merah",
+      "archetype": "substansi",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Apakah rumusan masalah tidak terlalu banyak atau terlalu melebar untuk diselesaikan dalam satu semester?",
+      "probe_goal": "Menguji kelayakan cakupan terhadap waktu dan ketersediaan data.",
+      "answer_framework": "Tunjukkan keterkaitan antar-RM (saling menopang dalam satu alur analisis) dan jadwal kerja realistis.",
+      "followup_trap": "Jika waktu atau data terpangkas, RM mana yang menjadi prioritas utama dan mana yang harus dipersempit?"
+    },
+    {
+      "id": "S12",
+      "section": "Bab I",
+      "difficulty": "hijau",
+      "archetype": "format",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Bagaimana struktur sistematika penulisan yang direncanakan dari Bab I sampai Bab V?",
+      "probe_goal": "Mengecek kepatuhan arketipe PER-9/PKN/2020 (Kuantitatif/Kualitatif/Simulasi/Desain).",
+      "answer_framework": "Jelaskan peran tiap bab dalam 1 kalimat ringkas sesuai arketipe yang dipilih.",
+      "followup_trap": "Mengapa memilih struktur Bab III-IV tersebut dibanding format arketipe lain?"
+    },
+    {
+      "id": "S13",
+      "section": "Bab I",
+      "difficulty": "kuning",
+      "archetype": "urgensi",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Dari beberapa faktor yang bisa memengaruhi fenomena ini, mengapa hanya fokus pada faktor atau objek yang dipilih?",
+      "probe_goal": "Menguji dasar seleksi fokus penelitian.",
+      "answer_framework": "Rujuk ke teori utama, literatur terdahulu, dan ketersediaan indikator terukur di sektor publik.",
+      "followup_trap": "Apakah tidak ada faktor eksternal dominan yang luput sehingga kesimpulan nanti menyesatkan?"
+    },
+    {
+      "id": "S14",
+      "section": "Bab I",
+      "difficulty": "hijau",
+      "archetype": "substansi",
+      "applies_to": [
+        "quantitative_causal",
+        "quantitative_descriptive"
+      ],
+      "question_template": "Apakah kalimat rumusan masalah sudah konsisten dengan jenis pertanyaan kuantitatif yang diuji?",
+      "probe_goal": "Menyelaraskan bahasa RM dengan desain uji statistik.",
+      "answer_framework": "Tunjukkan bahwa RM kausal menanyakan pengaruh/dampak/perbedaan yang terukur dengan hipotesis, sedangkan deskriptif fokus besaran/pola.",
+      "followup_trap": "Mengapa tidak sekalian merumuskan mekanisme perantara (mediasi) atau heterogenitas?"
+    },
+    {
+      "id": "S15",
+      "section": "Bab I",
+      "difficulty": "kuning",
+      "archetype": "urgensi",
+      "applies_to": [
+        "qualitative",
+        "mixed_methods"
+      ],
+      "question_template": "Mengapa pertanyaan penelitian kualitatif ini layak diangkat sebagai studi kasus tunggal atau lokus tertentu?",
+      "probe_goal": "Menguji alasan pemilihannya (intrinsic/instrumental/critical case).",
+      "answer_framework": "Jelaskan kekhasan kasus (percontohan, nilai anggaran besar, temuan audit unik, atau tahap implementasi awal).",
+      "followup_trap": "Kalau hanya satu lokus, seberapa jauh pelajarannya relevan untuk unit lain?"
+    },
+    {
+      "id": "S16",
+      "section": "Bab I",
+      "difficulty": "kuning",
+      "archetype": "urgensi",
+      "applies_to": [
+        "descriptive_simulation",
+        "descriptive_design"
+      ],
+      "question_template": "Apakah masalah operasional atau kebijakan yang disimulasikan/dirancang benar-benar ada bukti awal di lapangan?",
+      "probe_goal": "Mencegah perancangan solusi untuk masalah yang tidak nyata.",
+      "answer_framework": "Rujuk ke temuan audit, laporan kinerja, regulasi, atau alur proses berjalan yang teridentifikasi di Bab I.",
+      "followup_trap": "Siapa pemilik proses bisnis yang mengonfirmasi bahwa celah tersebut memang hambatan utama?"
+    },
+    {
+      "id": "S17",
+      "section": "Bab II",
+      "difficulty": "hijau",
+      "archetype": "teori_regulasi",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Mengapa memilih grand theory ini sebagai pijakan utama penelitian?",
+      "probe_goal": "Mengecek ketepatan lensa teori terhadap masalah sektor publik.",
+      "answer_framework": "Jelaskan 1 kalimat inti teori, siapa penggagasnya, dan bagaimana asumsi teori itu langsung menjelaskan hubungan/fenomena di proposal.",
+      "followup_trap": "Apa keterbatasan atau kritik utama terhadap teori tersebut?"
+    },
+    {
+      "id": "S18",
+      "section": "Bab II",
+      "difficulty": "merah",
+      "archetype": "teori_regulasi",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Apakah teori yang dipakai ini tidak terlalu jauh hubungannya dengan topik nyata di lapangan?",
+      "probe_goal": "Mematahkan kebiasaan menempelkan teori populer yang sebenarnya tidak nyambung.",
+      "answer_framework": "Petakan secara tegas elemen teori -> variabel/indikator nyata di objek penelitian. Jika memang agak jauh, catat untuk diganti teori yang lebih dekat.",
+      "followup_trap": "Mengapa tidak memakai teori implementasi kebijakan atau teori lain yang lebih spesifik?"
+    },
+    {
+      "id": "S19",
+      "section": "Bab II",
+      "difficulty": "kuning",
+      "archetype": "teori_regulasi",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Jelaskan istilah kunci atau jargon asing di proposalmu dengan bahasa paling sederhana (1-2 kalimat awam)!",
+      "probe_goal": "Menguji apakah mahasiswa paham konsep di luar hafalan definisi buku.",
+      "answer_framework": "Gunakan analogi singkat sektor publik/kehidupan sehari-hari, lalu kaitkan ke peran konsep tersebut dalam penelitian.",
+      "followup_trap": "Kalau konsepnya begitu, bagaimana cara membedakannya dari istilah serupa yang sering tertukar?"
+    },
+    {
+      "id": "S20",
+      "section": "Bab II",
+      "difficulty": "hijau",
+      "archetype": "teori_regulasi",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Dasar hukum atau standar akuntansi mana yang paling menentukan dalam topik ini, dan apakah sudah memakai aturan terbaru?",
+      "probe_goal": "Kekhasan kuat penguji PKN STAN: ketepatan regulasi UU/PP/PMK/SAP/PSAK.",
+      "answer_framework": "Sebutkan nomor aturan, tahun, pasal inti yang relevan, dan apakah ada perubahan/pencabutan aturan terbaru.",
+      "followup_trap": "Jika ada aturan peralihan di tengah periode penelitian, bagaimana proposalmu memperlakukannya?"
+    },
+    {
+      "id": "S21",
+      "section": "Bab II",
+      "difficulty": "kuning",
+      "archetype": "sitasi",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Dari seluruh penelitian terdahulu di Bab II, studi mana yang paling menjadi acuan utama dan apa perbedaannya dengan proposal ini?",
+      "probe_goal": "Menguji penguasaan mendalam atas literatur inti.",
+      "answer_framework": "Pilih 1-2 jurnal utama, sebutkan penulis-tahun, metode, sampel, temuan inti, lalu 1-2 pembeda konkret di proposal.",
+      "followup_trap": "Mengapa hasil studi terdahulu A dan B bisa berbeda, dan proposalmu condong ke penjelasan mana?"
+    },
+    {
+      "id": "S22",
+      "section": "Bab II",
+      "difficulty": "merah",
+      "archetype": "sitasi",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Tunjukkan kalimat asli pada jurnal referensi yang mendasari klaim atau angka penting tersebut di proposalmu!",
+      "probe_goal": "Uji verifikasi anti-salah-kutip dan anti-halusinasi referensi.",
+      "answer_framework": "Buka file PDF asli di folder literatur, tunjukkan halaman dan kalimat persisnya, lalu jelaskan parafrasa di proposal.",
+      "followup_trap": "Apakah konteks sampel/negara di jurnal itu sebanding dengan konteks Indonesia di proposalmu?"
+    },
+    {
+      "id": "S23",
+      "section": "Bab II",
+      "difficulty": "hijau",
+      "archetype": "sitasi",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Bagaimana cara mengelola sitasi dan daftar pustaka? Apakah memakai Zotero atau Mendeley, dan sudah sesuai APA 7th?",
+      "probe_goal": "Memastikan tata kelola sitasi bebas human error dan konsisten.",
+      "answer_framework": "Sebutkan manajer referensi yang dipakai, sumber metadata DOI/PDF, dan verifikasi kesesuaian sitasi teks dengan daftar pustaka.",
+      "followup_trap": "Ada beberapa sitasi yang tampak memakai sumber sekunder ('dikutip dalam'); mengapa belum mengecek sumber primernya?"
+    },
+    {
+      "id": "S24",
+      "section": "Bab II",
+      "difficulty": "kuning",
+      "archetype": "format",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Apakah di Bab II masih ada opini pribadi penulis yang seharusnya baru muncul di kerangka pemikiran atau pembahasan?",
+      "probe_goal": "Menjaga pemisahan ketat antara tinjauan teori/jurnal (Bab II) dan analisis hasil (Bab IV).",
+      "answer_framework": "Tegaskan bahwa subbab teori murni merujuk literatur/regulasi terverifikasi, sementara sintesis hubungan dibangun pada subbab Kerangka Pemikiran.",
+      "followup_trap": "Tunjukkan mana bagian yang merupakan kutipan literatur dan mana yang merupakan alur penalaran proposal."
+    },
+    {
+      "id": "S25",
+      "section": "Bab II",
+      "difficulty": "hijau",
+      "archetype": "substansi",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Coba jelaskan alur Kerangka Pemikiran secara runut mulai dari fenomena/masalah hingga keluaran penelitian!",
+      "probe_goal": "Menguji koherensi gambar diagram kerangka berpikir.",
+      "answer_framework": "Telusuri panah dari kiri ke kanan / atas ke bawah: Masalah/Regulasi -> Teori -> Mekanisme/Variabel -> Analisis -> Output.",
+      "followup_trap": "Apakah setiap panah pada bagan tersebut sudah punya dukungan teori atau literatur?"
+    },
+    {
+      "id": "S26",
+      "section": "Bab II",
+      "difficulty": "kuning",
+      "archetype": "metodologis",
+      "applies_to": [
+        "quantitative_causal"
+      ],
+      "question_template": "Apa dasar penentuan arah hipotesis (positif/negatif/dua arah)? Mengapa tidak bersifat tidak berarah (two-tailed)?",
+      "probe_goal": "Menguji kekuatan landasan teori dan konsistensi bukti terdahulu sebelum menguji data.",
+      "answer_framework": "Rujuk langsung ke prediksi teori dan mayoritas hasil jurnal empiris terdahulu untuk setiap hipotesis.",
+      "followup_trap": "Bagaimana jika ternyata hasil penelitian terdahulu masih terbelah (mixed findings)?"
+    },
+    {
+      "id": "S27",
+      "section": "Bab II",
+      "difficulty": "hijau",
+      "archetype": "substansi",
+      "applies_to": [
+        "quantitative_causal"
+      ],
+      "question_template": "Apakah jumlah hipotesis sudah cocok dengan jumlah rumusan masalah yang bersifat pengujian hubungan?",
+      "probe_goal": "Mengecek konsistensi RM vs Hipotesis.",
+      "answer_framework": "Tunjukkan pemetaan tegas: RM deskriptif tidak dipaksa punya hipotesis kausal, sementara RM pengujian hubungan punya hipotesis terukur.",
+      "followup_trap": "Apakah ada hipotesis tambahan yang tidak diminta di rumusan masalah?"
+    },
+    {
+      "id": "S28",
+      "section": "Bab II",
+      "difficulty": "kuning",
+      "archetype": "teori_regulasi",
+      "applies_to": [
+        "qualitative"
+      ],
+      "question_template": "Mengapa memilih kerangka konseptual atau dimensi evaluasi ini untuk memandu wawancara dan analisis kualitatif?",
+      "probe_goal": "Mencegah pertanyaan wawancara yang sporadis tanpa landasan teori.",
+      "answer_framework": "Kaitkan setiap indikator/dimensi kerangka dengan daftar tema wawancara dan kriteria interpretasi.",
+      "followup_trap": "Apakah kerangka ini tidak justru membatasi keterbukaan terhadap temuan baru dari lapangan (emergent themes)?"
+    },
+    {
+      "id": "S29",
+      "section": "Bab II",
+      "difficulty": "kuning",
+      "archetype": "teori_regulasi",
+      "applies_to": [
+        "descriptive_simulation"
+      ],
+      "question_template": "Dari mana parameter, asumsi elastisitas, atau tolok ukur (benchmark) yang dipakai dalam skenario simulasi?",
+      "probe_goal": "Memastikan asumsi simulasi tidak dibuat asal-asalan (arbitrary).",
+      "answer_framework": "Sebutkan sumber terverifikasi tiap parameter (regulasi, laporan resmi, atau jurnal empiris) dan rencana uji sensitivitasnya.",
+      "followup_trap": "Seberapa besar hasil simulasi berubah jika salah satu asumsi kunci meleset 10-20%?"
+    },
+    {
+      "id": "S30",
+      "section": "Bab II",
+      "difficulty": "kuning",
+      "archetype": "teori_regulasi",
+      "applies_to": [
+        "descriptive_design"
+      ],
+      "question_template": "Mengapa memilih framework evaluasi atau perancangan sistem ini (mis. PIECES/TAM/COSO/COBIT/SDLC) dibanding framework lain?",
+      "probe_goal": "Menguji kecocokan standar evaluasi sistem/pengendalian.",
+      "answer_framework": "Bandingkan kecocokan cakupan framework dengan karakter masalah organisasi (kontrol internal, adopsi pengguna, atau kinerja proses).",
+      "followup_trap": "Bagaimana cara menerjemahkan dimensi framework tersebut menjadi kriteria lulus/berhasil yang terukur?"
+    },
+    {
+      "id": "S31",
+      "section": "Bab II",
+      "difficulty": "merah",
+      "archetype": "sitasi",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Mengapa proporsi jurnal bereputasi atau literatur terbaru (5-10 tahun terakhir) di Bab II masih terbatas?",
+      "probe_goal": "Mendorong pembaruan state-of-the-art sebelum masuk penelitian penuh.",
+      "answer_framework": "Tunjukkan mana referensi klasik (grand theory) yang memang abadi dan mana studi empiris terbaru; catat celah literatur yang siap dilengkapi.",
+      "followup_trap": "Jika ada jurnal Q1/Sinta 1-2 terbaru yang bertentangan dengan hipotesismu, bagaimana posisimu?"
+    },
+    {
+      "id": "S32",
+      "section": "Bab II",
+      "difficulty": "hijau",
+      "archetype": "teori_regulasi",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Bagaimana definisi operasional membedakan konsep teoritis yang abstrak dengan ukuran nyata yang akan dipakai di penelitian?",
+      "probe_goal": "Jembatan wajib antara Bab II dan Bab III.",
+      "answer_framework": "Tunjukkan satu contoh jelas: konsep di Bab II -> definisi operasional -> proksi/indikator di Bab III.",
+      "followup_trap": "Apakah ada bagian konsep penting yang hilang saat diturunkan menjadi indikator tersebut?"
+    },
+    {
+      "id": "S33",
+      "section": "Bab III",
+      "difficulty": "hijau",
+      "archetype": "metodologis",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Jelaskan alur teknik analisis data dari awal sampai akhir secara runut, mulai dari data mentah hingga menjawab setiap RM!",
+      "probe_goal": "Menguji kesiapan eksekusi teknis Bab III.",
+      "answer_framework": "Gambarkan 4-5 tahap berurutan (pengumpulan -> pembersihan/validasi -> analisis inti -> uji ketahanan/triangulasi -> interpretasi).",
+      "followup_trap": "Pada tahap mana risiko kegagalan teknis paling besar dan bagaimana antisipasinya?"
+    },
+    {
+      "id": "S34",
+      "section": "Bab III",
+      "difficulty": "merah",
+      "archetype": "metodologis",
+      "applies_to": [
+        "quantitative_causal"
+      ],
+      "question_template": "Mengapa memilih model ini (mis. OLS/Fixed Effects/Random Effects) dan bukan metode alternatif seperti DiD, PSM, IV, atau GMM?",
+      "probe_goal": "Pertanyaan paling klasik dosen metodologis keras terkait kausalitas & endogenitas.",
+      "answer_framework": "Jelaskan struktur data (cross-section/panel/time-series), ketersediaan grup kontrol/instrumen, serta kelebihan-kekurangan metode yang dipilih.",
+      "followup_trap": "Jika modelmu tidak sepenuhnya mengatasi endogenitas, apakah bahasamu tetap menyebut 'pengaruh kausal' atau perlu diturunkan menjadi 'asosiasi'?"
+    },
+    {
+      "id": "S35",
+      "section": "Bab III",
+      "difficulty": "kuning",
+      "archetype": "metodologis",
+      "applies_to": [
+        "quantitative_causal"
+      ],
+      "question_template": "Potensi endogenitas apa saja (omitted variable bias, reverse causality, measurement error) yang mengancam modelmu?",
+      "probe_goal": "Menguji kedewasaan identifikasi ekonometrika.",
+      "answer_framework": "Identifikasi sumber bias paling realistis pada topikmu dan jelaskan langkah mitigasi (variabel kontrol, FE, lag, atau robustness check).",
+      "followup_trap": "Adakah variabel kontrol penting yang tidak dimasukkan karena ketiadaan data? Bagaimana dampaknya pada koefisien?"
+    },
+    {
+      "id": "S36",
+      "section": "Bab III",
+      "difficulty": "merah",
+      "archetype": "metodologis",
+      "applies_to": [
+        "quantitative_causal"
+      ],
+      "question_template": "Apakah tepat memberi nilai 0 untuk variabel kebijakan pada tahun sebelum kebijakan tersebut resmi berlaku?",
+      "probe_goal": "Mendeteksi kesalahan konseptual pemodelan dummy/treatment dan missing vs zero.",
+      "answer_framework": "Bedakan tegas antara nilai 0 karena kebijakan memang belum aktif (interaksi post/treatment) versus data yang sebenarnya tidak tersedia (missing).",
+      "followup_trap": "Bagaimana jika ada masa transisi atau adopsi bertahap antar-entitas/wilayah (staggered adoption)?"
+    },
+    {
+      "id": "S37",
+      "section": "Bab III",
+      "difficulty": "kuning",
+      "archetype": "metodologis",
+      "applies_to": [
+        "quantitative_causal"
+      ],
+      "question_template": "Bagaimana justifikasi pemilihan setiap proksi variabel independen dan dependen? Apakah ada referensi jurnal yang memakai proksi persis sama?",
+      "probe_goal": "Menguji apakah proksi benar-benar mewakili konstruk.",
+      "answer_framework": "Tunjukkan tabel operasionalisasi variabel beserta rujukan jurnalnya; akui bila memakai proksi sekunder.",
+      "followup_trap": "Adakah alternatif proksi lain yang akan dipakai sebagai uji ketahanan (robustness check)?"
+    },
+    {
+      "id": "S38",
+      "section": "Bab III",
+      "difficulty": "merah",
+      "archetype": "metodologis",
+      "applies_to": [
+        "quantitative_causal",
+        "quantitative_descriptive",
+        "descriptive_simulation"
+      ],
+      "question_template": "Apakah penggunaan data anggaran/pagu (bukan realisasi) atau data rata-rata tidak menyebabkan bias estimasi?",
+      "probe_goal": "Menguji ketelitian atas kualitas dan sifat data publik Indonesia.",
+      "answer_framework": "Jelaskan alasan menggunakan jenis data tersebut (mis. keterbatasan publikasi audited) dan potensi arah biasnya secara jujur.",
+      "followup_trap": "Apakah memungkinkan memvalidasi sebagian sampel memakai data realisasi audited?"
+    },
+    {
+      "id": "S39",
+      "section": "Bab III",
+      "difficulty": "hijau",
+      "archetype": "metodologis",
+      "applies_to": [
+        "quantitative_causal",
+        "quantitative_descriptive"
+      ],
+      "question_template": "Apa saja uji diagnostik / uji asumsi klasik / uji pemilihan model (Chow, Hausman, LM, VIF, autokorelasi, heteroskedastisitas) yang akan dijalankan?",
+      "probe_goal": "Memastikan prosedur statistik standar tidak terlewat.",
+      "answer_framework": "Sebutkan urutan uji sesuai jenis data (panel vs cross-section vs time-series) dan tindakan perbaikan bila asumsi dilanggar (mis. clustered/robust SE).",
+      "followup_trap": "Kalau uji Hausman dan teori berbeda rekomendasi antara FEM dan REM, mana yang akan diikuti dan mengapa?"
+    },
+    {
+      "id": "S40",
+      "section": "Bab III",
+      "difficulty": "kuning",
+      "archetype": "metodologis",
+      "applies_to": [
+        "quantitative_causal",
+        "quantitative_descriptive"
+      ],
+      "question_template": "Berapa jumlah populasi, kriteria pemilihan sampel (purposive sampling), dan berapa jumlah observasi akhir? Apakah cukup kuat secara statistik?",
+      "probe_goal": "Mengecek risiko small sample atau survivorship bias.",
+      "answer_framework": "Tunjukkan corong seleksi sampel (N awal -> kriteria eksklusi -> N estimasi) dan alasan objektif tiap kriteria.",
+      "followup_trap": "Apakah mengecualikan entitas tertentu tidak menimbulkan bias seleksi?"
+    },
+    {
+      "id": "S41",
+      "section": "Bab III",
+      "difficulty": "kuning",
+      "archetype": "metodologis",
+      "applies_to": [
+        "quantitative_descriptive"
+      ],
+      "question_template": "Untuk instrumen kuesioner, bagaimana meminimalkan bias responden (subjektivitas, common method bias) dan menguji validitas/reliabilitas?",
+      "probe_goal": "Menguji kualitas pengukuran primer pada riset survei/SEM.",
+      "answer_framework": "Jelaskan adaptasi item dari jurnal tervalidasi, uji pilot, validitas konstruk/AVE/CR, dan teknik anonimitas responden.",
+      "followup_trap": "Kalau ada butir pertanyaan dengan sebaran jawaban sangat jauh, bagaimana membuktikan butir itu tidak lemah secara substansi?"
+    },
+    {
+      "id": "S42",
+      "section": "Bab III",
+      "difficulty": "merah",
+      "archetype": "metodologis",
+      "applies_to": [
+        "quantitative_descriptive"
+      ],
+      "question_template": "Mengapa memilih CB-SEM / PLS-SEM / regresi biasa untuk mengolah data kuesioner ini, bukan alternatifnya?",
+      "probe_goal": "Menguji kesesuaian alat analisis dengan tujuan konfirmatori vs eksploratori dan ukuran sampel.",
+      "answer_framework": "Tautkan alasan dengan kompleksitas model (mediasi/moderasi), distribusi data, ukuran sampel, dan tujuan prediksi vs pengujian teori.",
+      "followup_trap": "Apakah seluruh asumsi distribusi dan kelayakan ukuran sampel minimum sudah terverifikasi?"
+    },
+    {
+      "id": "S43",
+      "section": "Bab III",
+      "difficulty": "hijau",
+      "archetype": "metodologis",
+      "applies_to": [
+        "qualitative"
+      ],
+      "question_template": "Mengapa pendekatan kualitatif (studi kasus/fenomenologi/implementasi kebijakan) lebih tepat dibanding kuantitatif untuk menjawab RM?",
+      "probe_goal": "Memastikan pemilihan kualitatif bukan karena menghindar dari statistik.",
+      "answer_framework": "Tekankan bahwa pertanyaan 'mengapa/bagaimana proses' membutuhkan pendalaman konteks, narasi aktor, dan dokumen yang tidak tertangkap angka agregat.",
+      "followup_trap": "Mengapa tidak mengombinasikannya dengan data kuantitatif pendukung (mixed methods)?"
+    },
+    {
+      "id": "S44",
+      "section": "Bab III",
+      "difficulty": "kuning",
+      "archetype": "metodologis",
+      "applies_to": [
+        "qualitative"
+      ],
+      "question_template": "Siapa saja informan kunci yang dipilih, apa kriteria pemilihannya, dan berapa jumlah informannya? Bagaimana jika instansi menolak diwawancarai?",
+      "probe_goal": "Menguji kedalaman narasumber sekaligus mitigasi akses lapangan.",
+      "answer_framework": "Tampilkan matriks informan (triangulasi sumber: regulator, pelaksana, dan objek/pihak terdampak) + rencana kontingensi Path B.",
+      "followup_trap": "Bagaimana memastikan informan tidak hanya memberikan jawaban normatif sesuai SOP resmi?"
+    },
+    {
+      "id": "S45",
+      "section": "Bab III",
+      "difficulty": "merah",
+      "archetype": "metodologis",
+      "applies_to": [
+        "qualitative"
+      ],
+      "question_template": "Bagaimana menjaga objektivitas, kredibilitas, dan keabsahan data kualitatif (triangulasi, member check, audit trail)?",
+      "probe_goal": "Menangkis kritik bahwa riset kualitatif terlalu subjektif.",
+      "answer_framework": "Sebutkan triangulasi sumber (wawancara vs dokumen/regulasi vs data sekunder), rekaman/transkrip, dan kode tematik sistematis.",
+      "followup_trap": "Jika pernyataan informan A bertentangan dengan dokumen resmi, mana yang dijadikan kesimpulan dan bagaimana melaporkannya?"
+    },
+    {
+      "id": "S46",
+      "section": "Bab III",
+      "difficulty": "kuning",
+      "archetype": "metodologis",
+      "applies_to": [
+        "qualitative"
+      ],
+      "question_template": "Bagaimana teknis analisis data kualitatifnya (mis. transkripsi -> coding manual/NVivo -> reduksi -> kategorisasi -> penarikan kesimpulan)?",
+      "probe_goal": "Menghindari penjelasan kabur 'dianalisis secara deskriptif'.",
+      "answer_framework": "Jabarkan tahap konkret dari rekaman wawancara menjadi tema/temuan yang menjawab setiap RM, termasuk contoh kode awal.",
+      "followup_trap": "Kapan wawancara dianggap mencapai titik jenuh data (data saturation)?"
+    },
+    {
+      "id": "S47",
+      "section": "Bab III",
+      "difficulty": "kuning",
+      "archetype": "metodologis",
+      "applies_to": [
+        "mixed_methods"
+      ],
+      "question_template": "Bagaimana cara mengintegrasikan hasil kuantitatif dan kualitatif dalam desain mixed methods agar tidak berjalan terpisah?",
+      "probe_goal": "Memastikan bukan sekadar dua penelitian mini yang ditempel.",
+      "answer_framework": "Jelaskan titik integrasi (joint display, pemilihan informan dari hasil kuantitatif ekstrem, atau konfirmasi narasi terhadap tren angka).",
+      "followup_trap": "Jika temuan kuantitatif dan kualitatif saling bertentangan, bagaimana cara menjelaskannya?"
+    },
+    {
+      "id": "S48",
+      "section": "Bab III",
+      "difficulty": "merah",
+      "archetype": "metodologis",
+      "applies_to": [
+        "descriptive_simulation"
+      ],
+      "question_template": "Bagaimana validitas logika skenario baseline dan counterfactual dalam simulasi ini? Apa risikonya jika tidak ada respons perilaku (behavioral response)?",
+      "probe_goal": "Menguji ketajaman pemodelan kebijakan/fiskal (static vs dynamic scoring).",
+      "answer_framework": "Nyatakan tegas apakah simulasi bersifat statis atau dinamis, jelaskan alasan teknisnya, dan sajikan rentang skenario konservatif-moderat-optimis.",
+      "followup_trap": "Angka apa yang menjadi tolok ukur keberhasilan simulasi dibanding status quo?"
+    },
+    {
+      "id": "S49",
+      "section": "Bab III",
+      "difficulty": "kuning",
+      "archetype": "metodologis",
+      "applies_to": [
+        "descriptive_simulation"
+      ],
+      "question_template": "Dari mana asal rumus/persamaan perhitungan di simulasi, dan apakah sudah mengikuti metodologi instansi resmi (mis. Kemenkeu/OECD/literatur)?",
+      "probe_goal": "Menjaga kredibilitas rumus perhitungan biaya/manfaat/revenue forgone.",
+      "answer_framework": "Petakan tiap komponen rumus ke dokumen referensi resminya dan cantumkan catatan definisi satuan.",
+      "followup_trap": "Adakah komponen biaya eksternal atau biaya administrasi yang belum tercakup dalam persamaan?"
+    },
+    {
+      "id": "S50",
+      "section": "Bab III",
+      "difficulty": "kuning",
+      "archetype": "metodologis",
+      "applies_to": [
+        "descriptive_design"
+      ],
+      "question_template": "Bagaimana metodologi pengujian prototipe atau rancangan sistem agar tidak berhenti di gambar mockup saja?",
+      "probe_goal": "Mencegah desain sistem yang tidak pernah divalidasi pengguna.",
+      "answer_framework": "Sebutkan skenario pengujian (UAT, black-box testing, evaluasi ahli, atau rubrik PIECES/SUS) dan kriteria keberhasilan terukur.",
+      "followup_trap": "Siapa penguji yang independen dan bagaimana bukti hasil pengujian akan didokumentasikan?"
+    },
+    {
+      "id": "S51",
+      "section": "Bab III",
+      "difficulty": "hijau",
+      "archetype": "metodologis",
+      "applies_to": [
+        "descriptive_design"
+      ],
+      "question_template": "Bagaimana keamanan, privasi, dan keterkaitan rancangan sistem/dashboard baru dengan proses bisnis serta regulasi eksisting?",
+      "probe_goal": "Memastikan desain relevan dengan lingkungan sektor publik.",
+      "answer_framework": "Tunjukkan pemetaan alur as-is vs to-be, hak akses pengguna, dan kepatuhan aturan kerahasiaan data.",
+      "followup_trap": "Apakah instansi benar-benar memiliki sumber daya dan kesiapan SDM untuk mengadopsi rancangan ini?"
+    },
+    {
+      "id": "S52",
+      "section": "Bab III",
+      "difficulty": "merah",
+      "archetype": "metodologis",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Bagaimana cara mengakses data tersebut secara legal dan tepat waktu? Bagaimana jika data dikecualikan atau izin riset terlambat?",
+      "probe_goal": "Uji kesiapan mitigasi risiko data sesuai PER-9/PKN/2020 pasal 2.4.",
+      "answer_framework": "Tampilkan Path A (data primer/izin resmi + status pengajuan) dan Path B (rencana cadangan berbasis data publik terbuka).",
+      "followup_trap": "Jika harus berpindah ke Path B, apakah rumusan masalah dan metode masih bisa berjalan utuh?"
+    },
+    {
+      "id": "S53",
+      "section": "Bab III",
+      "difficulty": "hijau",
+      "archetype": "metodologis",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Apa rencana penanganan nilai hilang (missing values), data ekstrem (outlier), atau perbedaan format antar-tahun/unit?",
+      "probe_goal": "Menunjukkan kerapian data hygiene sebelum eksekusi.",
+      "answer_framework": "Sebutkan aturan objektif (pengecekan dokumen asli, winsorizing pembanding, atau konsistensi klasifikasi) tanpa manipulasi hasil.",
+      "followup_trap": "Bagaimana memastikan tindakan pembersihan data tidak mengubah substansi kesimpulan?"
+    },
+    {
+      "id": "S54",
+      "section": "Bab III",
+      "difficulty": "kuning",
+      "archetype": "substansi",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Perangkat lunak apa yang digunakan (Python/R/Stata/EViews/SPSS/NVivo/Excel) dan apakah mahasiswa benar-benar menguasainya?",
+      "probe_goal": "Memastikan eksekusi mandiri dan siap reproduksi saat sidang hasil.",
+      "answer_framework": "Sebutkan alat utama, alasan kecocokannya, dan komitmen mendokumentasikan skrip/berkas olahan sebagai lampiran audit.",
+      "followup_trap": "Jika penguji meminta replikasi ulang satu angka langsung saat sidang nanti, bagian mana yang perlu dirapikan sejak sekarang?"
+    },
+    {
+      "id": "S55",
+      "section": "Bab III",
+      "difficulty": "merah",
+      "archetype": "metodologis",
+      "applies_to": [
+        "quantitative_causal",
+        "quantitative_descriptive"
+      ],
+      "question_template": "Apa rencana robustness check atau analisis sensitivitas untuk membuktikan temuanmu tidak kebetulan karena satu spesifikasi?",
+      "probe_goal": "Ciri khas proposal yang kokoh dan susah dibantah di level D-IV.",
+      "answer_framework": "Siapkan minimal 2 uji ketahanan (mis. proksi alternatif, subsample tanpa tahun krisis, metode estimasi alternatif, atau clustered SE).",
+      "followup_trap": "Kalau hasil robustness check nanti berlawanan dengan model utama, bagaimana cara menuliskannya secara jujur?"
+    },
+    {
+      "id": "S56",
+      "section": "Bab III",
+      "difficulty": "hijau",
+      "archetype": "substansi",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Bagaimana linimasa pengerjaan dari pasca-Sempro hingga siap sidang hasil, dan titik kritis apa yang paling mungkin mundur?",
+      "probe_goal": "Mengecek kelayakan waktu selesai sesuai kalender akademik.",
+      "answer_framework": "Rujuk slide Gantt chart: waktu perizinan data, pengolahan, drafting Bab IV-V, dan buffer revisi pembimbing.",
+      "followup_trap": "Berapa lama waktu minimal menunggu balasan izin data sebelum mengaktifkan rencana cadangan?"
+    },
+    {
+      "id": "S57",
+      "section": "Bab III",
+      "difficulty": "kuning",
+      "archetype": "substansi",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Jika nanti hasil penelitian ternyata berlawanan dengan hipotesis atau ekspektasi awal, apa yang akan dilakukan?",
+      "probe_goal": "Menguji integritas ilmiah (anti-p-hacking dan anti-manipulasi).",
+      "answer_framework": "Tegaskan bahwa hasil tak signifikan/berlawanan tetap dilaporkan apa adanya, lalu dicari penjelasannya melalui konteks kelembagaan, data, atau literatur pembanding.",
+      "followup_trap": "Apakah keterbatasan desain yang sudah diketahui sejak sekarang ikut memicu risiko hasil tersebut?"
+    },
+    {
+      "id": "S58",
+      "section": "Bab III",
+      "difficulty": "hijau",
+      "archetype": "metodologis",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Apa potensi keterbatasan penelitian yang sudah terlihat sejak tahap proposal?",
+      "probe_goal": "Menunjukkan kerendahan hati ilmiah dan kematangan metodologis.",
+      "answer_framework": "Sebutkan 2-3 keterbatasan realistis (cakupan data publik, periode awal, atau jumlah informan) beserta upaya meminimalkannya.",
+      "followup_trap": "Apakah keterbatasan itu masih bisa ditoleransi untuk menjawab RM secara memadai?"
+    },
+    {
+      "id": "S59",
+      "section": "Lintas Bab",
+      "difficulty": "hijau",
+      "archetype": "format",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Sudahkah seluruh format naskah proposal mengikuti PER-9/PKN/2020 (margin, spasi, penomoran halaman, judul tabel/gambar, sumber)?",
+      "probe_goal": "Mengecek kesiapan administratif yang kerap menurunkan nilai kerapian.",
+      "answer_framework": "Konfirmasi verifikasi otomatis tata tulis, margin 4-4-3-3 (7,5 cm awal bab), Times New Roman 12 pt, penomoran Romawi/Arab, dan rujukan bernomor.",
+      "followup_trap": "Apakah ada rujukan 'tabel di atas' atau 'gambar di bawah' yang masih tersisa?"
+    },
+    {
+      "id": "S60",
+      "section": "Lintas Bab",
+      "difficulty": "kuning",
+      "archetype": "format",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Apakah masih ditemukan kalimat tidak efektif, kata ganti orang pertama/kedua, atau istilah asing yang tidak konsisten dicetak miring?",
+      "probe_goal": "Menjaga bahasa akademik formal sesuai KBBI dan PER-9.",
+      "answer_framework": "Jelaskan pemeriksaan bahasa otomatis dan peninjauan ulang (zero saya/aku/kita/kami/Anda, istilah teknis asing italic).",
+      "followup_trap": "Bagian mana dari draf proposal yang paling banyak memakai istilah asing dan apakah sudah diberi penjelasan singkat?"
+    },
+    {
+      "id": "S61",
+      "section": "Lintas Bab",
+      "difficulty": "merah",
+      "archetype": "sitasi",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Apakah seluruh sitasi di dalam teks sudah masuk di Daftar Pustaka dan sebaliknya, tanpa satu pun referensi fiktif atau terlewat?",
+      "probe_goal": "Mencegah pelanggaran integritas ilmiah dan salah kutip.",
+      "answer_framework": "Tunjukkan hasil audit 1-ke-1 (jumlah kutipan cocok dengan daftar pustaka + metadata terverifikasi dari file PDF/DOI asli).",
+      "followup_trap": "Bagaimana memastikan parafrasa sudah aman dari batas kemiripan Turnitin PER-4/PKN/2020 (maks. 30%)?"
+    },
+    {
+      "id": "S62",
+      "section": "Lintas Bab",
+      "difficulty": "kuning",
+      "archetype": "format",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Apakah angka atau fakta yang disebutkan di Bab I, Bab II, dan Bab III sudah konsisten (periode tahun, nama aturan, jumlah sampel)?",
+      "probe_goal": "Mendeteksi ketidaksinkronan antar-bab yang sering terjadi saat revisi.",
+      "answer_framework": "Rujuk ke matriks benang merah dan sebutkan bahwa periode, definisi, serta ruang lingkup diselaraskan di ketiga bab.",
+      "followup_trap": "Cek lagi: apakah judul pada lembar persetujuan, cover, dan slide sudah persis sama huruf demi huruf?"
+    },
+    {
+      "id": "S63",
+      "section": "Lintas Bab",
+      "difficulty": "hijau",
+      "archetype": "substansi",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Berapa lama lagi sampai pengambilan data siap dimulai, dan apakah surat izin atau instrumen awal sudah disiapkan?",
+      "probe_goal": "Menguji kesiapan eksekusi segera setelah Sempro disetujui.",
+      "answer_framework": "Sebutkan progres nyata saat ini (data publik sudah diunduh / draf kuesioner atau pedoman wawancara sudah siap di lampiran).",
+      "followup_trap": "Bila butuh izin resmi instansi, apa dokumen pendukung yang sudah disiapkan?"
+    },
+    {
+      "id": "S64",
+      "section": "Lintas Bab",
+      "difficulty": "merah",
+      "archetype": "urgensi",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Dalam 30 detik, mengapa proposal ini layak disetujui untuk lanjut ke tahap penelitian penuh?",
+      "probe_goal": "Pertanyaan penutup tajam yang menguji kepercayaan diri dan ringkasan nilai jual.",
+      "answer_framework": "Padatkan: (1) masalah nyata terukur, (2) gap & kontribusi realistis, (3) metode cocok + data terjangkau, (4) mitigasi risiko jelas.",
+      "followup_trap": "Apa satu hal paling lemah di proposalmu saat ini yang paling perlu bantuan masukan penguji?"
+    },
+    {
+      "id": "S65",
+      "section": "Lintas Bab",
+      "difficulty": "kuning",
+      "archetype": "teori_regulasi",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Jika terjadi perubahan regulasi atau kebijakan baru selama proses penelitian berlangsung, bagaimana cara menyikapinya?",
+      "probe_goal": "Relevan untuk topik fiskal/pajak/APBN yang dinamis di Indonesia.",
+      "answer_framework": "Tetapkan tanggal cut-off regulasi di ruang lingkup, lalu bahas aturan terbaru sebagai implikasi/catatan perkembangan bila terbit setelah cut-off.",
+      "followup_trap": "Apakah perubahan regulasi itu bisa membatalkan relevansi kesimpulanmu nanti?"
+    },
+    {
+      "id": "S66",
+      "section": "Lintas Bab",
+      "difficulty": "hijau",
+      "archetype": "sitasi",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Sejauh mana penggunaan alat bantu AI atau perangkat lunak selama menyusun proposal, dan bagaimana kamu memverifikasi keakuratannya?",
+      "probe_goal": "Transparansi etika akademik di era AI.",
+      "answer_framework": "Jelaskan secara jujur peran alat bantu (penataan format/eksplorasi teknis), lalu tekankan verifikasi manual ke PDF asli, data resmi, dan pemahaman pribadi atas setiap argumen.",
+      "followup_trap": "Dapatkah kamu menjelaskan sendiri tanpa bantuan catatan satu bagian teknis di Bab III?"
+    },
+    {
+      "id": "S67",
+      "section": "Lintas Bab",
+      "difficulty": "merah",
+      "archetype": "substansi",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Kalau ada satu variabel, metode, atau subbab yang menurut penguji harus diganti setelah Sempro, mana yang paling krusial dan apa dampaknya?",
+      "probe_goal": "Menguji fleksibilitas berpikir ilmiah dan kesadaran arsitektur proposal.",
+      "answer_framework": "Tunjukkan keterkaitan antar-komponen (mis. ubah proksi Y mengubah tabel operasionalisasi & definisi Bab II) dan sikap terbuka menerima revisi.",
+      "followup_trap": "Berapa lama waktu penyesuaian yang dibutuhkan jika perubahan itu disepakati?"
+    },
+    {
+      "id": "S68",
+      "section": "Lintas Bab",
+      "difficulty": "kuning",
+      "archetype": "format",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Apakah semua sumber tabel, gambar, dan data pada lampiran sudah tercantum lengkap sehingga bisa diaudit ulang?",
+      "probe_goal": "Menjaga keterlacakan data sejak tahap proposal.",
+      "answer_framework": "Tunjukkan struktur lampiran (jadwal, pedoman wawancara/kuesioner, daftar sampel/data awal) yang sudah terhubung dengan teks utama.",
+      "followup_trap": "Apakah ada data sekunder dari portal web yang berisiko berubah tautannya? Bagaimana mengarsipkannya?"
+    },
+    {
+      "id": "S69",
+      "section": "Lintas Bab",
+      "difficulty": "merah",
+      "archetype": "metodologis",
+      "applies_to": [
+        "quantitative_causal",
+        "quantitative_descriptive"
+      ],
+      "question_template": "Jika hasil estimasi awal nanti sangat rendah nilai R-squared-nya atau banyak variabel tidak signifikan, apakah modelnya dianggap gagal?",
+      "probe_goal": "Menguji pemahaman statistik yang sehat di atas sekadar 'kejar bintang p-value'.",
+      "answer_framework": "Jelaskan bahwa dalam riset kebijakan/sosial, R-squared sedang tidak otomatis buruk selama spesifikasi tepat dan bias dikendalikan; fokus pada makna ekonomi/statistik dan keterbatasan.",
+      "followup_trap": "Bagaimana memastikan ketidak-signifikan bukan akibat underpowered sample atau kesalahan spesifikasi fungsional?"
+    },
+    {
+      "id": "S70",
+      "section": "Lintas Bab",
+      "difficulty": "kuning",
+      "archetype": "metodologis",
+      "applies_to": [
+        "qualitative",
+        "mixed_methods"
+      ],
+      "question_template": "Apakah ada protokol etika wawancara (persetujuan informan, anonimitas nama/jabatan, kerahasiaan dokumen internal)?",
+      "probe_goal": "Menjaga perlindungan informan dan kepatuhan kerahasiaan instansi.",
+      "answer_framework": "Jelaskan mekanisme informed consent, pengkodean anonim (Informan 1, 2, dst.), dan pemisahan data publik vs rahasia.",
+      "followup_trap": "Jika informan menolak direkam, bagaimana strategi pencatatan bukti agar tetap akurat?"
+    },
+    {
+      "id": "S71",
+      "section": "Lintas Bab",
+      "difficulty": "hijau",
+      "archetype": "format",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Apakah slide presentasi sudah selaras dengan naskah proposal yang dikumpulkan (tanpa perbedaan angka, judul, atau istilah)?",
+      "probe_goal": "Menghindari kecerobohan versi naskah lama vs slide baru.",
+      "answer_framework": "Pastikan sumber data dan istilah di slide ditarik langsung dari draf proposal final yang sama.",
+      "followup_trap": "Slide mana yang paling padat dan bisa diringkas agar lebih mudah diikuti penguji?"
+    },
+    {
+      "id": "S72",
+      "section": "Lintas Bab",
+      "difficulty": "merah",
+      "archetype": "sitasi",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Ada perbedaan angka atau istilah antara paragraf Bab I dengan tabel/jurnal rujukan aslinya. Coba jelaskan mana yang benar!",
+      "probe_goal": "Skenario jebakan ketelitian fakta (sering terjadi di angka triliun, persen, atau tahun aturan).",
+      "answer_framework": "Jangan menebak! Buka bukti asli (Citation Proof Vault / PDF). Jika benar ada kekeliruan di draf, akui sopan dan catat langsung ke daftar revisi.",
+      "followup_trap": "Di bagian lain proposal, adakah angka serupa yang ikut perlu diperiksa ulang?"
+    }
+  ],
+  "bonus_optional_patterns": [
+    {
+      "id": "B01",
+      "section": "Bonus: Current Issue",
+      "difficulty": "biru",
+      "archetype": "teori_regulasi",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Bagaimana kaitan topik proposalmu dengan postur APBN terbaru dan prioritas belanja negara saat ini?",
+      "probe_goal": "Mengecek kepekaan fiskal dan konteks makro mahasiswa.",
+      "answer_framework": "Hubungkan topik ke pos penerimaan, belanja prioritas, atau defisit/pembiayaan APBN tahun berjalan secara ringkas dan berbasis data Kemenkeu terbaru.",
+      "followup_trap": "Kalau ada efisiensi anggaran tahun berjalan, apakah rekomendasi penelitianmu tetap realistis dijalankan?"
+    },
+    {
+      "id": "B02",
+      "section": "Bonus: Current Issue",
+      "difficulty": "biru",
+      "archetype": "teori_regulasi",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Apa dampak kebijakan efisiensi anggaran atau realokasi belanja pemerintah terhadap isu yang kamu teliti?",
+      "probe_goal": "Isu aktual lintas unit Kemenkeu & Pemda.",
+      "answer_framework": "Uraikan sisi penghematan fiskal di satu sisi dan risiko kualitas layanan/output di sisi lain.",
+      "followup_trap": "Bagaimana indikator kinerja yang tepat agar efisiensi tidak menurunkan capaian program?"
+    },
+    {
+      "id": "B03",
+      "section": "Bonus: Current Issue",
+      "difficulty": "biru",
+      "archetype": "teori_regulasi",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Bagaimana kebijakan transfer ke daerah (TKD/DAU/DAK/Dana Desa) terkini memengaruhi ruang fiskal pemerintah daerah terkait topikmu?",
+      "probe_goal": "Sering muncul pada topik ASP, MKN, dan fiskal daerah.",
+      "answer_framework": "Sebutkan mekanisme penyaluran/syarat salur dan tantangan kemandirian fiskal daerah.",
+      "followup_trap": "Apa risiko bila ketergantungan daerah pada transfer pusat tetap tinggi?"
+    },
+    {
+      "id": "B04",
+      "section": "Bonus: Current Issue",
+      "difficulty": "biru",
+      "archetype": "teori_regulasi",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Sejauh mana digitalisasi layanan publik atau pemanfaatan AI (mis. sistem perpajakan/kepabeanan/audit digital) mengubah masalah di topikmu?",
+      "probe_goal": "Isu transformasi digital Kemenkeu & instansi publik.",
+      "answer_framework": "Jelaskan manfaat efisiensi/pengawasan sekaligus risiko kualitas data, tata kelola, keamanan siber, dan kesiapan SDM.",
+      "followup_trap": "Bagaimana cara mengaudit keputusan berbasis algoritma atau sistem otomatis?"
+    },
+    {
+      "id": "B05",
+      "section": "Bonus: Current Issue",
+      "difficulty": "biru",
+      "archetype": "teori_regulasi",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Bagaimana dinamika ekonomi global (suku bunga, nilai tukar, tensi geopolitik, atau tarif dagang) berpotensi memengaruhi objek penelitianmu?",
+      "probe_goal": "Mengecek wawasan makroekonomi terapan.",
+      "answer_framework": "Tautkan transmisi risiko global ke variabel kunci di topikmu (penerimaan, harga komoditas, pembiayaan utang, atau nilai aset).",
+      "followup_trap": "Apakah mekanisme mitigasi kebijakan domestik sudah memadai?"
+    },
+    {
+      "id": "B06",
+      "section": "Bonus: Current Issue",
+      "difficulty": "biru",
+      "archetype": "teori_regulasi",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Dalam konteks insentif pajak/subsidi/fasilitas fiskal terkini, bagaimana cara menilai apakah manfaatnya sepadan dengan biaya fiskalnya?",
+      "probe_goal": "Menilai trade-off tax expenditure & efektivitas subsidi.",
+      "answer_framework": "Gunakan sudut pandang tujuan kebijakan, revenue forgone, potensi deadweight loss, dan indikator dampak terukur.",
+      "followup_trap": "Siapa pihak yang harus bertanggung jawab melakukan evaluasi berkala atas fasilitas tersebut?"
+    },
+    {
+      "id": "B07",
+      "section": "Bonus: Current Issue",
+      "difficulty": "biru",
+      "archetype": "teori_regulasi",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Isu tata kelola pajak ekonomi digital / e-commerce atau kepatuhan sektor informal terkini apa kaitannya dengan topikmu?",
+      "probe_goal": "Isu aktual perpajakan dan penerimaan negara.",
+      "answer_framework": "Jelaskan tantangan basis pajak, pertukaran data, dan keseimbangan antara kepatuhan dengan beban administrasi.",
+      "followup_trap": "Apa risiko bila pengawasan terlalu agresif atau justru terlalu longgar?"
+    },
+    {
+      "id": "B08",
+      "section": "Bonus: Current Issue",
+      "difficulty": "biru",
+      "archetype": "teori_regulasi",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Bagaimana isu keberlanjutan (transisi energi, pembiayaan hijau/SDG, ekonomi sirkular) bersinggungan dengan topik keuangan negara yang kamu teliti?",
+      "probe_goal": "Topik kebijakan hijau dan fiskal berkelanjutan.",
+      "answer_framework": "Sebutkan instrumen relevan (green/SDG bond, insentif pajak hijau, pelaporan keberlanjutan) dan tantangan verifikasinya.",
+      "followup_trap": "Bagaimana mencegah risiko greenwashing dalam pelaporan atau fasilitas fiskal?"
+    },
+    {
+      "id": "B09",
+      "section": "Bonus: Current Issue",
+      "difficulty": "biru",
+      "archetype": "teori_regulasi",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Apa isu strategis atau risiko utama terbaru di instansi objek penelitianmu dalam 1-2 tahun terakhir?",
+      "probe_goal": "Mengecek apakah mahasiswa mengikuti berita resmi instansi terkait.",
+      "answer_framework": "Rujuk ke siaran pers resmi, LKPP/IHPS BPK, atau laporan tahunan instansi terkait (verifikasi sebelum hari Sempro).",
+      "followup_trap": "Bagaimana temuan penelitianmu nanti bisa menjawab salah satu risiko tersebut?"
+    },
+    {
+      "id": "B10",
+      "section": "Bonus: Konsep Prodi",
+      "difficulty": "biru",
+      "archetype": "teori_regulasi",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Apa perbedaan mendasar antara keuangan negara, uang negara, dan kekayaan daerah (termasuk dalam konteks BUMN/BLU/APBD)?",
+      "probe_goal": "Konsep inti klasik lintas prodi PKN STAN.",
+      "answer_framework": "Rujuk definisi UU Keuangan Negara, pemisahan/konsolidasi laporan, dan konsekuensi pengawasan/pertanggungjawabannya.",
+      "followup_trap": "Mengapa perbedaan status tersebut penting dalam pemeriksaan kerugian negara?"
+    },
+    {
+      "id": "B11",
+      "section": "Bonus: Konsep Prodi",
+      "difficulty": "biru",
+      "archetype": "teori_regulasi",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Jelaskan secara ringkas pengertian kerugian negara serta perbedaan pengawasan internal dan eksternal pada instansi pemerintah!",
+      "probe_goal": "Konsep inti audit & akuntansi sektor publik.",
+      "answer_framework": "Sebutkan unsur nyata dan pasti jumlahnya (UU Perbendaharaan Negara), contoh APIP/SPI (internal) vs BPK (eksternal).",
+      "followup_trap": "Apa konsekuensi bila rekomendasi hasil pemeriksaan tidak ditindaklanjuti?"
+    },
+    {
+      "id": "B12",
+      "section": "Bonus: Konsep Prodi",
+      "difficulty": "biru",
+      "archetype": "teori_regulasi",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Apa saja komponen utama laporan keuangan pemerintah (berbasis akrual) dan apa fungsi masing-masing komponen?",
+      "probe_goal": "Konsep dasar ASP & SAP.",
+      "answer_framework": "Sebutkan 7 komponen LKPP/LKPD (LRA, LPSAL, Neraca, LO, LPE, LAK, CaLK) dan fungsi pelaporan anggaran vs kinerja finansial.",
+      "followup_trap": "Apa beda substansial LO dengan LRA?"
+    },
+    {
+      "id": "B13",
+      "section": "Bonus: Konsep Prodi",
+      "difficulty": "biru",
+      "archetype": "teori_regulasi",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Mengapa Indonesia menerapkan kebijakan anggaran defisit, apa saja instrumen pembiayaannya, dan apa batas aman fiskalnya?",
+      "probe_goal": "Konsep dasar treasuri & ekonomi publik.",
+      "answer_framework": "Jelaskan fungsi counter-cyclical, pembiayaan utang/non-utang, serta aturan batas defisit 3% dan rasio utang 60% PDB.",
+      "followup_trap": "Apa risiko utama pembiayaan defisit bila suku bunga global tinggi?"
+    },
+    {
+      "id": "B14",
+      "section": "Bonus: Konsep Prodi",
+      "difficulty": "biru",
+      "archetype": "teori_regulasi",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Apa perbedaan fasilitas perpajakan seperti tax holiday, tax allowance, pembebasan PPN, dan PPN DTP?",
+      "probe_goal": "Konsep inti perpajakan dan kebijakan fiskal.",
+      "answer_framework": "Bandingkan mekanisme (tarif/pengurang laba bersih/tidak dipungut/ditanggung APBN), pencatatan tax expenditure, dan target penerimanya.",
+      "followup_trap": "Mana yang paling membebani kas negara secara eksplisit vs kehilangan potensi penerimaan?"
+    },
+    {
+      "id": "B15",
+      "section": "Bonus: Konsep Prodi",
+      "difficulty": "biru",
+      "archetype": "teori_regulasi",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Apa perbedaan konsep dasar pabean, daerah pabean, kawasan pabean, serta 6 metode penetapan nilai pabean?",
+      "probe_goal": "Konsep inti kepabeanan dan cukai.",
+      "answer_framework": "Ringkas definisi wilayah hukum, pengawasan impor-ekspor, dan hierarki metode nilai transaksi hingga pengulangan.",
+      "followup_trap": "Bagaimana keterkaitan tarif cukai dengan elastisitas permintaan dan potensi barang ilegal?"
+    },
+    {
+      "id": "B16",
+      "section": "Bonus: Konsep Prodi",
+      "difficulty": "biru",
+      "archetype": "teori_regulasi",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Jelaskan tiga pendekatan utama dalam penilaian properti/bisnis dan kapan masing-masing pendekatan paling tepat digunakan!",
+      "probe_goal": "Konsep inti manajemen aset dan penilaian.",
+      "answer_framework": "Sebutkan pendekatan pasar, pendapatan, dan biaya beserta syarat ketersediaan data pembanding dan jenis asetnya.",
+      "followup_trap": "Bagaimana cara merekonsiliasi nilai jika dua pendekatan menghasilkan angka berbeda cukup jauh?"
+    },
+    {
+      "id": "B17",
+      "section": "Bonus: Konsep Prodi",
+      "difficulty": "biru",
+      "archetype": "teori_regulasi",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Apa perbedaan klasifikasi biaya (langsung/tidak langsung, tetap/variabel) dan konsep activity-based costing dalam efisiensi organisasi?",
+      "probe_goal": "Konsep akuntansi biaya & manajemen sektor publik.",
+      "answer_framework": "Jelaskan komponen DM/DL/FOH, perilaku biaya terhadap volume, dan keunggulan pemicu biaya (cost driver) pada ABC.",
+      "followup_trap": "Bagaimana penerapan prinsip efisiensi biaya pada entitas pemerintah yang tidak mencari laba?"
+    },
+    {
+      "id": "B18",
+      "section": "Bonus: Konsep Prodi",
+      "difficulty": "biru",
+      "archetype": "teori_regulasi",
+      "applies_to": [
+        "all"
+      ],
+      "question_template": "Dalam sistem informasi dan pengendalian internal, apa perbedaan kontrol preventif, detektif, dan korektif serta risiko garbage in, garbage out?",
+      "probe_goal": "Konsep inti sistem informasi & audit TI.",
+      "answer_framework": "Beri 1 contoh konkret tiap kontrol (otorisasi, rekonsiliasi/log audit, pemulihan/koreksi) dan kaitkan dengan integritas basis data.",
+      "followup_trap": "Mengapa pengendalian aplikasi saja tidak cukup tanpa pengendalian umum TI (ITGC)?"
+    }
+  ]
+}

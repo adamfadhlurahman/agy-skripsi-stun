@@ -1,0 +1,95 @@
+{
+  "meta": {
+    "title": "[Judul Proposal Skripsi]",
+    "student_name": "[Nama Mahasiswa]",
+    "npm": "[NPM]",
+    "program": "D-IV Akuntansi Sektor Publik",
+    "advisor": "[Nama Dosen Pembimbing]",
+    "archetype": "quantitative_causal",
+    "presentation_minutes": 10,
+    "generated_at": "2026-12-19",
+    "blind_pitch_60s": "Satu paragraf ringkas 4-5 kalimat tanpa jargon berat: konteks masalah, research gap, rumusan masalah utama, metode + sumber data, dan batasan ruang lingkup.",
+    "scope_in": [
+      "Periode dan objek yang diteliti secara tegas."
+    ],
+    "scope_out": [
+      "Aspek yang sengaja tidak dibahas agar ruang lingkup tetap realistis."
+    ],
+    "readiness_summary": {
+      "notes": "Ringkasan hasil audit pra-Sempro."
+    }
+  },
+  "golden_thread": [
+    {
+      "rm_id": "RM1",
+      "research_question": "Pertanyaan penelitian pertama persis sesuai Bab I.",
+      "objective": "Tujuan yang menjawab RM1 secara 1-ke-1.",
+      "theory_or_reg": "Grand theory dan regulasi relevan.",
+      "variables_or_criteria": "Variabel / kriteria / indikator operasional.",
+      "data_source": "Sumber data primer/sekunder dan periode.",
+      "method": "Teknik analisis atau pengujian utama.",
+      "expected_output": "Output realistis yang menjawab RM1.",
+      "status": "aligned"
+    }
+  ],
+  "method_alternatives": [
+    {
+      "chosen_method": "Metode utama di proposal",
+      "alternative_method": "Metode alternatif yang mungkin ditanyakan penguji",
+      "why_chosen": "Alasan logis berdasarkan struktur data, asumsi, dan tujuan riset.",
+      "trade_off_or_limit": "Keterbatasan yang diakui secara jujur."
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q01",
+      "section": "Bab I",
+      "difficulty": "merah",
+      "archetype": "urgensi",
+      "applies_to": ["all"],
+      "question": "Apa kebaruan (novelty) proposal ini dibanding penelitian terdahulu yang paling mirip?",
+      "answer_oral": "Jawaban tutur 20-45 detik yang langsung ke inti, sopan, dan tidak defensif.",
+      "evidence_anchor": "Bab I Subbab 1.1 & Bab II Subbab 2.x (Tabel II.1); Author (Tahun, hlm. X).",
+      "honesty_status": "TERDUKUNG_KUAT",
+      "pivot_script": "",
+      "followup_trap": "Kalau memang baru di objek/periode saja, apakah kontribusi akademisnya cukup kuat?",
+      "slide_ref": "Slide 4"
+    }
+  ],
+  "citation_vault": [
+    {
+      "claim": "Klaim penting yang paling rawan dicek penguji.",
+      "citation": "Penulis (Tahun)",
+      "pdf_file": "01. Literature/Author (Year) - Title.pdf",
+      "page": "hlm. 12",
+      "excerpt": "Kutipan atau parafrasa terverifikasi dari dokumen asli (jangan pernah mengarang).",
+      "used_in": "Bab I, Subbab 1.1"
+    }
+  ],
+  "glossary_30s": [
+    {
+      "term": "Istilah Teknis / Asing",
+      "simple_def": "Penjelasan 1 kalimat bahasa awam yang enak diucapkan di ruang sidang.",
+      "context_in_proposal": "Peran istilah tersebut dalam proposal."
+    }
+  ],
+  "bonus_current_issue": [
+    {
+      "id": "B01",
+      "category": "Current Issue",
+      "topic": "Isu APBN / Kebijakan Publik Terkait Topik",
+      "question": "Pertanyaan isu terkini yang mungkin diselipkan penguji.",
+      "talking_points": "Poin jawaban netral berbasis data/regulasi terverifikasi.",
+      "verify_note": "Cek angka APBN/regulasi terbaru sebelum hari Sempro."
+    }
+  ],
+  "revision_checklist": [
+    {
+      "id": "R01",
+      "section": "Bab I",
+      "item": "Pastikan grafik latar belakang punya sumber, periode, dan interpretasi 1 baris.",
+      "source": "Pra-Sempro Audit",
+      "status": "todo"
+    }
+  ]
+}

@@ -21,4 +21,11 @@ Before submitting your Proposal or Complete Thesis to your advisor, portal, or T
 ## 4. Presentation Deck (`06. Output PPTX/`, if Generated)
 - [ ] Every slide shape, table, vector diagram, and superscript/subscript opens cleanly and remains editable in PowerPoint / Google Slides (or live in Canva).
 - [ ] Deck passed `python scripts/verify_pptx.py` (0 citation mismatches, WCAG `>= 4.5:1` contrast, legible `>= 10 pt` body typography, varied slide layouts, zero em-dashes, AI clichés, or placeholders).
-- [ ] Rendered slide PNGs (`scripts/render_pptx_qa.py`) or Canva page thumbnails reviewed visually with zero text clipping or overlapping labels, plus oral Indonesian Speaker Notes & `Lampiran B1/B2` backup Q&A slides included.
+- [ ] Rendered slide PNGs (`scripts/render_pptx_qa.py`) or Canva page thumbnails reviewed visually with zero text clipping or overlapping labels, plus oral Indonesian Speaker Notes & `Backup B1-B5` Q&A slides included.
+
+## 5. Sempro Defense Studio (`06. Output PPTX/Sempro_Defense_Studio.html`, Phase 5C)
+- [ ] Ran `python scripts/audit_sempro_readiness.py --config thesis_config.json` and fixed (or acknowledged) any `RM <-> Tujuan`, Scope Out, Path B, or `PER-9` flags.
+- [ ] Practiced the **Blind Pitch 60 Detik** and **10-minute timer** inside `Sempro_Defense_Studio.html` without reading slides verbatim.
+- [ ] Verified every `[PERLU_PERKUAT]` / `[BELUM_ADA_BUKTI]` Q&A card and kept all cited PDFs inside `01. Literature/` matching the **Citation Proof Vault** (*"Tunjukkan Kalimat Aslinya!"*).
+- [ ] If examiner notes were added locally in `03. Drafts/dosen_pembahas_profile.json`, confirmed it stays untracked by `.gitignore`.
+- [ ] Exported notes from **Tracker Revisi** (JSON/Markdown) after Sempro to feed directly into Phase 6.

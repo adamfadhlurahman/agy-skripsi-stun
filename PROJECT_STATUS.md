@@ -22,6 +22,7 @@
 - [ ] **Phase 4:** Study Design (`.research/design_brief.md`) & Lock `03. Drafts/Blueprint Skripsi.md` (*Gate 2*)
 - [ ] **Phase 5:** Draft, Audit (`PER-9`/`PER-4`), Review & Export Proposal (`Proposal_Thesis.docx`) + Standalone `Formulir_Konsultasi_Proposal.docx`
 - [ ] **Phase 5B *(Optional)*:** Build Editable Proposal Deck (`06. Output PPTX/Proposal_Presentation.pptx`)
+- [ ] **Phase 5C *(Sempro-Ready)*:** Run Readiness Audit & Build Sempro Defense Studio (`06. Output PPTX/Sempro_Defense_Studio.html`)
 - [ ] **Phase 6:** Data Analysis (`02. Data & Analysis/`), Figures & Draft Chapters IV–V (+ Sync Chapters I–III)
 - [ ] **Phase 7:** Compile Complete Thesis (`Complete_Thesis.docx`), Update Word Fields & Zotero Refresh
 - [ ] **Phase 7B *(Optional)*:** Build Editable Defense Deck (`06. Output PPTX/Defense_Presentation.pptx`)

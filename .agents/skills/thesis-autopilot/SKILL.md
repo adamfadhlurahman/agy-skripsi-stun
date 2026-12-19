@@ -193,6 +193,19 @@ Right after `Proposal_Thesis.docx` passes verification, ask the student in plain
    - **Track 3 · Link / Desain Canva Sendiri** (student pastes their Canva URL -> edit directly in Canva via Official Canva MCP / `@canva/cli` OR export `.pptx` into Track 2 with full anti-AI-slop & thumbnail QA).
 3. Run both `python scripts/verify_pptx.py "06. Output PPTX/Proposal_Presentation.pptx"` and `python scripts/render_pptx_qa.py` visual PNG inspection (or Canva thumbnail QA for live Canva links) before handing over the deliverable.
 
+*(For Seminar Proposal decks, use the upgraded **12-slide core (10-minute pace) + 5 Backup Q&A slides (`B1-B5`)** layout in `.agents/skills/thesis-pptx-builder/references/slide-blueprints.md` — including the chart provenance strip, Golden Thread matrix, "Why Not Alternative Method?", and Scope Out box.)*
+
+---
+
+## Phase 5C — Sempro Defense Studio & Readiness Pack (`06. Output PPTX/Sempro_Defense_Studio.html`, Recommended Before Sempro)
+
+Immediately after Phase 5B (or whenever the student says *"siapkan semproku"*, *"latihan sidang"*, or shares their *Dosen Pembahas* name), activate **`.agents/skills/sempro-defense-prep/SKILL.md`** behind the scenes:
+
+1. **Pre-Sempro *Golden Thread* Audit:** Run `python scripts/audit_sempro_readiness.py --config thesis_config.json --out "03. Drafts/sempro_audit_report.json"` to detect the student's exact research method (`quantitative_causal`, `quantitative_descriptive`, `qualitative`, `mixed_methods`, `descriptive_simulation`, `descriptive_design`) and verify `RM <-> Tujuan`, scope boundaries, Path B mitigation, graphic sources, PDF proof vault, and `PER-9`/`PER-4` language hygiene.
+2. **Optional Local *Dosen Pembahas* Profile:** Ask simply if their Sempro examiner (*Dosen Pembahas*) has been announced. If yes, research **public academic background only** (research focus, preferred methods, relevant publications/regulations) + any personal notes the student shares, and save privately to `03. Drafts/dosen_pembahas_profile.json` (**gitignored** so real names never enter public Git).
+3. **Personalized Zero-Halu Q&A Pack:** Build `03. Drafts/sempro_defense_pack.json` using the anonymized 90-pattern bank (`72 core + 18 optional bonus`, filtered strictly by method!), writing 25-40 proposal-specific Q&As tagged `Hijau/Kuning/Merah` with honesty flags (`TERDUKUNG_KUAT` / `PERLU_PERKUAT` / `BELUM_ADA_BUKTI` + dignified pivot scripts), exact `Citation Proof Vault` excerpts/PDF page numbers, `Kamus 30 Detik`, `Blind Pitch 60 Detik`, separated `Biru` bonus tab (*Current Issue* & core concepts), and `Revision Checklist`.
+4. **Build Offline Interactive Studio:** Run `python scripts/build_sempro_studio.py --pack "03. Drafts/sempro_defense_pack.json" --audit "03. Drafts/sempro_audit_report.json" --profile "03. Drafts/dosen_pembahas_profile.json" --out "06. Output PPTX/Sempro_Defense_Studio.html"` (single offline HTML with Mock-Sidang mode, 10-minute timer, localStorage mastery & Post-Sempro Revision Tracker exporting JSON/Markdown back into Phase 6, and 1-click `@media print` PDF booklet export).
+
 ---
 
 ## Phase 6 — Data Analysis, Chapters IV–V & Cross-Chapter Sync

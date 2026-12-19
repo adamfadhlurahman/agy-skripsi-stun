@@ -1,0 +1,62 @@
+# Changelog: AGY Thesis Starter Kit (STUN Edition)
+
+Semua perubahan nyata dicatat berdasarkan riwayat commit di repository `adamfadhlurahman/agy-skripsi-stun`.
+
+---
+
+## v1.6.0 (2026-12-19) - Sempro-Ready Update
+
+Pembaruan besar untuk persiapan Seminar Proposal (`Phase 5C`) dan peningkatan struktur PPT Sempro (`Phase 5B`) lintas seluruh metode penelitian.
+
+- **Skill baru `sempro-defense-prep` (`20` skill lokal siap pakai):** mendeteksi otomatis metode riset kamu (`quantitative_causal`, `quantitative_descriptive`/survei/SEM, `qualitative`, `mixed_methods`, `descriptive_simulation`, dan `descriptive_design`) sehingga pertanyaan latihan selalu relevan dengan topik skripsi.
+- **Bank pola 90 pertanyaan Sempro teranonimisasi:** `72` pola inti (`23 hijau`, `30 kuning`, `19 merah`) berdasarkan 6 arketipe penguji hasil riset anonim + `18` pola bonus opsional (`biru`) untuk *Current Issue* dan konsep dasar prodi yang dipisah ke tab tersendiri. Zero nama dosen asli di repository publik.
+- **Studio latihan offline `Sempro_Defense_Studio.html` (`build_sempro_studio.py`):** tampilan deterministik anti-AI-slop (tanpa CDN, terang/gelap, responsif HP, keyboard accessible, dan tombol Cetak/Simpan PDF `@media print`) berisi *Blind Pitch 60 Detik*, timer paparan 10 menit, *Matriks Benang Merah*, *Mode Mock-Sidang*, *Citation Proof Vault*, *Kamus 30 Detik*, dan *Tracker Revisi* (`Export JSON / Markdown` ke Phase 6).
+- **Profil *Dosen Pembahas* lokal & privat:** bila nama penguji sudah diumumkan, agent meriset latar belakang akademik publiknya dan menggabungkannya dengan catatan lokal di `03. Drafts/dosen_pembahas_profile.json` (otomatis diabaikan `.gitignore`).
+- **Audit kesiapan pra-Sempro (`audit_sempro_readiness.py`):** mengecek 12 indikator kesiapan `Bab I-III`, pasangan `RM <-> Tujuan`, *Scope Out*, mitigasi Path B, sumber grafik, ketersediaan PDF bukti kutipan, bahasa `PER-9`, dan placeholder.
+- **Upgrade Blueprint PPT Sempro (`Phase 5B`):** menjadi `12` slide inti target 10 menit + `5` slide backup `B1-B5` (berlaku fleksibel untuk **semua 3 mode**: Default PKN STAN, Template Sendiri, maupun Edit Langsung di Canva).
+- **Update aman (`update_kit.py`):** otomatis menambahkan checklist `Phase 5C` ke `PROJECT_STATUS.md` tanpa menimpa draf mahasiswa.
+
+---
+
+## v1.5.0 (2026-12-14) - Anti-Overwrite Guard & Formulir Konsultasi
+
+- **SHA-256 anti-overwrite guard (`output_guard.py`):** memblokir penimpaan otomatis file `.docx`/`.pptx` yang sudah diedit manual oleh mahasiswa hingga ada konfirmasi eksplisit.
+- **Pembuat Formulir Konsultasi Proposal (`build_consultation_docx.py`):** mencetak `Formulir_Konsultasi_Proposal.docx` (dan opsi *Routing Slip* `PER-9`) dari catatan bimbingan dalam format narasi paragraf rapi.
+- **Panduan upgrade 1 langkah:** dokumentasi jelas di README untuk migrasi dari versi awal maupun versi Canva ke rilis terbaru.
+
+---
+
+## v1.4.0 (2026-12-09) - Kualitas Akademik Grafik, Tabel & Daftar Pustaka
+
+- Penyeragaman grafik bergaya publikasi (`Times New Roman`), alur tabel alami lintas halaman (`tblHeader` + `cantSplit`), dan penguncian format `DAFTAR PUSTAKA` (`justify`, hanging indent `1,27 cm`) agar aman setelah *Zotero Refresh*.
+
+---
+
+## v1.3.0 (2026-12-07) - PPTX Editable 3 Mode, Canva & Auto-Updater
+
+- **Builder PPTX native editable (`thesis-pptx-builder`):** mendukung Default PKN STAN Editorial Navy-Gold dan adaptasi ketat template `.pptx`/PDF/screenshot milik user (`inspect_pptx_design.py`, `verify_pptx.py`, `render_pptx_qa.py`).
+- **Integrasi Canva (`canva-thesis-studio`, Apache-2.0):** mengedit deck langsung dari link Canva via Official Canva MCP / `@canva/cli` atau ekspor ke `.pptx`.
+- **Auto-updater aman (`update_kit.py`):** backup otomatis + penggabungan non-destruktif konfigurasi dan progres.
+
+---
+
+## v1.2.0 (2026-11-26) - Revisi Formatting PER-9 & Notion Desk Widget
+
+- Perbaikan tata letak Word `PER-9`: kesejajaran nama Ketua Prodi, penghapusan bocoran `#` pada judul bab, perataan *justified* subbab panjang, daftar tabel/gambar/lampiran non-bold, indentasi `TOC 3`, serta penguncian metadata core Word ke identitas mahasiswa (bukan Python/AI).
+- Penambahan properti `Section`, traversal halaman *Backend Data Vault*, dan widget HTML *The Researcher Desk* untuk template Notion ungu.
+
+---
+
+## v1.1.0 (2026-11-25) - Multi-Agent, Hybrid Zotero/Mendeley & Zero-MCP Search
+
+- Penambahan **6 pintu masuk adaptif** (dari minus ide sampai draf lengkap).
+- Pembuat pencarian jurnal bawaan tanpa MCP (`search_papers.py` untuk OpenAlex/CrossRef + unduh PDF Open Access).
+- Dukungan **Zotero Desktop** sekaligus **Mendeley** (`.bib`, `.ris`, dan SQLite lokal).
+- Integrasi opsional dashboard **Notion ungu (5 database)** dan **Obsidian Vault**.
+- Dukungan lintas agent: Antigravity (AGY), Claude Code, OpenAI Codex, Cursor, Gemini CLI, dan ChatGPT Web sandbox.
+
+---
+
+## v1.0.0 (2026-11-24) - Rilis Perdana
+
+- Rilis awal AGY Thesis Starter Kit (STUN Edition) dengan pipeline Fase 0-7, kalibrasi gaya penulis (`humanizer-indonesia`), audit `PER-9/PKN/2020` & `PER-4/PKN/2020`, serta builder Word `.docx` otomatis.

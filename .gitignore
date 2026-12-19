@@ -23,3 +23,8 @@ Thumbs.db
 .kit_backup_*/
 .kit_backup_outputs/
 .kit_output_manifest.json
+
+# Private local Sempro examiner profile (never commit real lecturer names)
+03. Drafts/dosen_pembahas_profile.json
+03. Drafts/sempro_audit_report.json
+06. Output PPTX/Sempro_Defense_Studio.html

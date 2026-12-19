@@ -1,0 +1,27 @@
+{
+  "_privacy_notice": "FILE INI BERSIFAT LOKAL DAN PRIBADI. Jangan pernah mengunggah nama asli dosen atau catatan pribadi ke repository Git publik. Path 03. Drafts/dosen_pembahas_profile.json sudah otomatis diabaikan oleh .gitignore.",
+  "sempro_date": "",
+  "examiner_panels": [
+    {
+      "role": "Ketua Penguji / Pembahas",
+      "name": "",
+      "unit_or_prodi": "",
+      "academic_background_public": {
+        "education_or_field": "",
+        "research_focus": [],
+        "preferred_methods": [],
+        "key_publications_or_regulations": [],
+        "sources": []
+      },
+      "questioning_archetypes": ["metodologis"],
+      "style_notes_from_student": "",
+      "argument_framing_tips": [
+        "Contoh: Buka jawaban dari alur data dan alasan pemilihan metode sebelum masuk ke rincian teknis."
+      ],
+      "watch_outs": [
+        "Contoh: Hindari klaim dampak kausal jika desain masih deskriptif atau asosiatif."
+      ],
+      "likely_probe_angles": []
+    }
+  ]
+}

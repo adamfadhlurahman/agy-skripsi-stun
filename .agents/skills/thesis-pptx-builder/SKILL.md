@@ -35,7 +35,7 @@ Every single deck—whether STAN Default or Custom Adapted—MUST enforce all si
    - **Body / Cards / Callouts:** `10.5–12.0 pt` target (`10.0 pt` hard floor).
    - **Tables:** `9.0–10.0 pt` target (`8.5 pt` hard floor).
    - **Sumber & Footer:** `8.0–9.0 pt`.
-   - **De-crowding Rule:** Limit main content slides to 1 key takeaway line + at most 3 columns/cards or 4–5 concise scannable bullets. Move dense equation derivations, multi-row robustness tables, and full protocol matrices into **`Lampiran B1 / B2`** backup slides!
+   - **De-crowding Rule:** Limit main content slides to 1 key takeaway line + at most 3 columns/cards or 4–5 concise scannable bullets. For Seminar Proposal decks, strictly target **12 main slides (10-minute default pace) + 5 Backup Q&A slides (`B1–B5`)** covering *Citation Proof Vault*, equations/diagnostics, full variable/informant tables, extended prior-study matrix, and plain-language glossary/regulations!
 3. **Relevant Visuals & 300 DPI Charts on Visual Slides:**
    - Always configure `matplotlib` with `configure_matplotlib_theme(theme)` from `scripts/pptx_kit.py` so every chart (`300 DPI`, zero top/right spines, exact palette sync) blends seamlessly onto the slide canvas.
    - Generate or pull real empirical figures (`02. Data & Analysis/figures/` + proposal Gantt timeline / diagnostic / benchmark charts) sourced strictly from verified project data.

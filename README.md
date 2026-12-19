@@ -50,7 +50,8 @@ Your AI agent detects what you already have (or asks in the first chat) and **au
 | **Phase 3 (Voice Calibration)** | Analyzes 1–2 of your own past writing samples (`05. Voice Reference/` or your existing chapters) so prose sounds like you. | Auto-runs before drafting |
 | **Phase 4 (Research Blueprint)** | Locks Research Questions, Operational Definitions, Data Map, and Subchapter Outline in `03. Drafts/Thesis Blueprint.md`. | Yes (existing outline/notes) |
 | **Phase 5** | Imports/aligns your existing Blueprint (if provided), drafts Chapters I–III, runs formatting/anti-AI/n-gram audits, and exports `Proposal_Thesis.docx` + standalone `Formulir_Konsultasi_Proposal.docx` (and optional PER-9 `Routing_Slip_Skripsi.docx`) from your consultation dates/notes. | Yes (existing Blueprint / consultation notes) |
-| **Phase 5B *(Optional)*** | Builds a 100% native editable **Proposal Presentation** (`06. Output PPTX/Proposal_Presentation.pptx`) or edits your **Canva link** across 3 tracks (**Default PKN STAN**, **Custom Design Clone**, or **Canva Live/Export**) with 300 DPI charts, visuals, oral Speaker Notes, backup Q&A slides, WCAG contrast, anti-AI-slop audit, and visual PNG QA. | After Proposal (recommended) |
+| **Phase 5B *(Optional)*** | Builds a 100% native editable **Proposal Presentation** (`06. Output PPTX/Proposal_Presentation.pptx`) or edits your **Canva link** across 3 tracks (**Default PKN STAN**, **Custom Design Clone**, or **Canva Live/Export**) using the **12-slide core (10-min pace) + 5 Backup Q&A slides (`B1-B5`)** Sempro blueprint (chart provenance strip, Golden Thread matrix, "Why Not Alternative Method?", Scope Out box), 300 DPI charts, oral Speaker Notes, WCAG contrast, anti-AI-slop audit, and visual PNG QA. | After Proposal (recommended) |
+| **Phase 5C *(Sempro-Ready)*** | Runs a pre-Sempro **Golden Thread & Readiness Audit** (`audit_sempro_readiness.py`) across **all research methods** (quantitative causal, survey/SEM, qualitative, mixed methods, policy simulation, system design), builds a zero-hallucination **Q&A Defense Bank** from your Bab I-III + anonymized 90-pattern library (`72 core + 18 optional bonus`), optionally researches your assigned **Dosen Pembahas** public academic background privately (gitignored), and compiles offline interactive **`06. Output PPTX/Sempro_Defense_Studio.html`** (Mock-Sidang mode, 10-min timer, *Citation Proof Vault*, 30s glossary, Post-Sempro Revision Tracker exporting JSON/MD, and 1-click `@media print` PDF export). | Before Sempro (recommended) |
 | **Phase 6 (Analysis & Chapters IV–V)** | Imports/audits your existing Chapters I–III (if provided), analyzes data in `02. Data & Analysis/`, generates 300 DPI figures, and drafts Chapters IV–V + Abstract (<= 250 words). | Yes (existing Proposal / post-Sempro) |
 | **Phase 7 (Final Thesis `.docx`)** | Polishes language/citations and compiles the complete document (`Cover` through `CV`) into `04. Output DOCX/Complete_Thesis.docx`. | Yes (existing Chapters I–V) |
 | **Phase 7B *(Optional)*** | Builds a 100% native editable **Final Defense Presentation** (`06. Output PPTX/Defense_Presentation.pptx`) or upgrades your **Canva defense deck** with Chapters I–V findings, robustness verdicts, policy recommendations, oral Speaker Notes, Q&A backup slides, and strict WCAG/anti-slop QA. | Before Sidang (recommended) |
@@ -65,8 +66,8 @@ Your AI agent detects what you already have (or asks in the first chat) and **au
 * `04. Output DOCX/` — Built `Proposal_Thesis.docx` and `Complete_Thesis.docx` files.
 * `05. Voice Reference/` — Place 1–2 of your own earlier essays/papers here for style calibration.
 * `06. Output PPTX/` — Built 100% editable `Proposal_Presentation.pptx` & `Defense_Presentation.pptx` decks (3 tracks: Default PKN STAN Editorial, Custom Template Clone, or Canva Link Edit/Export — all verified for WCAG `>= 4.5:1` contrast, layout variety, zero em-dash/AI slop, and visual PNG QA).
-* `.agents/skills/` — **19 local AGY skills pre-bundled** out of the box (`17` core research/Notion/PKN STAN skills + `thesis-pptx-builder` + `canva-thesis-studio`).
-* `scripts/` — Ready-to-run Python utilities (`search_papers.py` for OpenAlex/CrossRef + OA PDFs, `build_zotero_map.py` for hybrid Zotero & Mendeley `.bib`/`.ris`/SQLite, `sync_notion.py` for optional Notion Research Dashboard sync, voice extractor, manuscript auditor, `.docx` builder/verifier, `build_consultation_docx.py` for standalone `Formulir Konsultasi Proposal` & PER-9 `Routing Slip`, and editable `.pptx` toolkit/inspector/verifier/QA renderer).
+* `.agents/skills/` — **20 local AGY skills pre-bundled** out of the box (`17` core research/Notion/PKN STAN skills + `thesis-pptx-builder` + `canva-thesis-studio` + `sempro-defense-prep`).
+* `scripts/` — Ready-to-run Python utilities (`search_papers.py` for OpenAlex/CrossRef + OA PDFs, `build_zotero_map.py` for hybrid Zotero & Mendeley `.bib`/`.ris`/SQLite, `sync_notion.py` for optional Notion Research Dashboard sync, voice extractor, manuscript auditor, `.docx` builder/verifier, `build_consultation_docx.py` for standalone `Formulir Konsultasi Proposal` & PER-9 `Routing Slip`, editable `.pptx` toolkit/inspector/verifier/QA renderer, and `audit_sempro_readiness.py` + `build_sempro_studio.py` for Sempro-Ready offline defense prep).
 * `templates/` — Clean blank Word template conforming to the latest STUN formatting standards, PKN STAN emblem assets (`pptx_assets/`), and `custom_pptx_reference/` drop-in folder for custom slide designs.
 
 ## Presentation Tracks & Anti-AI-Slop Guarantees (Phase 5B & 7B)
@@ -76,6 +77,22 @@ When building slides for **Seminar Proposal** or **Sidang Akhir**, students choo
 1. **Default PKN STAN Editorial (`stan_default`):** Clean crisp canvas (`#FFFFFF`), dual-tone Navy (`#002060`) & Gold (`#E5CE1A`), zero drop shadows, horizontal-rule tables, native vector flow diagrams, XML superscripts/subscripts (`CO₂e`, `R²`), 300 DPI Matplotlib charts, Speaker Notes, and `Lampiran B1/B2` backup Q&A slides.
 2. **Custom Template Clone & Upgrade (`custom_adapted`):** Drop any `.pptx`, PDF, or screenshot into `templates/custom_pptx_reference/` -> `inspect_pptx_design.py` clones exact colors, fonts, corners, and motifs while enforcing readable text sizes, WCAG contrast, and clean prose.
 3. **Direct Canva Link / Brand Kit (`canva_link`):** Share a Canva URL (`canva.com/design/D...`) to edit slides directly via Official Canva MCP / `@canva/cli` (with token-lean session ID caching and thumbnail review), or export `.pptx` through Track 2 for precision tables and automated `verify_pptx.py` audit.
+
+## What's New & Changelog (Latest: `v1.6.0` · Sempro-Ready)
+
+> Full release history from `v1.0.0` to `v1.6.0` lives in [`CHANGELOG.md`](./CHANGELOG.md).
+
+| Version | Date | Key Upgrades |
+|---|---|---|
+| **`v1.6.0` *(Latest)*** | `2026-12-19` | **Sempro-Ready (`Phase 5C`):** `sempro-defense-prep` skill (`20` bundled skills), `audit_sempro_readiness.py` (12 checks, all research methods), offline anti-slop `Sempro_Defense_Studio.html` (`build_sempro_studio.py` with Mock-Sidang mode, 10-min timer, Citation Proof Vault, 30s glossary, Post-Sempro Revision Tracker exporting JSON/MD, `@media print` PDF), anonymized 90-pattern Q&A bank (`72 core + 18 optional bonus`), private local *Dosen Pembahas* profiling (gitignored), and upgraded **12-slide core + 5 Backup Q&A (`B1-B5`)** PPT blueprint across all 3 tracks. |
+| `v1.5.0` | `2026-12-14` | SHA-256 anti-overwrite output guard (`output_guard.py`), standalone `Formulir_Konsultasi_Proposal.docx` & optional `PER-9` Routing Slip builder, and 1-step upgrade guide. |
+| `v1.4.0` | `2026-12-09` | Publication-grade figure typography, natural flowing tables (`tblHeader` + `cantSplit`), and locked `BIBLIOGRAPHY` hanging indent (`1.27 cm`). |
+| `v1.3.0` | `2026-12-07` | Native editable PPTX builder (Default + Custom Clone), Apache-2.0 Canva Studio (`canva-thesis-studio`), and safe updater (`update_kit.py`). |
+| `v1.2.0` | `2026-11-26` | `PER-9` Word layout fixes, Word metadata locking to student identity, and Notion *Research Desk* HTML widget. |
+| `v1.1.0` | `2026-11-25` | 6 adaptive entry points, zero-MCP OpenAlex/CrossRef `search_papers.py`, hybrid Zotero + Mendeley, opt-in Notion/Obsidian, and multi-agent support. |
+| `v1.0.0` | `2026-11-24` | Initial release: Phase 0-7 pipeline, voice calibration, `PER-9`/`PER-4` audit, and `.docx` thesis builder. |
+
+---
 
 ## Upgrading an Existing Workspace (Without Losing Any Progress)
 
@@ -89,7 +106,7 @@ Already using an older version of this starter kit (via `git clone` or **Downloa
 
 * **From Early Versions (No PPTX / Canva / `update_kit.py` Yet) — In Any AI Chat (Recommended for Beginners):**
   Open your old thesis folder in AGY / Claude Code / Cursor and paste this single sentence (it installs PPTX Phase 5B/7B, Canva integration, and Formulir Konsultasi Proposal all at once):
-  > *"Tolong download `https://raw.githubusercontent.com/adamfadhlurahman/agy-skripsi-stun/main/scripts/update_kit.py` ke `scripts/update_kit.py`, lalu jalankan `python scripts/update_kit.py` agar seluruh fitur terbaru (PPTX, Canva, dan Formulir Konsultasi Proposal) masuk tanpa menghapus progres dan file skripsiku."*
+  > *"Tolong download `https://raw.githubusercontent.com/adamfadhlurahman/agy-skripsi-stun/main/scripts/update_kit.py` ke `scripts/update_kit.py`, lalu jalankan `python scripts/update_kit.py` agar seluruh fitur terbaru (PPTX, Canva, Formulir Konsultasi Proposal, dan Sempro Defense Studio Phase 5C) masuk tanpa menghapus progres dan file skripsiku."*
 
 * **From Early Versions — One-Line Terminal Command (No `update_kit.py` Yet):**
   * **Windows (PowerShell):**
@@ -104,7 +121,7 @@ Already using an older version of this starter kit (via `git clone` or **Downloa
 ### What `update_kit.py` Protects vs Updates Automatically
 * **100% Protected (Never Overwritten):** `01. Literature/`, `02. Data & Analysis/`, `03. Drafts/`, `04. Output DOCX/`, `05. Voice Reference/`, existing files in `06. Output PPTX/` & `templates/custom_pptx_reference/`, `.research/`, `.env`, and `.agents/skills/humanizer-indonesia/references/voice-penulis-id.md`.
 * **Automatic Safety Backup:** Saves a timestamped snapshot of `PROJECT_STATUS.md`, `thesis_config.json`, `.env`, and `voice-penulis-id.md` into `.kit_backup_<timestamp>/` before writing anything.
-* **Non-Destructive Merge:** Preserves your student profile and `[x]` checkmarks while inserting new `Phase 5B` / `Phase 7B` checkboxes and new `thesis_config.json` keys (`presentation`, `output_proposal_pptx`, `output_skripsi_pptx`), installs new packages (`python-pptx`, `Pillow`), and runs `setup_check.py`.
+* **Non-Destructive Merge:** Preserves your student profile and `[x]` checkmarks while inserting new `Phase 5B` / `Phase 5C` / `Phase 7B` checkboxes and new `thesis_config.json` keys (`presentation`, `output_proposal_pptx`, `output_skripsi_pptx`), installs new packages (`python-pptx`, `Pillow`), and runs `setup_check.py`.
 
 ## Optional Knowledge Hub Integrations
 
