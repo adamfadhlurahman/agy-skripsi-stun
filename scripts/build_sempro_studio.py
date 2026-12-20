@@ -1,14 +1,12 @@
-"""Build self-contained offline interactive Sempro_Defense_Studio.html.
+"""Build self-contained offline interactive Sempro_Defense_Studio.html (v2.0).
 
-Combines:
-- Personalized Sempro defense pack JSON (03. Drafts/sempro_defense_pack.json)
-- Anonymized 90-pattern universal bank (sempro_pattern_bank.json)
-- Optional local/private Dosen Pembahas profile (03. Drafts/dosen_pembahas_profile.json)
-- Optional pre-Sempro audit report (03. Drafts/sempro_audit_report.json)
-
-Zero external CDN dependencies, full keyboard accessibility, light/dark toggle,
-real localStorage progress & revision tracker with JSON/Markdown export,
-Mock-Sidang mode, 10-minute presentation timer, and @media print PDF layout.
+Warm editorial cream-and-espresso aesthetic inspired by backedbyample.com:
+- Ambient floating warm mesh orbs, scroll reveals, animated count-ups, SVG progress rings
+- Sliding tab indicator, 3D flashcard flip, smooth accordions, dark/light warm theme
+- Dedicated synced 'Simulasi Paparan' tab (default 20 min, synced via pack.deck_slides)
+- Comprehensive Q&A cards (>=50 core + 72 universal + 18 bonus) WITH deep notes & follow-up answers
+- Official lecturer portrait support (`photo_data_uri` / `photo_url`) with monogram fallback
+- Zero external CDN dependencies, full keyboard accessibility, localStorage tracking, @media print PDF
 """
 
 from __future__ import annotations
@@ -29,7 +27,6 @@ def load_json_optional(path_str: str) -> dict | None:
 
 
 def safe_embed_json(obj: object) -> str:
-    # Escape '<' as valid JSON unicode escape to block </script> and <!-- breakouts
     raw = json.dumps(obj, ensure_ascii=False)
     return (
         raw.replace("<", "\\u003c")
@@ -46,1405 +43,1515 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 <title>Sempro Defense Studio</title>
 <style>
   :root {
-    --bg: #F6F7F9;
+    --bg: #FFFCF7;
+    --bg-tint: #FFECCE;
+    --bg-cream: #FFF3E0;
     --surface: #FFFFFF;
-    --surface-2: #EEF1F5;
-    --ink: #0F172A;
-    --ink-muted: #475569;
-    --border: #D8DFE8;
-    --navy: #0B2545;
-    --navy-ink: #FFFFFF;
-    --brass: #745814;
-    --brass-soft: #F7F1DF;
-    --green-bg: #E8F5EE;
+    --surface-2: #FBF3E7;
+    --ink: #1E0D01;
+    --ink-soft: #3B2314;
+    --ink-muted: #664D3B;
+    --border: #EADBC5;
+    --border-strong: #D9C3A3;
+    --accent: #D94600;
+    --accent-bright: #FC5800;
+    --accent-soft: #FFF0E6;
+    --accent-ink: #FFFFFF;
+    --espresso: #1E0D01;
+    --espresso-2: #2D1607;
+    --espresso-ink: #FFFCF7;
+    --green-bg: #E7F6EC;
     --green-fg: #14532D;
-    --green-bd: #B6DEC6;
-    --amber-bg: #FEF6E0;
-    --amber-fg: #7C4A03;
-    --amber-bd: #ECD18A;
-    --red-bg: #FCEAEA;
+    --green-bd: #B6DEC2;
+    --amber-bg: #FEF4D8;
+    --amber-fg: #7C4403;
+    --amber-bd: #ECD08B;
+    --red-bg: #FDECEA;
     --red-fg: #8B1A1A;
-    --red-bd: #EAB8B8;
-    --blue-bg: #E9F0FB;
+    --red-bd: #EAB7B2;
+    --blue-bg: #EBF2FE;
     --blue-fg: #1E3A8A;
-    --blue-bd: #BCD0F5;
-    --radius: 8px;
-    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    --blue-bd: #BDD2F6;
+    --shadow-sm: 0 2px 10px rgba(30, 13, 1, 0.05);
+    --shadow-md: 0 12px 32px rgba(30, 13, 1, 0.08);
+    --shadow-lg: 0 22px 60px rgba(30, 13, 1, 0.14);
+    --radius-sm: 10px;
+    --radius: 18px;
+    --radius-lg: 26px;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --font-display: "Segoe UI Variable Display", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    --font-sans: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
     --font-serif: Georgia, "Times New Roman", serif;
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
   [data-theme="dark"] {
-    --bg: #0B111B;
-    --surface: #121B2A;
-    --surface-2: #1A2639;
-    --ink: #E8EDF5;
-    --ink-muted: #9AA8BC;
-    --border: #28364C;
-    --navy: #E5C158;
-    --navy-ink: #0B111B;
-    --brass: #E5C158;
-    --brass-soft: #241F11;
-    --green-bg: #102B1D;
+    --bg: #130B06;
+    --bg-tint: #231309;
+    --bg-cream: #1C1008;
+    --surface: #1B110B;
+    --surface-2: #26180F;
+    --ink: #FFF6EB;
+    --ink-soft: #EEDBC4;
+    --ink-muted: #B89D84;
+    --border: #3A2517;
+    --border-strong: #533622;
+    --accent: #FF7530;
+    --accent-bright: #FF8848;
+    --accent-soft: #311A0C;
+    --accent-ink: #160902;
+    --espresso: #FFF4E4;
+    --espresso-2: #26150B;
+    --espresso-ink: #1E0D01;
+    --green-bg: #112A1B;
     --green-fg: #86EFAC;
-    --green-bd: #1E5438;
-    --amber-bg: #2E220A;
+    --green-bd: #1F5135;
+    --amber-bg: #2D1F08;
     --amber-fg: #FCD34D;
-    --amber-bd: #6B4D12;
-    --red-bg: #311414;
+    --amber-bd: #6B4911;
+    --red-bg: #321413;
     --red-fg: #FCA5A5;
-    --red-bd: #702A2A;
-    --blue-bg: #132341;
+    --red-bd: #712B29;
+    --blue-bg: #132240;
     --blue-fg: #93C5FD;
-    --blue-bd: #254378;
+    --blue-bd: #244075;
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.35);
+    --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.5);
   }
 
   * { box-sizing: border-box; }
-  html, body {
+  html { scroll-behavior: smooth; }
+  body {
     margin: 0;
     padding: 0;
     background: var(--bg);
     color: var(--ink);
     font-family: var(--font-sans);
     font-size: 15px;
-    line-height: 1.55;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    transition: background 0.35s var(--ease), color 0.35s var(--ease);
   }
-  button, input, select, textarea {
-    font: inherit;
-    color: inherit;
-  }
-  button, summary, select, input[type="button"], input[type="submit"], [role="tab"] {
-    cursor: pointer;
-  }
-  button:disabled, select:disabled, input:disabled {
-    cursor: not-allowed;
-    opacity: 0.6;
-  }
-  button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
-    outline: 2px solid var(--brass);
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button, summary, select, [role="tab"] { cursor: pointer; }
+  button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+    outline: 2px solid var(--accent-bright);
     outline-offset: 2px;
   }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-      transition: none !important;
-      animation: none !important;
-      scroll-behavior: auto !important;
-    }
+
+  /* ---------- Ambient Floating Gradient Orbs ---------- */
+  .ambient-wrap {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(85px);
+    opacity: 0.42;
+    animation: floatOrb 18s ease-in-out infinite alternate;
+  }
+  [data-theme="dark"] .orb { opacity: 0.16; }
+  .orb-1 { width: 520px; height: 520px; top: -160px; right: -120px; background: radial-gradient(circle, #FFD49A, #FF9E5E 65%, transparent); }
+  .orb-2 { width: 420px; height: 420px; bottom: -120px; left: -100px; background: radial-gradient(circle, #FFE5BC, #FFC18E 70%, transparent); animation-delay: -6s; animation-duration: 22s; }
+  @keyframes floatOrb {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    50% { transform: translate3d(-28px, 34px, 0) scale(1.06); }
+    100% { transform: translate3d(24px, -22px, 0) scale(0.97); }
   }
 
-  .wrap {
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 0 20px 64px;
-  }
-
-  /* Header */
-  header.topbar {
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
+  /* ---------- Header & Sliding Tabs ---------- */
+  .topbar {
     position: sticky;
     top: 0;
-    z-index: 30;
+    z-index: 50;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
   }
   .topbar-inner {
-    max-width: 1120px;
+    max-width: 1240px;
     margin: 0 auto;
-    padding: 14px 20px 0;
-  }
-  .brand-row {
+    padding: 12px 22px;
     display: flex;
-    align-items: flex-start;
+    align-items: center;
+    gap: 14px;
     justify-content: space-between;
-    gap: 16px;
     flex-wrap: wrap;
-    padding-bottom: 12px;
   }
-  .brand-title {
-    margin: 0;
-    font-family: var(--font-serif);
-    font-size: clamp(1.15rem, 2.2vw, 1.45rem);
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    line-height: 1.25;
-  }
-  .brand-meta {
-    margin: 4px 0 0;
-    color: var(--ink-muted);
-    font-size: 0.86rem;
-  }
-  .top-actions {
+  .brand {
     display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    font-size: 16px;
+  }
+  .brand-mark {
+    width: 34px; height: 34px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, var(--accent-bright), #D94600);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 15px;
+    box-shadow: 0 6px 18px rgba(252, 88, 0, 0.28);
+  }
+  .brand-sub { font-size: 11px; font-weight: 500; color: var(--ink-muted); letter-spacing: 0.04em; text-transform: uppercase; display: block; line-height: 1.1; }
+  .top-actions { display: flex; gap: 8px; align-items: center; }
+
+  .tab-strip-wrap {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 18px 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tab-strip-wrap::-webkit-scrollbar { display: none; }
+  .tabs {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 4px;
+    border-radius: 999px;
+    min-width: max-content;
+  }
+  .tab-indicator {
+    position: absolute;
+    top: 4px; left: 4px;
+    height: calc(100% - 8px);
+    background: var(--ink);
+    border-radius: 999px;
+    transition: transform 0.38s var(--ease), width 0.38s var(--ease);
+    z-index: 0;
+    pointer-events: none;
+  }
+  [data-theme="dark"] .tab-indicator { background: var(--accent); }
+  .tab-btn {
+    position: relative;
+    z-index: 1;
+    border: none;
+    background: transparent;
+    padding: 8px 15px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    transition: color 0.25s var(--ease);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tab-btn[aria-selected="true"] { color: var(--bg); }
+  [data-theme="dark"] .tab-btn[aria-selected="true"] { color: #160902; font-weight: 600; }
+  .tab-btn:hover:not([aria-selected="true"]) { color: var(--ink); }
+  .tab-count {
+    font-size: 11px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: color-mix(in srgb, currentColor 12%, transparent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: transform 0.22s var(--ease), background 0.22s var(--ease), border-color 0.22s var(--ease), box-shadow 0.22s var(--ease);
+  }
+  .btn:hover { transform: translateY(-1px); border-color: var(--accent); box-shadow: var(--shadow-sm); }
+  .btn:active { transform: translateY(0) scale(0.98); }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-color: var(--accent);
+    box-shadow: 0 8px 22px rgba(217, 70, 0, 0.24);
+  }
+  .btn-primary:hover { background: var(--accent-bright); border-color: var(--accent-bright); box-shadow: 0 12px 26px rgba(252, 88, 0, 0.32); }
+  .btn-dark {
+    background: var(--espresso);
+    color: var(--espresso-ink);
+    border-color: var(--espresso);
+  }
+  .btn-sm { padding: 5px 12px; font-size: 12px; }
+  .btn-active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+  /* ---------- Main Layout & Animations ---------- */
+  main {
+    position: relative;
+    z-index: 1;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 26px 22px 80px;
+  }
+  .panel { display: none; }
+  .panel.active {
+    display: block;
+    animation: panelEnter 0.48s var(--ease) both;
+  }
+  @keyframes panelEnter {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+  }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  /* ---------- Hero (Ample-Inspired Warm Editorial) ---------- */
+  .hero {
+    position: relative;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, var(--bg-tint) 0%, var(--bg-cream) 55%, var(--surface) 100%);
+    border: 1px solid var(--border);
+    padding: 40px 42px;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    display: grid;
+    grid-template-columns: 1.45fr 0.85fr;
+    gap: 32px;
+    align-items: center;
+  }
+  .hero-kicker {
+    display: inline-flex;
     align-items: center;
     gap: 8px;
-    flex-shrink: 0;
-  }
-
-  .btn {
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--ink);
-    padding: 7px 12px;
-    border-radius: 6px;
-    font-size: 0.86rem;
-    font-weight: 600;
-    cursor: pointer;
-    min-height: 36px;
-    transition: background 0.15s ease, border-color 0.15s ease;
-  }
-  .btn:hover { background: var(--surface-2); }
-  .btn-primary {
-    background: var(--navy);
-    color: var(--navy-ink);
-    border-color: var(--navy);
-  }
-  .btn-primary:hover { opacity: 0.92; background: var(--navy); }
-  .btn-sm { padding: 4px 10px; min-height: 30px; font-size: 0.8rem; }
-  .btn-active {
-    background: var(--brass-soft);
-    border-color: var(--brass);
-    color: var(--brass);
-  }
-
-  /* Tabs */
-  nav.tabs {
-    display: flex;
-    gap: 4px;
-    overflow-x: auto;
-    scrollbar-width: thin;
-    padding-bottom: 0;
-  }
-  .tab-btn {
-    border: 0;
-    border-bottom: 2px solid transparent;
-    background: transparent;
-    color: var(--ink-muted);
-    padding: 10px 14px;
-    font-size: 0.88rem;
-    font-weight: 600;
-    cursor: pointer;
-    white-space: nowrap;
-    min-height: 40px;
-  }
-  .tab-btn:hover { color: var(--ink); }
-  .tab-btn[aria-selected="true"] {
-    color: var(--ink);
-    border-bottom-color: var(--brass);
-  }
-  .tab-count {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    color: var(--ink-muted);
-    margin-left: 5px;
-  }
-
-  /* Sections */
-  main { padding-top: 24px; }
-  .tab-panel { display: none; }
-  .tab-panel.active { display: block; }
-  .section-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-    margin: 28px 0 12px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid var(--border);
-  }
-  .section-head:first-child { margin-top: 0; }
-  .section-head h2 {
-    margin: 0;
-    font-size: 1.05rem;
+    font-size: 11px;
     font-weight: 700;
-    letter-spacing: -0.01em;
-  }
-  .section-note {
-    margin: 0;
-    color: var(--ink-muted);
-    font-size: 0.85rem;
-  }
-
-  /* Overview Grid */
-  .overview-split {
-    display: grid;
-    grid-template-columns: minmax(0, 1.55fr) minmax(260px, 1fr);
-    gap: 20px;
-    align-items: start;
-  }
-  .panel {
-    background: var(--surface);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: color-mix(in srgb, var(--surface) 78%, transparent);
     border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 18px 20px;
-  }
-  .panel-quiet {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 16px 18px;
-  }
-  .pitch-text {
-    font-family: var(--font-serif);
-    font-size: 1.02rem;
-    line-height: 1.65;
-    margin: 8px 0 0;
-  }
-
-  /* Timer */
-  .timer-display {
-    font-family: var(--font-mono);
-    font-size: 2.35rem;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    margin: 6px 0 10px;
-    color: var(--ink);
-  }
-  .timer-bar {
-    width: 100%;
-    height: 6px;
-    background: var(--surface-2);
-    border-radius: 99px;
-    overflow: hidden;
-    margin-bottom: 12px;
-  }
-  .timer-fill {
-    height: 100%;
-    width: 0%;
-    background: var(--navy);
-    transition: width 0.25s linear;
-  }
-  .timer-fill.warn { background: #B45309; }
-  .timer-fill.over { background: #991B1B; }
-  .timer-controls { display: flex; gap: 8px; flex-wrap: wrap; }
-
-  /* Scope Split */
-  .scope-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-    margin-top: 16px;
-  }
-  .scope-list { margin: 8px 0 0; padding-left: 18px; }
-  .scope-list li { margin-bottom: 6px; font-size: 0.92rem; }
-
-  /* Tables */
-  .table-wrap {
-    overflow-x: auto;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-  }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.87rem;
-  }
-  th, td {
-    padding: 10px 12px;
-    text-align: left;
-    vertical-align: top;
-    border-bottom: 1px solid var(--border);
-  }
-  th {
-    background: var(--surface-2);
-    font-weight: 700;
-    font-size: 0.78rem;
-    letter-spacing: 0.015em;
-    color: var(--ink-muted);
-    white-space: nowrap;
-  }
-  tr:last-child td { border-bottom: 0; }
-  .mono { font-family: var(--font-mono); font-size: 0.8rem; }
-
-  /* Badges */
-  .tag {
-    display: inline-block;
-    padding: 2px 8px;
-    border-radius: 4px;
-    font-size: 0.74rem;
-    font-weight: 700;
-    border: 1px solid transparent;
-    white-space: nowrap;
-  }
-  .tag-hijau { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
-  .tag-kuning { background: var(--amber-bg); color: var(--amber-fg); border-color: var(--amber-bd); }
-  .tag-merah { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
-  .tag-biru { background: var(--blue-bg); color: var(--blue-fg); border-color: var(--blue-bd); }
-  .tag-neutral { background: var(--surface-2); color: var(--ink-muted); border-color: var(--border); }
-
-  /* Filters */
-  .filters {
-    display: grid;
-    grid-template-columns: minmax(200px, 1.8fr) repeat(3, minmax(130px, 1fr));
-    gap: 10px;
-    margin-bottom: 14px;
-  }
-  .field {
-    width: 100%;
-    padding: 8px 10px;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    background: var(--surface);
-    min-height: 38px;
-    font-size: 0.88rem;
-  }
-  .toolbar-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
+    padding: 5px 12px;
+    border-radius: 999px;
     margin-bottom: 16px;
   }
-  .progress-line {
-    font-size: 0.85rem;
-    color: var(--ink-muted);
-    font-family: var(--font-mono);
+  .hero-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-bright); animation: pulseDot 2s ease-in-out infinite; }
+  @keyframes pulseDot {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.4); opacity: 0.55; }
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(26px, 3.2vw, 40px);
+    font-weight: 300;
+    line-height: 1.15;
+    letter-spacing: -0.028em;
+    margin: 0 0 14px;
+    color: var(--ink);
+  }
+  .hero-meta { font-size: 14px; color: var(--ink-muted); margin: 0 0 22px; }
+  .hero-meta strong { color: var(--ink); font-weight: 600; }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  .hero-stats-card {
+    background: var(--espresso);
+    color: var(--espresso-ink);
+    border-radius: var(--radius);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    box-shadow: var(--shadow-lg);
+  }
+  [data-theme="dark"] .hero-stats-card { background: #26150B; color: #FFF6EB; border: 1px solid var(--border-strong); }
+  .ring-row { display: flex; align-items: center; gap: 16px; }
+  .ring-wrap { position: relative; width: 76px; height: 76px; flex-shrink: 0; }
+  .ring-wrap svg { width: 76px; height: 76px; transform: rotate(-90deg); }
+  .ring-bg { fill: none; stroke: rgba(255,255,255,0.16); stroke-width: 7; }
+  .ring-fg { fill: none; stroke: var(--accent-bright); stroke-width: 7; stroke-linecap: round; transition: stroke-dashoffset 1s var(--ease); }
+  .ring-label {
+    position: absolute; inset: 0; display: grid; place-items: center;
+    font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums;
+  }
+  .stat-mini-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .stat-mini {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .stat-mini-num { font-size: 22px; font-weight: 400; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .stat-mini-lbl { font-size: 11px; opacity: 0.72; margin-top: 3px; }
+
+  /* ---------- Cards & Section Headers ---------- */
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin: 28px 0 14px;
+    flex-wrap: wrap;
+  }
+  .section-head h2 {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+  .section-kicker {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 4px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease), border-color 0.28s var(--ease);
+  }
+  .card-hover:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--border-strong); }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+  /* ---------- Pills / Badges ---------- */
+  .pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 600;
+    border: 1px solid transparent; letter-spacing: 0.01em;
+  }
+  .pill-hijau, .pill-strong { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+  .pill-kuning, .pill-warn { background: var(--amber-bg); color: var(--amber-fg); border-color: var(--amber-bd); }
+  .pill-merah, .pill-gap { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+  .pill-biru, .pill-info { background: var(--blue-bg); color: var(--blue-fg); border-color: var(--blue-bd); }
+  .pill-neutral { background: var(--surface-2); color: var(--ink-muted); border-color: var(--border); }
+
+  /* ---------- Blind Pitch ---------- */
+  .pitch-box {
+    background: linear-gradient(120deg, var(--bg-cream), var(--surface));
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent-bright);
+    border-radius: var(--radius);
+    padding: 22px 26px;
+  }
+  .pitch-text { font-family: var(--font-serif); font-size: 17px; line-height: 1.72; color: var(--ink); margin: 8px 0 0; }
+
+  /* ---------- Tables ---------- */
+  .table-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th {
+    text-align: left; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 12px 14px; background: var(--surface-2); color: var(--ink-muted);
+    border-bottom: 1px solid var(--border); font-weight: 700;
+  }
+  td { padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tbody tr { transition: background 0.18s; }
+  tbody tr:hover { background: color-mix(in srgb, var(--bg-tint) 35%, transparent); }
+
+  /* ---------- SIMULASI PAPARAN (Dedicated Rehearsal Studio) ---------- */
+  .sim-layout {
+    display: grid;
+    grid-template-columns: 1.35fr 0.65fr;
+    gap: 18px;
+    align-items: start;
+  }
+  .sim-stage {
+    background: linear-gradient(145deg, #1E0D01 0%, #311707 100%);
+    color: #FFFCF7;
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    box-shadow: var(--shadow-lg);
+    min-height: 360px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+  .sim-stage::after {
+    content: "";
+    position: absolute; width: 280px; height: 280px; right: -80px; bottom: -100px;
+    background: radial-gradient(circle, rgba(252,88,0,0.35), transparent 70%);
+    pointer-events: none;
+  }
+  .sim-code { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #FF9C66; }
+  .sim-title { font-family: var(--font-display); font-size: clamp(22px, 2.5vw, 30px); font-weight: 300; line-height: 1.22; letter-spacing: -0.02em; margin: 10px 0 18px; }
+  .sim-bullets { list-style: none; padding: 0; margin: 0 0 22px; display: flex; flex-direction: column; gap: 10px; }
+  .sim-bullets li {
+    display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; color: rgba(255,252,247,0.9);
+  }
+  .sim-bullets li::before {
+    content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent-bright); margin-top: 8px; flex-shrink: 0;
+  }
+  .sim-progress-track { width: 100%; height: 6px; background: rgba(255,255,255,0.14); border-radius: 999px; overflow: hidden; }
+  .sim-progress-fill { height: 100%; background: linear-gradient(90deg, #FF9C66, #FC5800); border-radius: 999px; transition: width 0.5s var(--ease); }
+
+  .sim-controls-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+    box-shadow: var(--shadow-md);
+  }
+  .sim-ring-box { position: relative; width: 168px; height: 168px; }
+  .sim-ring-box svg { width: 168px; height: 168px; transform: rotate(-90deg); }
+  .sim-ring-bg { fill: none; stroke: var(--surface-2); stroke-width: 10; }
+  .sim-ring-fg { fill: none; stroke: var(--accent-bright); stroke-width: 10; stroke-linecap: round; transition: stroke-dashoffset 0.45s linear, stroke 0.3s; }
+  .sim-ring-center {
+    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .sim-clock { font-size: 36px; font-weight: 300; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1; }
+  .sim-clock-sub { font-size: 11px; color: var(--ink-muted); margin-top: 5px; font-variant-numeric: tabular-nums; }
+
+  .sim-strip {
+    display: flex; gap: 6px; overflow-x: auto; padding: 12px 2px 4px; scrollbar-width: thin;
+  }
+  .sim-dot-btn {
+    min-width: 44px; padding: 6px 12px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--surface);
+    font-size: 12px; font-weight: 600; color: var(--ink-muted);
+    white-space: nowrap; flex-shrink: 0;
+    transition: all 0.22s var(--ease);
+  }
+  .sim-dot-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); transform: translateY(-2px); }
+  .sim-dot-btn.done { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+  .script-box {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 18px 22px; margin-top: 14px; font-family: var(--font-serif); font-size: 16px; line-height: 1.75;
+    transition: all 0.3s var(--ease);
   }
 
-  /* Q&A Cards */
-  .qa-list { display: flex; flex-direction: column; gap: 12px; }
+  /* ---------- Filters & Search ---------- */
+  .toolbar {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 14px 16px; border-radius: var(--radius); margin-bottom: 18px;
+    box-shadow: var(--shadow-sm);
+  }
+  .toolbar input[type="search"] {
+    flex: 1; min-width: 220px; padding: 8px 14px; border-radius: 999px;
+    border: 1px solid var(--border-strong); background: var(--bg); font-size: 13.5px;
+  }
+  .toolbar select {
+    padding: 8px 12px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--bg); font-size: 13px;
+  }
+
+  /* ---------- Q&A Cards (Rich Learning Presentation) ---------- */
+  .qa-list { display: flex; flex-direction: column; gap: 14px; }
   .qa-card {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 16px 18px;
-    break-inside: avoid;
+    padding: 20px 22px;
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease), transform 0.25s var(--ease);
+    position: relative;
   }
-  .qa-card.mastered { border-color: var(--green-bd); }
-  .qa-meta {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
-    margin-bottom: 8px;
-  }
+  .qa-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md); }
+  .qa-card.mastered { border-left: 4px solid #16A34A; }
+  .qa-card.review { border-left: 4px solid var(--accent-bright); }
+  .qa-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+  .qa-tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
   .qa-q {
-    margin: 0;
-    font-size: 1rem;
-    font-weight: 700;
-    line-height: 1.4;
+    font-family: var(--font-display);
+    font-size: 18px; font-weight: 500; line-height: 1.38;
+    margin: 12px 0 12px; color: var(--ink); letter-spacing: -0.01em;
   }
-  .qa-actions {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-top: 12px;
+  .ans-block {
+    background: var(--bg-cream);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin-bottom: 10px;
   }
-  .qa-body {
-    margin-top: 14px;
-    padding-top: 12px;
-    border-top: 1px solid var(--border);
-    display: grid;
-    gap: 10px;
+  .ans-lbl {
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 6px; display: block;
   }
-  .qa-body.hidden { display: none; }
-  .qa-block-label {
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.01em;
-    color: var(--ink-muted);
-    margin: 0 0 4px;
+  .ans-text { margin: 0; font-size: 14.5px; line-height: 1.68; color: var(--ink-soft); }
+
+  details.deep-box {
+    border: 1px solid var(--border); border-radius: 14px; background: var(--surface);
+    margin-top: 10px; overflow: hidden;
   }
-  .qa-block p { margin: 0; font-size: 0.92rem; }
-  .pivot-note {
+  details.deep-box summary {
+    padding: 10px 16px; font-size: 13px; font-weight: 600; color: var(--ink);
+    list-style: none; display: flex; justify-content: space-between; align-items: center;
+    background: var(--surface-2); transition: background 0.2s;
+  }
+  details.deep-box summary::-webkit-details-marker { display: none; }
+  details.deep-box summary::after { content: "+"; font-size: 16px; font-weight: 400; color: var(--accent); transition: transform 0.25s var(--ease); }
+  details.deep-box[open] summary::after { transform: rotate(45deg); }
+  .deep-body { padding: 14px 16px; font-size: 14px; line-height: 1.68; color: var(--ink-soft); animation: panelEnter 0.28s var(--ease); }
+
+  .fu-box {
+    margin-top: 10px;
+    border-radius: 14px;
     background: var(--amber-bg);
-    color: var(--amber-fg);
     border: 1px solid var(--amber-bd);
-    border-radius: 6px;
-    padding: 8px 10px;
-    font-size: 0.88rem;
-  }
-  .trap-note {
-    background: var(--surface-2);
-    border-radius: 6px;
-    padding: 8px 10px;
-    font-size: 0.88rem;
-  }
-
-  /* Mock Mode */
-  .mock-stage {
-    background: var(--surface);
-    border: 1px solid var(--brass);
-    border-radius: var(--radius);
-    padding: 24px;
-    margin-bottom: 20px;
-  }
-  .mock-stage.hidden { display: none; }
-  .mock-q {
-    font-family: var(--font-serif);
-    font-size: clamp(1.1rem, 2.2vw, 1.38rem);
-    line-height: 1.4;
-    margin: 12px 0 16px;
-  }
-
-  /* Glossary & Audit */
-  .glossary-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-    gap: 12px;
-  }
-  .glossary-item {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 14px 16px;
-    break-inside: avoid;
-  }
-  .glossary-item h3 { margin: 0 0 6px; font-size: 0.96rem; }
-  .glossary-item p { margin: 0; font-size: 0.88rem; color: var(--ink); }
-  .glossary-item .ctx { margin-top: 6px; font-size: 0.8rem; color: var(--ink-muted); }
-
-  /* Audit strip */
-  .audit-summary {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    flex-wrap: wrap;
-    margin-bottom: 14px;
-  }
-  .audit-score {
-    font-family: var(--font-mono);
-    font-size: 1.8rem;
-    font-weight: 700;
-    color: var(--navy);
-  }
-
-  /* Revision Form */
-  .rev-form {
-    display: grid;
-    grid-template-columns: 140px minmax(0, 1fr) auto;
-    gap: 8px;
-    margin-bottom: 14px;
-  }
-  .empty-state {
-    background: var(--surface);
-    border: 1px dashed var(--border);
-    border-radius: var(--radius);
-    padding: 22px;
-    color: var(--ink-muted);
-    font-size: 0.92rem;
-  }
-  .empty-state strong { color: var(--ink); }
-
-  details.bank-drawer {
-    margin-top: 22px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
     padding: 12px 16px;
   }
-  details.bank-drawer summary {
-    font-weight: 700;
+  .fu-q { font-size: 13.5px; font-weight: 600; color: var(--amber-fg); margin: 0 0 6px; }
+  .fu-a { font-size: 13.5px; line-height: 1.62; color: var(--ink-soft); margin: 0; }
+
+  .qa-foot {
+    margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border);
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    font-size: 12px; color: var(--ink-muted);
+  }
+
+  /* ---------- 3D Flashcard Mode ---------- */
+  .flash-stage { perspective: 1400px; max-width: 780px; margin: 18px auto; }
+  .flash-card {
+    position: relative; width: 100%; min-height: 360px;
+    transform-style: preserve-3d;
+    transition: transform 0.65s var(--ease);
     cursor: pointer;
-    font-size: 0.94rem;
-    padding: 4px 0;
   }
+  .flash-card.flipped { transform: rotateY(180deg); }
+  .flash-face {
+    position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    border-radius: var(--radius-lg); padding: 34px; border: 1px solid var(--border);
+    box-shadow: var(--shadow-lg); display: flex; flex-direction: column; justify-content: space-between;
+    overflow-y: auto;
+  }
+  .flash-front {
+    background: linear-gradient(145deg, var(--bg-tint), var(--surface));
+    color: var(--ink);
+  }
+  .flash-back {
+    background: var(--espresso);
+    color: var(--espresso-ink);
+    transform: rotateY(180deg);
+  }
+  [data-theme="dark"] .flash-back { background: #26150B; color: #FFF6EB; border-color: var(--border-strong); }
+  .flash-q { font-family: var(--font-display); font-size: 24px; font-weight: 300; line-height: 1.3; letter-spacing: -0.02em; margin: 16px 0; }
+  .flash-controls { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 
-  @media (max-width: 820px) {
-    .overview-split { grid-template-columns: 1fr; }
-    .scope-grid { grid-template-columns: 1fr; }
-    .filters { grid-template-columns: 1fr 1fr; }
-    .rev-form { grid-template-columns: 1fr; }
-    .btn, .btn-sm, .tab-btn, .field { min-height: 44px; }
+  /* ---------- Lecturer Portrait Cards ---------- */
+  .dosen-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .dosen-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+    overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column;
+    transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s var(--ease);
   }
-  @media (max-width: 520px) {
-    .filters { grid-template-columns: 1fr; }
-    .wrap { padding: 0 14px 48px; }
-    .topbar-inner { padding: 12px 14px 0; }
+  .dosen-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); border-color: var(--accent); }
+  .dosen-hero {
+    background: linear-gradient(145deg, #1E0D01 0%, #3A1C0A 100%);
+    padding: 24px 22px 20px; color: #FFFCF7; display: flex; gap: 16px; align-items: center;
   }
+  .dosen-photo-wrap {
+    width: 82px; height: 96px; border-radius: 16px; overflow: hidden; flex-shrink: 0;
+    border: 2px solid rgba(255, 196, 128, 0.55); box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+    background: linear-gradient(135deg, #FC5800, #8B3400);
+    display: grid; place-items: center; font-size: 26px; font-weight: 600; color: #fff;
+  }
+  .dosen-photo-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+  .dosen-role { font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #FFA26E; margin-bottom: 4px; }
+  .dosen-name { font-size: 16px; font-weight: 600; line-height: 1.25; margin: 0 0 4px; }
+  .dosen-unit { font-size: 12px; opacity: 0.78; line-height: 1.35; }
+  .dosen-body { padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 12px; font-size: 13.5px; }
+  .dosen-sub { font-size: 10.5px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+  .dosen-body ul { margin: 0; padding-left: 17px; display: flex; flex-direction: column; gap: 5px; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 5px; }
+  .chip { font-size: 11px; padding: 3px 9px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); color: var(--ink-soft); }
 
-  /* Print-to-PDF Pocket Booklet */
+  /* ---------- Glossary Flip Mini Cards ---------- */
+  .gloss-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+  .gloss-card { perspective: 1000px; height: 168px; cursor: pointer; }
+  .gloss-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.55s var(--ease); }
+  .gloss-card.flipped .gloss-inner { transform: rotateY(180deg); }
+  .gloss-face {
+    position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    border-radius: var(--radius); padding: 18px; border: 1px solid var(--border);
+    display: flex; flex-direction: column; justify-content: space-between; overflow-y: auto;
+  }
+  .gloss-front { background: linear-gradient(145deg, var(--surface), var(--bg-cream)); }
+  .gloss-back { background: var(--espresso); color: var(--espresso-ink); transform: rotateY(180deg); font-size: 13px; line-height: 1.5; }
+  [data-theme="dark"] .gloss-back { background: #2A170C; color: #FFF6EB; border-color: var(--border-strong); }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 980px) {
+    .hero { grid-template-columns: 1fr; padding: 28px 24px; }
+    .sim-layout { grid-template-columns: 1fr; }
+    .dosen-grid { grid-template-columns: 1fr; }
+    .grid-3 { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 680px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    main { padding: 18px 14px 64px; }
+    .flash-face { padding: 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    .orb { display: none; }
+  }
   @media print {
-    :root, [data-theme="dark"] {
-      --bg: #FFFFFF;
-      --surface: #FFFFFF;
-      --surface-2: #F3F4F6;
-      --ink: #000000;
-      --ink-muted: #374151;
-      --border: #CBD5E1;
-      --navy: #0B2545;
-      --brass: #7A5C12;
-      --green-bg: #ECFDF5; --green-fg: #065F46; --green-bd: #6EE7B7;
-      --amber-bg: #FFFBEB; --amber-fg: #92400E; --amber-bd: #FCD34D;
-      --red-bg: #FEF2F2; --red-fg: #991B1B; --red-bd: #FCA5A5;
-      --blue-bg: #EFF6FF; --blue-fg: #1E40AF; --blue-bd: #93C5FD;
-    }
-    header.topbar { position: static; border-bottom: 2px solid #0B2545; }
-    nav.tabs, .top-actions, .timer-controls, .filters, .toolbar-row,
-    .qa-actions, .mock-stage, .rev-form, details.bank-drawer { display: none !important; }
-    .tab-panel { display: block !important; page-break-before: auto; margin-top: 22px; }
-    .qa-body.hidden { display: grid !important; }
-    .wrap { max-width: none; padding: 0; }
-    body { font-size: 10.5pt; }
-    .panel, .qa-card, .glossary-item, .table-wrap { break-inside: avoid; }
+    .topbar, .ambient-wrap, .no-print, .hero-ctas, .toolbar, .flash-controls, .sim-controls-card, .sim-strip { display: none !important; }
+    .panel { display: block !important; page-break-after: always; }
+    .reveal { opacity: 1 !important; transform: none !important; }
+    body { background: #fff !important; color: #000 !important; font-size: 11px; }
+    .card, .qa-card, .dosen-card, .hero { box-shadow: none !important; border: 1px solid #ccc !important; break-inside: avoid; }
+    details.deep-box { border: 1px solid #ddd !important; }
+    details.deep-box > div { display: block !important; }
   }
 </style>
 </head>
 <body>
+<div class="ambient-wrap" aria-hidden="true">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+</div>
+
 <header class="topbar">
   <div class="topbar-inner">
-    <div class="brand-row">
+    <div class="brand">
+      <div class="brand-mark">S</div>
       <div>
-        <h1 class="brand-title" id="hdr-title">Sempro Defense Studio</h1>
-        <p class="brand-meta" id="hdr-meta"></p>
-      </div>
-      <div class="top-actions">
-        <button type="button" class="btn" id="btn-theme" aria-label="Ganti tema terang atau gelap">Tema Gelap</button>
-        <button type="button" class="btn btn-primary" id="btn-print">Cetak / PDF</button>
+        <span>Sempro Defense Studio</span>
+        <span class="brand-sub" id="brandSub">PKN STAN · Offline Companion</span>
       </div>
     </div>
-    <nav class="tabs" role="tablist" aria-label="Bagian Sempro Defense Studio">
-      <button type="button" class="tab-btn" role="tab" data-tab="ringkasan" aria-controls="tab-ringkasan" aria-selected="true">Ringkasan</button>
-      <button type="button" class="tab-btn" role="tab" data-tab="qa" aria-controls="tab-qa" aria-selected="false">Bank Q&amp;A Proposal <span class="tab-count" id="cnt-qa"></span></button>
-      <button type="button" class="tab-btn" role="tab" data-tab="dosen" aria-controls="tab-dosen" aria-selected="false">Tips Dosen Pembahas</button>
-      <button type="button" class="tab-btn" role="tab" data-tab="vault" aria-controls="tab-vault" aria-selected="false">Bukti Kutipan &amp; Kamus</button>
-      <button type="button" class="tab-btn" role="tab" data-tab="bonus" aria-controls="tab-bonus" aria-selected="false">Bonus Opsional (Biru)</button>
-      <button type="button" class="tab-btn" role="tab" data-tab="revisi" aria-controls="tab-revisi" aria-selected="false">Tracker Revisi</button>
+    <div class="top-actions no-print">
+      <button class="btn btn-sm" id="btnTheme" title="Ganti tema terang/gelap">Mode Gelap</button>
+      <button class="btn btn-sm btn-dark" onclick="window.print()">Cetak PDF</button>
+    </div>
+  </div>
+  <div class="tab-strip-wrap no-print">
+    <nav class="tabs" role="tablist" id="tabBar">
+      <div class="tab-indicator" id="tabIndicator"></div>
+      <button class="tab-btn" role="tab" data-tab="ringkasan" aria-selected="true">Ringkasan</button>
+      <button class="tab-btn" role="tab" data-tab="simulasi" aria-selected="false">Simulasi <span class="tab-count" id="cntMin">20'</span></button>
+      <button class="tab-btn" role="tab" data-tab="qa" aria-selected="false">Bank Q&amp;A <span class="tab-count" id="cntQA">0</span></button>
+      <button class="tab-btn" role="tab" data-tab="arsip" aria-selected="false">Pola Arsip <span class="tab-count" id="cntArsip">90</span></button>
+      <button class="tab-btn" role="tab" data-tab="dosen" aria-selected="false">Panel Dosen</button>
+      <button class="tab-btn" role="tab" data-tab="bukti" aria-selected="false">Bukti &amp; Kamus</button>
+      <button class="tab-btn" role="tab" data-tab="revisi" aria-selected="false">Revisi</button>
     </nav>
   </div>
 </header>
 
-<div class="wrap">
 <main>
   <!-- TAB 1: RINGKASAN -->
-  <section id="tab-ringkasan" class="tab-panel active" role="tabpanel">
-    <div class="overview-split">
-      <div class="panel">
-        <p class="qa-block-label">Blind Pitch 60 Detik (Latihan Tanpa Lihat Slide)</p>
-        <p class="pitch-text" id="blind-pitch"></p>
-      </div>
-      <div class="panel-quiet">
-        <p class="qa-block-label">Timer Latihan Paparan</p>
-        <div class="timer-display" id="timer-display" aria-live="off">10:00</div>
-        <div class="timer-bar"><div class="timer-fill" id="timer-fill"></div></div>
-        <div class="timer-controls">
-          <button type="button" class="btn btn-primary btn-sm" id="timer-start">Mulai</button>
-          <button type="button" class="btn btn-sm" id="timer-reset">Reset</button>
+  <section id="tab-ringkasan" class="panel active" role="tabpanel">
+    <div class="hero">
+      <div>
+        <div class="hero-kicker"><span class="hero-dot"></span><span id="heroProgram">Seminar Proposal</span></div>
+        <h1 id="heroTitle">Judul Proposal</h1>
+        <p class="hero-meta" id="heroMeta"></p>
+        <div class="hero-ctas">
+          <button class="btn btn-primary" onclick="switchTab('simulasi')">Mulai Simulasi Paparan</button>
+          <button class="btn" onclick="switchTab('qa')">Pelajari Bank Q&amp;A</button>
+          <button class="btn" onclick="switchTab('dosen')">Kenali Panel Dosen</button>
         </div>
-        <p class="section-note" style="margin-top:8px;" id="timer-hint">Target aman: selesai sebelum menit 09:30.</p>
+      </div>
+      <div class="hero-stats-card">
+        <div class="ring-row">
+          <div class="ring-wrap">
+            <svg viewBox="0 0 80 80"><circle class="ring-bg" cx="40" cy="40" r="34"></circle><circle class="ring-fg" id="masteryRing" cx="40" cy="40" r="34" stroke-dasharray="213.6" stroke-dashoffset="213.6"></circle></svg>
+            <div class="ring-label" id="masteryPct">0%</div>
+          </div>
+          <div>
+            <div style="font-size:12px;opacity:.7;text-transform:uppercase;letter-spacing:.08em;font-weight:700">Progres Latihan</div>
+            <div style="font-size:15px;font-weight:500;margin-top:2px" id="masterySub">0 dari 0 pertanyaan dikuasai</div>
+          </div>
+        </div>
+        <div class="stat-mini-grid">
+          <div class="stat-mini"><div class="stat-mini-num" data-count="0" id="stQA">0</div><div class="stat-mini-lbl">Q&amp;A Inti Lengkap</div></div>
+          <div class="stat-mini"><div class="stat-mini-num" data-count="0" id="stArsip">0</div><div class="stat-mini-lbl">Pola Bank + Jawaban</div></div>
+          <div class="stat-mini"><div class="stat-mini-num" id="stMin">20'</div><div class="stat-mini-lbl">Target Paparan</div></div>
+          <div class="stat-mini"><div class="stat-mini-num" data-count="0" id="stVault">0</div><div class="stat-mini-lbl">Bukti Kutipan PDF</div></div>
+        </div>
       </div>
     </div>
 
-    <div class="scope-grid">
-      <div class="panel">
-        <p class="qa-block-label">Yang Dicakup Proposal</p>
-        <ul class="scope-list" id="scope-in"></ul>
+    <div class="section-head reveal">
+      <div><div class="section-kicker">Latihan Pembuka</div><h2>Blind Pitch 60 Detik</h2></div>
+      <button class="btn btn-sm" id="btnPitchTimer">Hitung Mundur 60 dtk</button>
+    </div>
+    <div class="pitch-box reveal">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <span class="pill pill-neutral">Ucapkan tanpa membaca slide</span>
+        <span id="pitchClock" style="font-family:var(--font-mono);font-size:14px;font-weight:700;color:var(--accent)">01:00</span>
       </div>
-      <div class="panel">
-        <p class="qa-block-label">Yang Tidak Dicakup (Batas Tegas)</p>
-        <ul class="scope-list" id="scope-out"></ul>
-      </div>
+      <p class="pitch-text" id="pitchText"></p>
     </div>
 
-    <div id="audit-container"></div>
-
-    <div class="section-head">
-      <h2>Matriks Benang Merah (Golden Thread)</h2>
-      <p class="section-note">Satu baris utuh untuk setiap rumusan masalah.</p>
+    <div class="section-head reveal">
+      <div><div class="section-kicker">Koherensi Proposal</div><h2>Matriks Benang Merah (RM ↔ Tujuan ↔ Metode)</h2></div>
     </div>
-    <div class="table-wrap">
+    <div class="table-wrap reveal">
       <table>
-        <thead>
-          <tr>
-            <th>RM</th>
-            <th>Rumusan Masalah</th>
-            <th>Tujuan</th>
-            <th>Teori / Regulasi</th>
-            <th>Variabel / Kriteria</th>
-            <th>Sumber Data</th>
-            <th>Metode</th>
-            <th>Ekspektasi Output</th>
-          </tr>
-        </thead>
-        <tbody id="gt-body"></tbody>
+        <thead><tr><th>RM</th><th>Rumusan Masalah</th><th>Tujuan</th><th>Variabel / Data</th><th>Metode &amp; Output</th></tr></thead>
+        <tbody id="gtBody"></tbody>
       </table>
     </div>
 
-    <div class="section-head">
-      <h2>Justifikasi Metode vs Alternatif</h2>
-      <p class="section-note">Siap menjawab pertanyaan: "Mengapa metode ini dan bukan alternatifnya?"</p>
+    <div class="section-head reveal">
+      <div><div class="section-kicker">Pembelaan Metodologis</div><h2>Mengapa Metode Ini, Bukan Alternatif Lain?</h2></div>
     </div>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Metode Dipilih</th>
-            <th>Alternatif yang Mungkin Ditanyakan</th>
-            <th>Alasan Pemilihan</th>
-            <th>Keterbatasan Jujur</th>
-          </tr>
-        </thead>
-        <tbody id="alt-body"></tbody>
-      </table>
-    </div>
-  </section>
+    <div class="grid-2 reveal" id="methodAltGrid"></div>
 
-  <!-- TAB 2: BANK Q&A PROPOSAL -->
-  <section id="tab-qa" class="tab-panel" role="tabpanel">
-    <div class="toolbar-row">
-      <div class="progress-line" id="qa-progress" aria-live="polite"></div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button type="button" class="btn" id="btn-mock-toggle">Mulai Mode Mock-Sidang</button>
-        <button type="button" class="btn" id="btn-expand-all">Buka Semua Jawaban</button>
-      </div>
+    <div class="section-head reveal">
+      <div><div class="section-kicker">Batas Studi</div><h2>Scope In &amp; Scope Out</h2></div>
+    </div>
+    <div class="grid-2 reveal">
+      <div class="card"><div class="section-kicker" style="color:var(--green-fg)">Termasuk (Scope In)</div><ul id="scopeInList" style="margin:8px 0 0;padding-left:18px"></ul></div>
+      <div class="card"><div class="section-kicker" style="color:var(--red-fg)">Di Luar Cakupan (Scope Out)</div><ul id="scopeOutList" style="margin:8px 0 0;padding-left:18px"></ul></div>
     </div>
 
-    <div class="mock-stage hidden" id="mock-stage">
-      <div class="qa-meta" id="mock-meta"></div>
-      <p class="section-note">Latihan tanpa melihat slide. Coba jawab lisan selama 20-45 detik sebelum membuka kunci.</p>
-      <p class="mock-q" id="mock-question"></p>
-      <div class="qa-actions">
-        <button type="button" class="btn btn-primary" id="mock-reveal">Tampilkan Jawaban</button>
-        <button type="button" class="btn" id="mock-next">Acak Soal Berikutnya</button>
-        <button type="button" class="btn" id="mock-mark">Tandai Dikuasai</button>
-      </div>
-      <div class="qa-body hidden" id="mock-answer"></div>
+    <div class="section-head reveal">
+      <div><div class="section-kicker">Khusus Mahasiswa (Tidak Ditampilkan di Slide)</div><h2>Catatan Kesiapan Internal</h2></div>
     </div>
-
-    <div class="filters">
-      <input type="search" class="field" id="qa-search" placeholder="Cari kata kunci pertanyaan atau jawaban..." aria-label="Cari pertanyaan proposal">
-      <select class="field" id="qa-diff" aria-label="Filter tingkat kesulitan">
-        <option value="">Semua Kesulitan</option>
-        <option value="hijau">Hijau: Standar / Konfirmasi</option>
-        <option value="kuning">Kuning: Kritis / Substantif</option>
-        <option value="merah">Merah: Killer / Probe Tajam</option>
-      </select>
-      <select class="field" id="qa-arch" aria-label="Filter arketipe penguji">
-        <option value="">Semua Gaya Penguji</option>
-      </select>
-      <select class="field" id="qa-sec" aria-label="Filter bab">
-        <option value="">Semua Bab</option>
-        <option value="Bab I">Bab I</option>
-        <option value="Bab II">Bab II</option>
-        <option value="Bab III">Bab III</option>
-        <option value="Lintas Bab">Lintas Bab</option>
-      </select>
-    </div>
-
-    <div class="qa-list" id="qa-list"></div>
-
-    <details class="bank-drawer" id="universal-bank-drawer">
-      <summary id="universal-bank-summary">Lihat Juga Arsip 72 Pola Universal Lintas Metode</summary>
-      <p class="section-note" style="margin:6px 0 12px;">Basis pola anonim dari riset 2.188 baris pertanyaan riil (648 Tentang Skripsi, 91 penguji untuk kalibrasi arketipe) dan pedoman PER-9/PKN/2020.</p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Bab / Tingkat</th>
-              <th>Gaya Penguji</th>
-              <th>Metode</th>
-              <th>Pola Pertanyaan</th>
-              <th>Fokus Pengujian</th>
-            </tr>
-          </thead>
-          <tbody id="univ-body"></tbody>
-        </table>
+    <details class="deep-box reveal">
+      <summary>Buka ringkasan internal &amp; daftar pengingat pra-Bab IV</summary>
+      <div class="deep-body">
+        <p id="internalNotes" style="margin-top:0"></p>
+        <ul id="internalReminders" style="padding-left:18px;margin-bottom:0"></ul>
       </div>
     </details>
   </section>
 
-  <!-- TAB 3: TIPS DOSEN PEMBAHAS -->
-  <section id="tab-dosen" class="tab-panel" role="tabpanel">
-    <div class="section-head" style="margin-top:0;">
-      <h2>Tips Menghadapi Dosen Pembahas (Lokal &amp; Privat)</h2>
-      <p class="section-note">File profil dosen tersimpan di laptopmu saja dan otomatis diabaikan Git.</p>
+  <!-- TAB 2: SIMULASI PAPARAN -->
+  <section id="tab-simulasi" class="panel" role="tabpanel">
+    <div class="section-head" style="margin-top:0">
+      <div><div class="section-kicker">Sinkron Dengan Deck Presentasi</div><h2>Simulasi Paparan Sempro</h2></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-sm" id="btnToggleScript">Sembunyikan Skrip (Mode Hafal)</button>
+        <span class="pill pill-info" id="simPaceBadge">Siap mulai</span>
+      </div>
     </div>
-    <div id="dosen-container"></div>
+    <div class="sim-layout">
+      <div>
+        <div class="sim-stage" id="simStage">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+              <span class="sim-code" id="simCode">SLIDE 01</span>
+              <span style="font-size:12px;opacity:.75" id="simSection">Pembuka</span>
+            </div>
+            <h3 class="sim-title" id="simTitle">Memuat slide...</h3>
+            <ul class="sim-bullets" id="simBullets"></ul>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;opacity:.75;margin-bottom:6px">
+              <span id="simNextCue">Berikutnya: -</span>
+              <span id="simGlobalTxt">00:00 / 20:00</span>
+            </div>
+            <div class="sim-progress-track"><div class="sim-progress-fill" id="simGlobalBar" style="width:0%"></div></div>
+          </div>
+        </div>
+        <div class="script-box" id="simScriptBox">
+          <span class="ans-lbl">Naskah Tutur Oral (Pacing Sesuai Speaker Notes Slide)</span>
+          <div id="simScript"></div>
+        </div>
+      </div>
+
+      <div class="sim-controls-card">
+        <div class="section-kicker">Timer Slide Saat Ini</div>
+        <div class="sim-ring-box">
+          <svg viewBox="0 0 176 176"><circle class="sim-ring-bg" cx="88" cy="88" r="78"></circle><circle class="sim-ring-fg" id="simRingFg" cx="88" cy="88" r="78" stroke-dasharray="490.1" stroke-dashoffset="0"></circle></svg>
+          <div class="sim-ring-center">
+            <div class="sim-clock" id="simSlideClock">01:00</div>
+            <div class="sim-clock-sub" id="simTargetLbl">Target 01:00</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+          <button class="btn" id="btnSimPrev">← Sebelum</button>
+          <button class="btn btn-primary" id="btnSimPlay">Mulai</button>
+          <button class="btn" id="btnSimNext">Lanjut →</button>
+        </div>
+        <button class="btn btn-sm" id="btnSimReset">Reset Seluruh Simulasi</button>
+        <p style="font-size:12px;color:var(--ink-muted);margin:4px 0 0">Pintasan keyboard: <strong>← / →</strong> pindah slide, <strong>Spasi</strong> mulai/jeda timer.</p>
+      </div>
+    </div>
+    <div class="sim-strip" id="simStrip"></div>
   </section>
 
-  <!-- TAB 4: BUKTI KUTIPAN & KAMUS -->
-  <section id="tab-vault" class="tab-panel" role="tabpanel">
-    <div class="section-head" style="margin-top:0;">
-      <h2>Citation Proof Vault ("Tunjukkan Kalimat Aslinya!")</h2>
-      <p class="section-note">Indeks cepat saat penguji meminta bukti langsung dari PDF referensi di 01. Literature/.</p>
+  <!-- TAB 3: BANK Q&A INTI -->
+  <section id="tab-qa" class="panel" role="tabpanel">
+    <div class="section-head" style="margin-top:0">
+      <div><div class="section-kicker">Pertanyaan Spesifik Proposalmu</div><h2 id="qaHeading">Bank Q&amp;A Inti</h2></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-sm btn-active" id="modeListBtn">Mode Baca</button>
+        <button class="btn btn-sm" id="modeFlashBtn">Flashcard 3D</button>
+        <button class="btn btn-sm" id="modeMockBtn">Mock-Sidang Acak</button>
+      </div>
     </div>
-    <div style="margin-bottom:12px;">
-      <input type="search" class="field" id="vault-search" placeholder="Cari klaim, penulis, atau nama file PDF..." aria-label="Cari bukti kutipan">
+
+    <div class="toolbar no-print">
+      <input type="search" id="qaSearch" placeholder="Cari pertanyaan, konsep, rumus, atau nama penulis...">
+      <select id="qaDiff"><option value="">Semua Level</option><option value="hijau">Hijau (Standar)</option><option value="kuning">Kuning (Kritis)</option><option value="merah">Merah (Killer)</option></select>
+      <select id="qaSec"><option value="">Semua Bab</option></select>
+      <select id="qaStatus"><option value="">Semua Progres</option><option value="mastered">Dikuasai</option><option value="review">Perlu Latihan</option><option value="unseen">Belum Ditandai</option></select>
+    </div>
+
+    <div id="qaListView" class="qa-list"></div>
+
+    <div id="qaFlashView" style="display:none">
+      <div style="text-align:center;font-size:13px;color:var(--ink-muted)" id="flashCounter">1 / 1</div>
+      <div class="flash-stage">
+        <div class="flash-card" id="flashCard">
+          <div class="flash-face flash-front">
+            <div class="qa-tags" id="flashTags"></div>
+            <div class="flash-q" id="flashQ">Pertanyaan</div>
+            <div style="font-size:12.5px;color:var(--ink-muted)">Klik kartu atau tekan <strong>Spasi</strong> untuk melihat jawaban lengkap &amp; follow-up</div>
+          </div>
+          <div class="flash-face flash-back">
+            <div>
+              <span class="ans-lbl" style="color:#FFA26E">Jawaban Tutur</span>
+              <p id="flashA" style="font-size:14.5px;line-height:1.65;margin:0 0 12px"></p>
+              <div style="background:rgba(255,255,255,0.08);border-radius:12px;padding:12px 14px;font-size:13px">
+                <strong style="color:#FCD34D;display:block;margin-bottom:4px" id="flashFUQ">Follow-up:</strong>
+                <span id="flashFUA" style="opacity:.9"></span>
+              </div>
+            </div>
+            <div style="font-size:11.5px;opacity:.7;margin-top:12px" id="flashAnchor"></div>
+          </div>
+        </div>
+      </div>
+      <div class="flash-controls">
+        <button class="btn" id="flashPrev">← Sebelum</button>
+        <button class="btn" id="flashShuffle">Acak (Mock)</button>
+        <button class="btn btn-sm" id="flashMarkReview" style="border-color:var(--accent);color:var(--accent)">Perlu Latihan</button>
+        <button class="btn btn-sm btn-primary" id="flashMarkDone">Sudah Dikuasai</button>
+        <button class="btn" id="flashNext">Lanjut →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: POLA ARSIP (72 + 18) -->
+  <section id="tab-arsip" class="panel" role="tabpanel">
+    <div class="section-head" style="margin-top:0">
+      <div><div class="section-kicker">Bank Universal Teranonimisasi</div><h2>Pola Pertanyaan Arsip &amp; Jawaban Lengkap</h2></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-sm btn-active" id="arsipCoreBtn">72 Pola Inti</button>
+        <button class="btn btn-sm" id="arsipBonusBtn">18 Bonus &amp; Isu Terkini</button>
+      </div>
+    </div>
+    <div class="toolbar no-print">
+      <input type="search" id="arsipSearch" placeholder="Cari pola pertanyaan, metode, teori, atau isu terkini...">
+      <select id="arsipDiff"><option value="">Semua Level</option><option value="hijau">Hijau</option><option value="kuning">Kuning</option><option value="merah">Merah</option><option value="biru">Biru (Bonus)</option></select>
+    </div>
+    <div id="arsipBonusCustom" style="margin-bottom:18px;display:none"></div>
+    <div id="arsipList" class="qa-list"></div>
+  </section>
+
+  <!-- TAB 5: PANEL DOSEN -->
+  <section id="tab-dosen" class="panel" role="tabpanel">
+    <div class="section-head" style="margin-top:0">
+      <div><div class="section-kicker">Data Lokal &amp; Privat (Tidak Diunggah ke Git)</div><h2>Strategi Menghadapi Panel Dosen</h2></div>
+      <span class="pill pill-neutral">Profil akademik publik + catatan lokal</span>
+    </div>
+    <div class="dosen-grid" id="dosenGrid"></div>
+  </section>
+
+  <!-- TAB 6: BUKTI & KAMUS -->
+  <section id="tab-bukti" class="panel" role="tabpanel">
+    <div class="section-head" style="margin-top:0">
+      <div><div class="section-kicker">Verifikasi Halaman Asli PDF</div><h2>Citation Proof Vault</h2></div>
     </div>
     <div class="table-wrap">
       <table>
-        <thead>
-          <tr>
-            <th>Klaim di Proposal</th>
-            <th>Sitasi &amp; Lokasi</th>
-            <th>File PDF &amp; Halaman</th>
-            <th>Kutipan / Parafrasa Terverifikasi</th>
-          </tr>
-        </thead>
-        <tbody id="vault-body"></tbody>
+        <thead><tr><th>Klaim Kunci</th><th>Sumber &amp; Halaman PDF</th><th>Cuplikan Terverifikasi</th><th>Posisi</th></tr></thead>
+        <tbody id="vaultBody"></tbody>
       </table>
     </div>
-
     <div class="section-head">
-      <h2>Kamus 30 Detik (Explain Like I'm 5)</h2>
-      <p class="section-note">Penjelasan 1 kalimat sederhana untuk istilah teknis atau asing.</p>
+      <div><div class="section-kicker">Klik Kartu Untuk Membalik</div><h2>Kamus 30 Detik (Bahasa Awam)</h2></div>
     </div>
-    <div class="glossary-grid" id="glossary-grid"></div>
+    <div class="gloss-grid" id="glossGrid"></div>
   </section>
 
-  <!-- TAB 5: BONUS OPSIONAL (BIRU) -->
-  <section id="tab-bonus" class="tab-panel" role="tabpanel">
-    <div class="panel-quiet" style="margin-bottom:16px;">
-      <p class="qa-block-label">Terpisah dari Inti Proposal (Bab I-III)</p>
-      <p style="margin:4px 0 0; font-size:0.9rem;">Bagian ini sifatnya opsional sebagai cadangan jika penguji melebar ke isu APBN/kebijakan terkini atau konsep dasar lintas prodi. Fokus utama latihan tetap di tab <strong>Bank Q&amp;A Proposal</strong>.</p>
-    </div>
-    <div class="qa-list" id="bonus-list"></div>
-
-    <details class="bank-drawer">
-      <summary id="univ-bonus-summary">Lihat Juga 18 Pola Universal Bonus (Current Issue &amp; Konsep Prodi)</summary>
-      <div class="table-wrap" style="margin-top:12px;">
-        <table>
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Kategori</th>
-              <th>Pola Pertanyaan</th>
-              <th>Kerangka Poin Jawaban</th>
-            </tr>
-          </thead>
-          <tbody id="univ-bonus-body"></tbody>
-        </table>
-      </div>
-    </details>
-  </section>
-
-  <!-- TAB 6: TRACKER REVISI -->
-  <section id="tab-revisi" class="tab-panel" role="tabpanel">
-    <div class="section-head" style="margin-top:0;">
-      <h2>Tracker Revisi Pra &amp; Pasca-Sempro</h2>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button type="button" class="btn btn-sm" id="rev-export-md">Export Markdown</button>
-        <button type="button" class="btn btn-sm" id="rev-export-json">Export JSON</button>
+  <!-- TAB 7: REVISI SEMPRO -->
+  <section id="tab-revisi" class="panel" role="tabpanel">
+    <div class="section-head" style="margin-top:0">
+      <div><div class="section-kicker">Tersimpan Otomatis di Browser</div><h2>Tracker Revisi Pasca-Sempro</h2></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-sm" id="btnExpJson">Export JSON</button>
+        <button class="btn btn-sm btn-primary" id="btnExpMd">Export Markdown</button>
       </div>
     </div>
-    <p class="section-note" style="margin-bottom:12px;">Catat semua masukan dosen saat Sempro di sini. Perubahan tersimpan otomatis di browser lokalmu, lalu bisa di-export ke chat AI saat lanjut Bab IV-V.</p>
-    <form class="rev-form" id="rev-form">
-      <select class="field" id="rev-sec" aria-label="Bagian revisi">
-        <option value="Bab I">Bab I</option>
-        <option value="Bab II">Bab II</option>
-        <option value="Bab III">Bab III</option>
-        <option value="Slide / PPT">Slide / PPT</option>
-        <option value="Sitasi / Data">Sitasi / Data</option>
-        <option value="Umum">Umum</option>
-      </select>
-      <input type="text" class="field" id="rev-text" placeholder="Tulis catatan revisi dari dosen pembahas..." aria-label="Isi catatan revisi" required>
-      <button type="submit" class="btn btn-primary">Tambah</button>
-    </form>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Bagian</th>
-            <th>Catatan Revisi</th>
-            <th>Sumber</th>
-            <th>Status</th>
-            <th>Aksi</th>
-          </tr>
-        </thead>
-        <tbody id="rev-body"></tbody>
-      </table>
+    <div class="toolbar no-print">
+      <input type="search" id="revInput" placeholder="Catat revisi baru dari dosen pembahas saat Sempro berlangsung...">
+      <select id="revSec"><option>Bab I</option><option>Bab II</option><option>Bab III</option><option>Data / Slide</option></select>
+      <button class="btn btn-primary btn-sm" id="btnAddRev">+ Tambah Catatan</button>
     </div>
+    <div id="revList" class="qa-list"></div>
   </section>
 </main>
-</div>
 
-<script id="studio-data" type="application/json">__STUDIO_DATA__</script>
 <script>
-(function () {
-  "use strict";
-  let DATA;
-  try {
-    DATA = JSON.parse(document.getElementById("studio-data").textContent);
-  } catch (err) {
-    const main = document.querySelector("main");
-    if (main) {
-      main.innerHTML = "<div class='empty-state'><strong>Data studio gagal dibaca.</strong> Jalankan ulang pembuatan file Sempro_Defense_Studio.html dari naskah proposal kamu.</div>";
-    }
-    return;
+const PACK = __PACK_JSON__;
+const BANK = __BANK_JSON__;
+const PROFILE = __PROFILE_JSON__;
+const STORAGE_KEY = "sempro_studio_v2_" + (PACK.meta?.npm || "default");
+
+const state = Object.assign({
+  theme: "light",
+  qaProgress: {},   // id -> "mastered" | "review"
+  revisions: (PACK.revision_checklist || []).map(r => ({...r})),
+  simDone: {}
+}, JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"));
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify({
+    theme: state.theme,
+    qaProgress: state.qaProgress,
+    revisions: state.revisions,
+    simDone: state.simDone
+  }));
+  updateMasteryUI();
+}
+function esc(s) {
+  return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function fmtSec(sec) {
+  const neg = sec < 0;
+  const a = Math.abs(Math.round(sec));
+  return (neg ? "-" : "") + String(Math.floor(a/60)).padStart(2,"0") + ":" + String(a%60).padStart(2,"0");
+}
+function initials(name) {
+  return String(name||"D").replace(/[^A-Za-z\s]/g," ").trim().split(/\s+/).filter(w=>w.length>1).slice(0,2).map(w=>w[0].toUpperCase()).join("") || "D";
+}
+
+/* ---------- Theme ---------- */
+function applyTheme(t) {
+  state.theme = t;
+  document.documentElement.setAttribute("data-theme", t);
+  document.getElementById("btnTheme").textContent = t === "dark" ? "Mode Terang" : "Mode Gelap";
+}
+applyTheme(state.theme);
+document.getElementById("btnTheme").addEventListener("click", () => {
+  applyTheme(state.theme === "dark" ? "light" : "dark");
+  saveState();
+});
+
+/* ---------- Sliding Tab Bar ---------- */
+let currentTab = "ringkasan";
+function moveTabIndicator() {
+  const bar = document.getElementById("tabBar");
+  const active = bar.querySelector('.tab-btn[aria-selected="true"]');
+  const ind = document.getElementById("tabIndicator");
+  if (!active || !ind) return;
+  ind.style.width = active.offsetWidth + "px";
+  ind.style.transform = `translateX(${active.offsetLeft - 4}px)`;
+}
+function switchTab(id) {
+  currentTab = id;
+  document.querySelectorAll(".tab-btn").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === id ? "true" : "false"));
+  document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + id));
+  requestAnimationFrame(moveTabIndicator);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  triggerReveals();
+}
+document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+window.addEventListener("resize", moveTabIndicator);
+
+/* ---------- Scroll Reveals & Count-Ups ---------- */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+}, { threshold: 0.08 });
+function triggerReveals() {
+  document.querySelectorAll(".panel.active .reveal").forEach(el => io.observe(el));
+}
+function animateCount(el, target) {
+  const start = performance.now();
+  const dur = 850;
+  function step(now) {
+    const p = Math.min(1, (now - start) / dur);
+    const e = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.round(e * target);
+    if (p < 1) requestAnimationFrame(step);
   }
-  const PACK = DATA.pack || {};
-  const META = PACK.meta || {};
-  const BANK = DATA.bank || { archetypes: [], core_sempro_patterns: [], bonus_optional_patterns: [] };
-  const PROFILE = DATA.profile || null;
-  const AUDIT = DATA.audit || null;
+  requestAnimationFrame(step);
+}
 
-  const STORAGE_KEY = "sempro_studio_v1_" + (META.npm || META.title || "default").slice(0, 40).replace(/\W+/g, "_");
-  const loadState = () => {
-    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch (_) { return {}; }
-  };
-  const saveState = (st) => {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch (_) {}
-  };
-  let state = loadState();
-  if (!state.mastered) state.mastered = {};
-  if (!state.revisions) state.revisions = (PACK.revision_checklist || []).slice();
+/* ---------- Populate Tab 1: Ringkasan ---------- */
+const meta = PACK.meta || {};
+const presMin = meta.presentation_minutes || 20;
+const questions = PACK.questions || [];
+const bankCore = BANK.core_sempro_patterns || [];
+const bankBonus = BANK.bonus_optional_patterns || [];
+const vault = PACK.citation_vault || [];
 
-  const el = (tag, cls, txt) => {
-    const n = document.createElement(tag);
-    if (cls) n.className = cls;
-    if (txt !== undefined && txt !== null) n.textContent = String(txt);
-    return n;
-  };
+document.getElementById("brandSub").textContent = (meta.program || "PKN STAN") + " · Offline Studio";
+document.getElementById("heroProgram").textContent = "Seminar Proposal · " + (meta.program || "");
+document.getElementById("heroTitle").textContent = meta.title || "Judul Proposal Skripsi";
+document.getElementById("heroMeta").innerHTML = `<strong>${esc(meta.student_name || "")}</strong> · NPM ${esc(meta.npm || "")} &nbsp;·&nbsp; Pembimbing: ${esc(meta.advisor || "-")}`;
+document.getElementById("cntMin").textContent = presMin + "'";
+document.getElementById("stMin").textContent = presMin + "'";
+document.getElementById("cntQA").textContent = questions.length;
+document.getElementById("cntArsip").textContent = bankCore.length + bankBonus.length;
+document.getElementById("qaHeading").textContent = `Bank Q&A Inti (${questions.length} Pertanyaan)`;
+animateCount(document.getElementById("stQA"), questions.length);
+animateCount(document.getElementById("stArsip"), bankCore.length + bankBonus.length);
+animateCount(document.getElementById("stVault"), vault.length);
 
-  const ARCH_MAP = {};
-  (BANK.archetypes || []).forEach(a => { ARCH_MAP[a.id] = a; });
+function updateMasteryUI() {
+  const mastered = questions.filter(q => state.qaProgress[q.id] === "mastered").length;
+  const pct = questions.length ? Math.round((mastered / questions.length) * 100) : 0;
+  document.getElementById("masteryPct").textContent = pct + "%";
+  document.getElementById("masterySub").textContent = `${mastered} dari ${questions.length} pertanyaan dikuasai`;
+  const circ = 2 * Math.PI * 34;
+  document.getElementById("masteryRing").style.strokeDashoffset = circ * (1 - pct / 100);
+}
+updateMasteryUI();
 
-  const HONESTY_LABEL = {
-    TERDUKUNG_KUAT: ["TERDUKUNG KUAT", "tag-hijau"],
-    PERLU_PERKUAT: ["PERLU PERKUAT", "tag-kuning"],
-    BELUM_ADA_BUKTI: ["BELUM ADA BUKTI", "tag-merah"]
-  };
+document.getElementById("pitchText").textContent = meta.blind_pitch_60s || "";
+let pitchTimer = null, pitchLeft = 60;
+document.getElementById("btnPitchTimer").addEventListener("click", () => {
+  const btn = document.getElementById("btnPitchTimer");
+  if (pitchTimer) { clearInterval(pitchTimer); pitchTimer = null; btn.textContent = "Lanjutkan 60 dtk"; return; }
+  if (pitchLeft <= 0) pitchLeft = 60;
+  btn.textContent = "Jeda Timer";
+  pitchTimer = setInterval(() => {
+    pitchLeft--;
+    document.getElementById("pitchClock").textContent = fmtSec(Math.max(0, pitchLeft));
+    if (pitchLeft <= 0) { clearInterval(pitchTimer); pitchTimer = null; btn.textContent = "Ulangi 60 dtk"; }
+  }, 1000);
+});
 
-  const DIFF_LABEL = {
-    hijau: ["Hijau: Standar", "tag-hijau"],
-    kuning: ["Kuning: Kritis", "tag-kuning"],
-    merah: ["Merah: Killer", "tag-merah"],
-    biru: ["Biru: Bonus", "tag-biru"]
-  };
+document.getElementById("gtBody").innerHTML = (PACK.golden_thread || []).map(g => `
+  <tr>
+    <td><span class="pill pill-info">${esc(g.rm_id)}</span></td>
+    <td>${esc(g.research_question)}</td>
+    <td>${esc(g.objective)}</td>
+    <td><strong>${esc(g.variables_or_criteria)}</strong><br><span style="font-size:12px;color:var(--ink-muted)">${esc(g.data_source)}</span></td>
+    <td>${esc(g.method)}<br><span style="font-size:12px;color:var(--ink-muted)">→ ${esc(g.expected_output)}</span></td>
+  </tr>
+`).join("");
 
-  // Theme
-  const btnTheme = document.getElementById("btn-theme");
-  const applyTheme = (t) => {
-    document.documentElement.setAttribute("data-theme", t);
-    btnTheme.textContent = t === "dark" ? "Tema Terang" : "Tema Gelap";
-    state.theme = t; saveState(state);
-  };
-  applyTheme(state.theme === "dark" ? "dark" : "light");
-  btnTheme.addEventListener("click", () => applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"));
-  document.getElementById("btn-print").addEventListener("click", () => window.print());
+document.getElementById("methodAltGrid").innerHTML = (PACK.method_alternatives || []).map(m => `
+  <div class="card card-hover">
+    <div class="pill pill-hijau" style="margin-bottom:8px">Dipilih: ${esc(m.chosen_method)}</div>
+    <div style="font-size:13px;color:var(--ink-muted);margin-bottom:8px">vs Alternatif: <strong>${esc(m.alternative_method)}</strong></div>
+    <p style="margin:0 0 8px;font-size:14px">${esc(m.why_chosen)}</p>
+    <p style="margin:0;font-size:12.5px;color:var(--ink-muted)"><em>Batasan:</em> ${esc(m.trade_off_or_limit)}</p>
+  </div>
+`).join("");
 
-  // Header
-  document.getElementById("hdr-title").textContent = META.title || "Sempro Defense Studio";
-  const metaParts = [META.student_name, META.program, META.archetype, META.advisor ? "Pembimbing: " + META.advisor : ""].filter(Boolean);
-  document.getElementById("hdr-meta").textContent = metaParts.join(" · ");
+document.getElementById("scopeInList").innerHTML = (meta.scope_in || []).map(s => `<li style="margin-bottom:6px;font-size:14px">${esc(s)}</li>`).join("");
+document.getElementById("scopeOutList").innerHTML = (meta.scope_out || []).map(s => `<li style="margin-bottom:6px;font-size:14px">${esc(s)}</li>`).join("");
+document.getElementById("internalNotes").textContent = meta.readiness_summary?.notes || "Semua catatan kesiapan internal disimpan khusus di studio ini.";
+document.getElementById("internalReminders").innerHTML = (meta.readiness_summary?.internal_reminders || []).map(r => `<li style="margin-bottom:6px">${esc(r)}</li>`).join("");
 
-  // Tabs
-  const tabBtns = Array.from(document.querySelectorAll(".tab-btn"));
-  const panels = Array.from(document.querySelectorAll(".tab-panel"));
-  const switchTab = (name) => {
-    tabBtns.forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === name)));
-    panels.forEach(p => p.classList.toggle("active", p.id === "tab-" + name));
-  };
-  tabBtns.forEach((b, idx) => {
-    b.addEventListener("click", () => switchTab(b.dataset.tab));
-    b.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-        e.preventDefault();
-        const nextIdx = e.key === "ArrowRight" ? (idx + 1) % tabBtns.length : (idx - 1 + tabBtns.length) % tabBtns.length;
-        tabBtns[nextIdx].focus();
-        switchTab(tabBtns[nextIdx].dataset.tab);
-      }
-    });
-  });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-      const ms = document.getElementById("mock-stage");
-      const mt = document.getElementById("btn-mock-toggle");
-      if (ms && !ms.classList.contains("hidden")) {
-        ms.classList.add("hidden");
-        if (mt) { mt.textContent = "Mulai Mode Mock-Sidang"; mt.focus(); }
-      }
-    }
-  });
+/* ---------- Tab 2: Simulasi Paparan (Synced with deck_slides) ---------- */
+const slides = (PACK.deck_slides && PACK.deck_slides.length) ? PACK.deck_slides : [
+  { index: 1, code: "Slide 01", section: "Pembuka", title: meta.title || "Cover Proposal", duration_sec: 60, bullets: ["Perkenalan & judul penelitian"], script: meta.blind_pitch_60s || "" },
+  ...(PACK.golden_thread || []).map((g, i) => ({ index: i+2, code: `Slide ${String(i+2).padStart(2,"0")}`, section: g.rm_id, title: g.research_question, duration_sec: Math.round(((presMin*60)-60)/Math.max(1,(PACK.golden_thread||[]).length)), bullets: [g.objective, g.method, g.data_source], script: `Fokus utama pada ${g.rm_id} adalah ${g.objective} menggunakan ${g.method} berbasis ${g.data_source}.` }))
+];
+const totalTargetSec = slides.reduce((a,s)=>a+(s.duration_sec||0),0) || presMin*60;
+let simIdx = 0, simRunning = false, simInterval = null, simSlideElapsed = 0, simGlobalElapsed = 0, showScript = true;
 
-  // Blind pitch & scope
-  document.getElementById("blind-pitch").textContent = META.blind_pitch_60s || "Ringkasan 60 detik belum diisi.";
-  const fillList = (id, arr, empty) => {
-    const ul = document.getElementById(id);
-    const items = (arr && arr.length) ? arr : [empty];
-    items.forEach(t => ul.appendChild(el("li", "", t)));
-  };
-  fillList("scope-in", META.scope_in, "Belum dicantumkan.");
-  fillList("scope-out", META.scope_out, "Belum dicantumkan.");
+function renderSim() {
+  const s = slides[simIdx];
+  const next = slides[simIdx+1];
+  document.getElementById("simCode").textContent = s.code || `Slide ${s.index}`;
+  document.getElementById("simSection").textContent = s.section || "";
+  document.getElementById("simTitle").textContent = s.title || "";
+  document.getElementById("simBullets").innerHTML = (s.bullets || []).map(b => `<li>${esc(b)}</li>`).join("");
+  document.getElementById("simScript").textContent = s.script || "(Tidak ada naskah tutur pada slide ini.)";
+  document.getElementById("simScriptBox").style.display = showScript ? "block" : "none";
+  document.getElementById("simNextCue").textContent = next ? `Berikutnya: ${next.code} · ${next.title.slice(0,48)}` : "Akhir dari seluruh slide.";
 
-  // Timer
-  const targetSec = Math.max(60, (Number(META.presentation_minutes) || 10) * 60);
-  let remaining = targetSec;
-  let timerId = null;
-  const tDisp = document.getElementById("timer-display");
-  const tFill = document.getElementById("timer-fill");
-  const tStart = document.getElementById("timer-start");
-  const fmtTime = (s) => {
-    const neg = s < 0 ? "-" : "";
-    const abs = Math.abs(s);
-    return neg + String(Math.floor(abs / 60)).padStart(2, "0") + ":" + String(abs % 60).padStart(2, "0");
-  };
-  const renderTimer = () => {
-    tDisp.textContent = fmtTime(remaining);
-    const pct = Math.min(100, Math.max(0, ((targetSec - remaining) / targetSec) * 100));
-    tFill.style.width = pct + "%";
-    tFill.classList.toggle("warn", remaining <= targetSec * 0.2 && remaining > 0);
-    tFill.classList.toggle("over", remaining <= 0);
-  };
-  renderTimer();
-  tStart.addEventListener("click", () => {
-    if (timerId) {
-      clearInterval(timerId); timerId = null; tStart.textContent = "Lanjut";
-    } else {
-      tStart.textContent = "Jeda";
-      timerId = setInterval(() => { remaining -= 1; renderTimer(); }, 1000);
-    }
-  });
-  document.getElementById("timer-reset").addEventListener("click", () => {
-    if (timerId) { clearInterval(timerId); timerId = null; }
-    remaining = targetSec; tStart.textContent = "Mulai"; renderTimer();
-  });
-
-  // Optional Audit Summary
-  if (AUDIT && typeof AUDIT.readiness_score === "number") {
-    const ac = document.getElementById("audit-container");
-    const head = el("div", "section-head");
-    head.appendChild(el("h2", "", "Skor Audit Kesiapan Pra-Sempro"));
-    head.appendChild(el("p", "section-note", "Metode terdeteksi: " + (AUDIT.detected_method_tag || "-")));
-    ac.appendChild(head);
-    const box = el("div", "panel");
-    const sum = el("div", "audit-summary");
-    sum.appendChild(el("div", "audit-score", AUDIT.readiness_score + "/100"));
-    const gaps = AUDIT.gaps || [];
-    sum.appendChild(el("div", "", gaps.length ? gaps.length + " hal masih perlu dirapikan sebelum Sempro." : "Seluruh 12 indikator kesiapan pra-Sempro lolos."));
-    box.appendChild(sum);
-    if (gaps.length) {
-      const ul = el("ul", "scope-list");
-      gaps.forEach(g => ul.appendChild(el("li", "", "[" + g.id + "] " + g.label + ": " + g.fix)));
-      box.appendChild(ul);
-    }
-    ac.appendChild(box);
-  }
-
-  // Golden Thread
-  const gtBody = document.getElementById("gt-body");
-  (PACK.golden_thread || []).forEach(r => {
-    const tr = el("tr");
-    [r.rm_id, r.research_question, r.objective, r.theory_or_reg, r.variables_or_criteria, r.data_source, r.method, r.expected_output].forEach((v, i) => {
-      tr.appendChild(el("td", i === 0 ? "mono" : "", v || "-"));
-    });
-    gtBody.appendChild(tr);
-  });
-
-  // Method Alternatives
-  const altBody = document.getElementById("alt-body");
-  (PACK.method_alternatives || []).forEach(r => {
-    const tr = el("tr");
-    [r.chosen_method, r.alternative_method, r.why_chosen, r.trade_off_or_limit].forEach(v => tr.appendChild(el("td", "", v || "-")));
-    altBody.appendChild(tr);
-  });
-
-  // Populate Archetype filter
-  const archSel = document.getElementById("qa-arch");
-  (BANK.archetypes || []).forEach(a => {
-    const opt = el("option", "", a.label + " (" + a.empirical_share_pct + "%)");
-    opt.value = a.id;
-    archSel.appendChild(opt);
-  });
-
-  // Core Q&A
-  const QUESTIONS = PACK.questions || [];
-  document.getElementById("cnt-qa").textContent = "(" + QUESTIONS.length + ")";
-  const qaList = document.getElementById("qa-list");
-  const qSearch = document.getElementById("qa-search");
-  const qDiff = document.getElementById("qa-diff");
-  const qSec = document.getElementById("qa-sec");
-  let allExpanded = false;
-
-  const buildAnswerBlocks = (item) => {
-    const body = el("div", "qa-body");
-    const b1 = el("div", "qa-block");
-    b1.appendChild(el("p", "qa-block-label", "Jawaban Lisan (20-45 Detik)"));
-    b1.appendChild(el("p", "", item.answer_oral || "-"));
-    body.appendChild(b1);
-
-    const b2 = el("div", "qa-block");
-    b2.appendChild(el("p", "qa-block-label", "Bukti Pendukung di Proposal & Literatur"));
-    b2.appendChild(el("p", "", item.evidence_anchor || "Belum ditautkan."));
-    body.appendChild(b2);
-
-    if (item.pivot_script) {
-      const pv = el("div", "pivot-note");
-      pv.appendChild(el("strong", "", "Skrip Pivot Anti-Halu: "));
-      pv.appendChild(document.createTextNode(item.pivot_script));
-      body.appendChild(pv);
-    }
-    if (item.followup_trap) {
-      const tr = el("div", "trap-note");
-      tr.appendChild(el("strong", "", "Waspada Pertanyaan Lanjutan: "));
-      tr.appendChild(document.createTextNode(item.followup_trap));
-      body.appendChild(tr);
-    }
-    return body;
-  };
-
-  const updateProgress = () => {
-    const done = QUESTIONS.filter(q => state.mastered[q.id]).length;
-    document.getElementById("qa-progress").textContent = "Progres latihan: " + done + "/" + QUESTIONS.length + " dikuasai";
-  };
-
-  const getFiltered = () => {
-    const s = qSearch.value.trim().toLowerCase();
-    const d = qDiff.value;
-    const a = archSel.value;
-    const sec = qSec.value;
-    return QUESTIONS.filter(q => {
-      if (d && q.difficulty !== d) return false;
-      if (a && q.archetype !== a) return false;
-      if (sec && q.section !== sec) return false;
-      if (s) {
-        const hay = [q.id, q.question, q.answer_oral, q.evidence_anchor, q.followup_trap].join(" ").toLowerCase();
-        if (!hay.includes(s)) return false;
-      }
-      return true;
-    });
-  };
-
-  const renderQA = () => {
-    qaList.innerHTML = "";
-    const filtered = getFiltered();
-    updateProgress();
-    if (!filtered.length) {
-      const empty = el("div", "empty-state");
-      empty.textContent = "Tidak ada pertanyaan yang cocok dengan filter saat ini. Kosongkan kata kunci atau ubah pilihan filter.";
-      qaList.appendChild(empty);
-      return;
-    }
-    filtered.forEach(item => {
-      const card = el("article", "qa-card" + (state.mastered[item.id] ? " mastered" : ""));
-      const meta = el("div", "qa-meta");
-      meta.appendChild(el("span", "tag tag-neutral mono", item.id));
-      const dl = DIFF_LABEL[item.difficulty] || [item.difficulty, "tag-neutral"];
-      meta.appendChild(el("span", "tag " + dl[1], dl[0]));
-      meta.appendChild(el("span", "tag tag-neutral", item.section || "-"));
-      const arch = ARCH_MAP[item.archetype];
-      if (arch) meta.appendChild(el("span", "tag tag-neutral", arch.label));
-      const hl = HONESTY_LABEL[item.honesty_status];
-      if (hl) meta.appendChild(el("span", "tag " + hl[1], hl[0]));
-      if (item.slide_ref) meta.appendChild(el("span", "tag tag-neutral mono", item.slide_ref));
-      card.appendChild(meta);
-
-      card.appendChild(el("h3", "qa-q", item.question));
-      const body = buildAnswerBlocks(item);
-      if (!allExpanded) body.classList.add("hidden");
-
-      const acts = el("div", "qa-actions");
-      const btnToggle = el("button", "btn btn-sm", allExpanded ? "Sembunyikan Jawaban" : "Lihat Jawaban");
-      btnToggle.type = "button";
-      btnToggle.addEventListener("click", () => {
-        const hid = body.classList.toggle("hidden");
-        btnToggle.textContent = hid ? "Lihat Jawaban" : "Sembunyikan Jawaban";
-      });
-      const btnMaster = el("button", "btn btn-sm" + (state.mastered[item.id] ? " btn-active" : ""), state.mastered[item.id] ? "Sudah Dikuasai" : "Tandai Dikuasai");
-      btnMaster.type = "button";
-      btnMaster.addEventListener("click", () => {
-        state.mastered[item.id] = !state.mastered[item.id];
-        saveState(state);
-        card.classList.toggle("mastered", !!state.mastered[item.id]);
-        btnMaster.classList.toggle("btn-active", !!state.mastered[item.id]);
-        btnMaster.textContent = state.mastered[item.id] ? "Sudah Dikuasai" : "Tandai Dikuasai";
-        updateProgress();
-      });
-      acts.appendChild(btnToggle);
-      acts.appendChild(btnMaster);
-      card.appendChild(acts);
-      card.appendChild(body);
-      qaList.appendChild(card);
-    });
-  };
-  [qSearch, qDiff, archSel, qSec].forEach(c => c.addEventListener("input", renderQA));
-  document.getElementById("btn-expand-all").addEventListener("click", (e) => {
-    allExpanded = !allExpanded;
-    e.currentTarget.textContent = allExpanded ? "Tutup Semua Jawaban" : "Buka Semua Jawaban";
-    renderQA();
-  });
-  renderQA();
-
-  // Mock-Sidang Mode
-  const mockStage = document.getElementById("mock-stage");
-  const mockToggle = document.getElementById("btn-mock-toggle");
-  const mockAnswer = document.getElementById("mock-answer");
-  const mockMark = document.getElementById("mock-mark");
-  const mockReveal = document.getElementById("mock-reveal");
-  let mockCurrent = null;
-  const pickMock = () => {
-    const pool = getFiltered();
-    if (!pool.length) return;
-    const unmastered = pool.filter(q => !state.mastered[q.id] && (!mockCurrent || q.id !== mockCurrent.id));
-    const src = unmastered.length ? unmastered : pool;
-    mockCurrent = src[Math.floor(Math.random() * src.length)];
-    const mm = document.getElementById("mock-meta");
-    mm.innerHTML = "";
-    const dl = DIFF_LABEL[mockCurrent.difficulty] || [mockCurrent.difficulty, "tag-neutral"];
-    mm.appendChild(el("span", "tag " + dl[1], dl[0]));
-    mm.appendChild(el("span", "tag tag-neutral", mockCurrent.section || "-"));
-    const hl = HONESTY_LABEL[mockCurrent.honesty_status];
-    if (hl) mm.appendChild(el("span", "tag " + hl[1], hl[0]));
-    document.getElementById("mock-question").textContent = mockCurrent.question;
-    mockAnswer.innerHTML = "";
-    mockAnswer.appendChild(buildAnswerBlocks(mockCurrent));
-    mockAnswer.classList.add("hidden");
-    mockReveal.textContent = "Tampilkan Jawaban";
-    mockMark.textContent = state.mastered[mockCurrent.id] ? "Sudah Dikuasai" : "Tandai Dikuasai";
-    mockMark.classList.toggle("btn-active", !!state.mastered[mockCurrent.id]);
-  };
-  mockToggle.addEventListener("click", () => {
-    const hidden = mockStage.classList.toggle("hidden");
-    mockToggle.textContent = hidden ? "Mulai Mode Mock-Sidang" : "Tutup Mode Mock-Sidang";
-    if (!hidden) pickMock();
-  });
-  mockReveal.addEventListener("click", () => {
-    const hid = mockAnswer.classList.toggle("hidden");
-    mockReveal.textContent = hid ? "Tampilkan Jawaban" : "Sembunyikan Jawaban";
-  });
-  document.getElementById("mock-next").addEventListener("click", pickMock);
-  mockMark.addEventListener("click", () => {
-    if (!mockCurrent) return;
-    state.mastered[mockCurrent.id] = !state.mastered[mockCurrent.id];
-    saveState(state);
-    mockMark.textContent = state.mastered[mockCurrent.id] ? "Sudah Dikuasai" : "Tandai Dikuasai";
-    mockMark.classList.toggle("btn-active", !!state.mastered[mockCurrent.id]);
-    renderQA();
-  });
-
-  // Universal 72 Core Archive
-  const univBody = document.getElementById("univ-body");
-  (BANK.core_sempro_patterns || []).forEach(p => {
-    const tr = el("tr");
-    tr.appendChild(el("td", "mono", p.id));
-    const td2 = el("td");
-    td2.appendChild(el("div", "", p.section));
-    const dl = DIFF_LABEL[p.difficulty] || [p.difficulty, "tag-neutral"];
-    td2.appendChild(el("span", "tag " + dl[1], dl[0]));
-    tr.appendChild(td2);
-    tr.appendChild(el("td", "", (ARCH_MAP[p.archetype] || {}).label || p.archetype));
-    tr.appendChild(el("td", "mono", (p.applies_to || []).join(", ")));
-    tr.appendChild(el("td", "", p.question_template));
-    tr.appendChild(el("td", "", p.probe_goal));
-    univBody.appendChild(tr);
-  });
-
-  // Dosen Pembahas Tab
-  const dc = document.getElementById("dosen-container");
-  const panelsEx = (PROFILE && PROFILE.examiner_panels) ? PROFILE.examiner_panels.filter(x => x.name && x.name.trim()) : [];
-  if (!panelsEx.length) {
-    const empty = el("div", "empty-state");
-    empty.appendChild(el("strong", "", "Belum ada profil Dosen Pembahas lokal."));
-    empty.appendChild(document.createTextNode(" Jika nama penguji Sempro sudah diumumkan, cukup beri tahu agen AI di chat (contoh: 'Dosen pembahasku Pak/Bu [Nama]'). Agen akan meriset latar belakang akademik publiknya dan menambahkan strategi argumen secara privat di laptopmu."));
-    dc.appendChild(empty);
+  const tgt = s.duration_sec || 0;
+  const rem = tgt > 0 ? (tgt - simSlideElapsed) : simSlideElapsed;
+  document.getElementById("simSlideClock").textContent = fmtSec(rem);
+  document.getElementById("simTargetLbl").textContent = tgt > 0 ? `Target ${fmtSec(tgt)}` : "Slide rujukan / bebas";
+  const circ = 2 * Math.PI * 78;
+  const fg = document.getElementById("simRingFg");
+  if (tgt > 0) {
+    const ratio = Math.min(1, simSlideElapsed / tgt);
+    fg.style.strokeDashoffset = circ * (1 - ratio);
+    fg.style.stroke = simSlideElapsed > tgt ? "#DC2626" : "var(--accent-bright)";
   } else {
-    panelsEx.forEach(ex => {
-      const card = el("div", "panel");
-      card.style.marginBottom = "16px";
-      const meta = el("div", "qa-meta");
-      meta.appendChild(el("span", "tag tag-neutral", ex.role || "Dosen Pembahas"));
-      (ex.questioning_archetypes || []).forEach(id => {
-        const a = ARCH_MAP[id];
-        meta.appendChild(el("span", "tag tag-biru", a ? a.label : id));
-      });
-      card.appendChild(meta);
-      card.appendChild(el("h3", "", ex.name));
-      if (ex.unit_or_prodi) card.appendChild(el("p", "section-note", ex.unit_or_prodi));
-      const bg = ex.academic_background_public || {};
-      const grid = el("div", "scope-grid");
-      const left = el("div");
-      left.appendChild(el("p", "qa-block-label", "Latar Belakang Akademik Publik"));
-      const ulL = el("ul", "scope-list");
-      if (bg.education_or_field) ulL.appendChild(el("li", "", "Bidang: " + bg.education_or_field));
-      if ((bg.research_focus || []).length) ulL.appendChild(el("li", "", "Fokus riset: " + bg.research_focus.join("; ")));
-      if ((bg.preferred_methods || []).length) ulL.appendChild(el("li", "", "Metode umum: " + bg.preferred_methods.join("; ")));
-      if ((bg.key_publications_or_regulations || []).length) ulL.appendChild(el("li", "", "Karya/fokus regulasi: " + bg.key_publications_or_regulations.join("; ")));
-      left.appendChild(ulL);
-      const right = el("div");
-      right.appendChild(el("p", "qa-block-label", "Strategi Argumen & Hal yang Perlu Diwaspadai"));
-      const ulR = el("ul", "scope-list");
-      (ex.argument_framing_tips || []).forEach(t => ulR.appendChild(el("li", "", "Tips: " + t)));
-      (ex.watch_outs || []).forEach(t => ulR.appendChild(el("li", "", "Waspada: " + t)));
-      if (ex.style_notes_from_student) ulR.appendChild(el("li", "", "Catatan lokal: " + ex.style_notes_from_student));
-      right.appendChild(ulR);
-      grid.appendChild(left);
-      grid.appendChild(right);
-      card.appendChild(grid);
-      dc.appendChild(card);
-    });
+    fg.style.strokeDashoffset = 0; fg.style.stroke = "#16A34A";
   }
 
-  // Citation Vault
-  const vBody = document.getElementById("vault-body");
-  const vSearch = document.getElementById("vault-search");
-  const renderVault = () => {
-    vBody.innerHTML = "";
-    const s = vSearch.value.trim().toLowerCase();
-    const rows = (PACK.citation_vault || []).filter(v => !s || [v.claim, v.citation, v.pdf_file, v.excerpt, v.used_in].join(" ").toLowerCase().includes(s));
-    if (!rows.length) {
-      const tr = el("tr");
-      const td = el("td", "section-note", "Belum ada entri bukti kutipan yang cocok.");
-      td.colSpan = 4; tr.appendChild(td); vBody.appendChild(tr); return;
+  document.getElementById("simGlobalTxt").textContent = `${fmtSec(simGlobalElapsed)} / ${fmtSec(totalTargetSec)}`;
+  document.getElementById("simGlobalBar").style.width = Math.min(100, (simGlobalElapsed / Math.max(1, totalTargetSec)) * 100) + "%";
+
+  const pace = document.getElementById("simPaceBadge");
+  if (!simRunning && simGlobalElapsed === 0) { pace.className = "pill pill-info"; pace.textContent = "Siap mulai"; }
+  else if (tgt > 0 && simSlideElapsed > tgt) { pace.className = "pill pill-merah"; pace.textContent = `Lewat ${fmtSec(simSlideElapsed - tgt)}`; }
+  else if (simGlobalElapsed > totalTargetSec) { pace.className = "pill pill-merah"; pace.textContent = `Total lewat ${fmtSec(simGlobalElapsed - totalTargetSec)}`; }
+  else { pace.className = "pill pill-hijau"; pace.textContent = "Tempo aman"; }
+
+  document.getElementById("simStrip").innerHTML = slides.map((sl, i) => `
+    <button class="sim-dot-btn ${i===simIdx?'active':(state.simDone[sl.index]?'done':'')}" data-si="${i}" title="${esc(sl.title)}">${esc(sl.code.replace('Slide ',''))}</button>
+  `).join("");
+  document.querySelectorAll(".sim-dot-btn").forEach(b => b.addEventListener("click", () => {
+    state.simDone[slides[simIdx].index] = true;
+    simIdx = Number(b.dataset.si); simSlideElapsed = 0; saveState(); renderSim();
+  }));
+}
+function toggleSimPlay() {
+  simRunning = !simRunning;
+  document.getElementById("btnSimPlay").textContent = simRunning ? "Jeda" : "Mulai";
+  if (simRunning) {
+    simInterval = setInterval(() => { simSlideElapsed++; simGlobalElapsed++; renderSim(); }, 1000);
+  } else { clearInterval(simInterval); simInterval = null; renderSim(); }
+}
+document.getElementById("btnSimPlay").addEventListener("click", toggleSimPlay);
+document.getElementById("btnSimPrev").addEventListener("click", () => { if (simIdx > 0) { simIdx--; simSlideElapsed = 0; renderSim(); } });
+document.getElementById("btnSimNext").addEventListener("click", () => { state.simDone[slides[simIdx].index] = true; if (simIdx < slides.length - 1) { simIdx++; simSlideElapsed = 0; saveState(); renderSim(); } });
+document.getElementById("btnSimReset").addEventListener("click", () => {
+  if (simInterval) { clearInterval(simInterval); simInterval = null; }
+  simRunning = false; simIdx = 0; simSlideElapsed = 0; simGlobalElapsed = 0; state.simDone = {};
+  document.getElementById("btnSimPlay").textContent = "Mulai"; saveState(); renderSim();
+});
+document.getElementById("btnToggleScript").addEventListener("click", () => {
+  showScript = !showScript;
+  document.getElementById("btnToggleScript").textContent = showScript ? "Sembunyikan Skrip (Mode Hafal)" : "Tampilkan Skrip Tutur";
+  renderSim();
+});
+renderSim();
+
+/* ---------- Tab 3: Bank Q&A Inti (List + 3D Flashcard + Mock) ---------- */
+const secs = [...new Set(questions.map(q => q.section))];
+document.getElementById("qaSec").innerHTML = `<option value="">Semua Bab</option>` + secs.map(s => `<option>${esc(s)}</option>`).join("");
+let qaMode = "list", flashIdx = 0, filteredQA = [...questions];
+
+function statusLabel(st) {
+  if (st === "TERDUKUNG_KUAT") return `<span class="pill pill-strong">Bukti Kuat</span>`;
+  if (st === "PERLU_PERKUAT") return `<span class="pill pill-warn">Perlu Perkuat</span>`;
+  return `<span class="pill pill-gap">Jujur / Pivot</span>`;
+}
+function diffPill(d) {
+  const m = { hijau: "Standar", kuning: "Kritis", merah: "Killer", biru: "Bonus" };
+  return `<span class="pill pill-${esc(d)}">${esc(m[d] || d)}</span>`;
+}
+function getFilteredQA() {
+  const kw = document.getElementById("qaSearch").value.trim().toLowerCase();
+  const df = document.getElementById("qaDiff").value;
+  const sc = document.getElementById("qaSec").value;
+  const st = document.getElementById("qaStatus").value;
+  return questions.filter(q => {
+    if (df && q.difficulty !== df) return false;
+    if (sc && q.section !== sc) return false;
+    const p = state.qaProgress[q.id] || "unseen";
+    if (st && p !== st) return false;
+    if (kw) {
+      const hay = [q.question, q.answer_oral, q.answer_deep, q.followup_trap, q.followup_answer, q.evidence_anchor, q.archetype].join(" ").toLowerCase();
+      if (!hay.includes(kw)) return false;
     }
-    rows.forEach(v => {
-      const tr = el("tr");
-      tr.appendChild(el("td", "", v.claim || "-"));
-      const td2 = el("td");
-      td2.appendChild(el("div", "", v.citation || "-"));
-      td2.appendChild(el("div", "section-note", v.used_in || ""));
-      tr.appendChild(td2);
-      const td3 = el("td", "mono", (v.pdf_file || "-") + (v.page ? " (" + v.page + ")" : ""));
-      tr.appendChild(td3);
-      tr.appendChild(el("td", "", v.excerpt || "-"));
-      vBody.appendChild(tr);
-    });
-  };
-  vSearch.addEventListener("input", renderVault);
-  renderVault();
-
-  // Glossary 30s
-  const gg = document.getElementById("glossary-grid");
-  (PACK.glossary_30s || []).forEach(g => {
-    const it = el("div", "glossary-item");
-    it.appendChild(el("h3", "", g.term));
-    it.appendChild(el("p", "", g.simple_def));
-    if (g.context_in_proposal) it.appendChild(el("p", "ctx", g.context_in_proposal));
-    gg.appendChild(it);
+    return true;
   });
+}
+function renderQA() {
+  if (qaMode !== "mock") filteredQA = getFilteredQA();
+  document.getElementById("qaListView").style.display = qaMode === "list" ? "flex" : "none";
+  document.getElementById("qaFlashView").style.display = qaMode === "list" ? "none" : "block";
 
-  // Bonus Current Issue (Biru)
-  const bl = document.getElementById("bonus-list");
-  (PACK.bonus_current_issue || []).forEach(b => {
-    const c = el("article", "qa-card");
-    const m = el("div", "qa-meta");
-    m.appendChild(el("span", "tag tag-biru", b.category || "Bonus"));
-    if (b.topic) m.appendChild(el("span", "tag tag-neutral", b.topic));
-    c.appendChild(m);
-    c.appendChild(el("h3", "qa-q", b.question));
-    const bd = el("div", "qa-body");
-    const p = el("div", "qa-block");
-    p.appendChild(el("p", "qa-block-label", "Poin Pembahasan"));
-    p.appendChild(el("p", "", b.talking_points || "-"));
-    bd.appendChild(p);
-    if (b.verify_note) bd.appendChild(el("div", "trap-note", "Catatan cek fakta: " + b.verify_note));
-    c.appendChild(bd);
-    bl.appendChild(c);
-  });
+  if (qaMode === "list") {
+    document.getElementById("qaListView").innerHTML = filteredQA.map(q => {
+      const pr = state.qaProgress[q.id] || "";
+      return `
+      <article class="qa-card ${pr}">
+        <div class="qa-head">
+          <div class="qa-tags">
+            <span class="pill pill-neutral">${esc(q.id)}</span>
+            ${diffPill(q.difficulty)}
+            <span class="pill pill-neutral">${esc(q.section)}</span>
+            ${statusLabel(q.honesty_status)}
+            <span class="pill pill-neutral">${esc(q.slide_ref || "")}</span>
+          </div>
+          <div style="display:flex;gap:6px" class="no-print">
+            <button class="btn btn-sm ${pr==='review'?'btn-active':''}" onclick="markQA('${q.id}','review')">Latihan</button>
+            <button class="btn btn-sm ${pr==='mastered'?'btn-primary':''}" onclick="markQA('${q.id}','mastered')">Dikuasai</button>
+          </div>
+        </div>
+        <h3 class="qa-q">${esc(q.question)}</h3>
+        <div class="ans-block">
+          <span class="ans-lbl">Jawaban Tutur (20–45 Detik)</span>
+          <p class="ans-text">${esc(q.answer_oral)}</p>
+        </div>
+        ${q.answer_deep ? `<details class="deep-box"><summary>Penjelasan Mendalam &amp; Konteks Akademik</summary><div class="deep-body">${esc(q.answer_deep)}</div></details>` : ""}
+        ${q.pivot_script ? `<div class="fu-box" style="background:var(--red-bg);border-color:var(--red-bd)"><p class="fu-q" style="color:var(--red-fg)">Script Jujur Jika Belum Ada Bukti</p><p class="fu-a">${esc(q.pivot_script)}</p></div>` : ""}
+        ${q.followup_trap ? `<div class="fu-box"><p class="fu-q">Pertanyaan Lanjutan: ${esc(q.followup_trap)}</p>${q.followup_answer ? `<p class="fu-a"><strong>Jawaban:</strong> ${esc(q.followup_answer)}</p>` : ""}</div>` : ""}
+        <div class="qa-foot"><span><strong>Bukti:</strong> ${esc(q.evidence_anchor || "-")}</span><span>Arketipe: ${esc(q.archetype || "-")}</span></div>
+      </article>`;
+    }).join("") || `<div class="card">Tidak ada pertanyaan cocok dengan filter saat ini.</div>`;
+  } else {
+    renderFlash();
+  }
+}
+window.markQA = (id, status) => {
+  state.qaProgress[id] = state.qaProgress[id] === status ? "" : status;
+  saveState(); renderQA();
+};
+function renderFlash() {
+  const arr = filteredQA;
+  if (!arr.length) { document.getElementById("flashCounter").textContent = "0 / 0"; document.getElementById("flashQ").textContent = "Tidak ada kartu pada filter ini."; return; }
+  flashIdx = ((flashIdx % arr.length) + arr.length) % arr.length;
+  const q = arr[flashIdx];
+  document.getElementById("flashCard").classList.remove("flipped");
+  document.getElementById("flashCounter").textContent = `${flashIdx + 1} / ${arr.length} · ${qaMode === "mock" ? "Mode Mock-Sidang" : "Flashcard 3D"}`;
+  document.getElementById("flashTags").innerHTML = `<span class="pill pill-neutral">${esc(q.id)}</span>${diffPill(q.difficulty)}<span class="pill pill-neutral">${esc(q.section)}</span>${statusLabel(q.honesty_status)}`;
+  document.getElementById("flashQ").textContent = q.question;
+  document.getElementById("flashA").textContent = q.answer_oral + (q.answer_deep ? "\n\n" + q.answer_deep : "");
+  document.getElementById("flashFUQ").textContent = q.followup_trap ? "Follow-up: " + q.followup_trap : "Siap lanjut";
+  document.getElementById("flashFUA").textContent = q.followup_answer || "";
+  document.getElementById("flashAnchor").textContent = "Bukti: " + (q.evidence_anchor || "-");
+}
+function setQAMode(m) {
+  qaMode = m;
+  ["modeListBtn","modeFlashBtn","modeMockBtn"].forEach(id => document.getElementById(id).classList.remove("btn-active"));
+  document.getElementById(m==="list"?"modeListBtn":m==="flash"?"modeFlashBtn":"modeMockBtn").classList.add("btn-active");
+  filteredQA = getFilteredQA();
+  if (m === "mock") filteredQA.sort(() => Math.random() - 0.5);
+  flashIdx = 0; renderQA();
+}
+document.getElementById("modeListBtn").addEventListener("click", () => setQAMode("list"));
+document.getElementById("modeFlashBtn").addEventListener("click", () => setQAMode("flash"));
+document.getElementById("modeMockBtn").addEventListener("click", () => setQAMode("mock"));
+["qaSearch","qaDiff","qaSec","qaStatus"].forEach(id => document.getElementById(id).addEventListener("input", () => { flashIdx = 0; renderQA(); }));
+document.getElementById("flashCard").addEventListener("click", () => document.getElementById("flashCard").classList.toggle("flipped"));
+document.getElementById("flashPrev").addEventListener("click", () => { flashIdx--; renderFlash(); });
+document.getElementById("flashNext").addEventListener("click", () => { flashIdx++; renderFlash(); });
+document.getElementById("flashShuffle").addEventListener("click", () => { filteredQA.sort(() => Math.random() - 0.5); flashIdx = 0; renderFlash(); });
+document.getElementById("flashMarkReview").addEventListener("click", () => { if (filteredQA[flashIdx]) { markQA(filteredQA[flashIdx].id, "review"); flashIdx++; renderFlash(); } });
+document.getElementById("flashMarkDone").addEventListener("click", () => { if (filteredQA[flashIdx]) { markQA(filteredQA[flashIdx].id, "mastered"); flashIdx++; renderFlash(); } });
+renderQA();
 
-  const uBonus = document.getElementById("univ-bonus-body");
-  (BANK.bonus_optional_patterns || []).forEach(p => {
-    const tr = el("tr");
-    tr.appendChild(el("td", "mono", p.id));
-    tr.appendChild(el("td", "", p.section));
-    tr.appendChild(el("td", "", p.question_template));
-    tr.appendChild(el("td", "", p.answer_framework));
-    uBonus.appendChild(tr);
-  });
-
-  // Revision Tracker
-  const STATUS_CYCLE = { todo: ["Belum", "tag-neutral", "doing"], doing: ["Proses", "tag-kuning", "done"], done: ["Selesai", "tag-hijau", "todo"] };
-  const revBody = document.getElementById("rev-body");
-  const renderRevs = () => {
-    revBody.innerHTML = "";
-    if (!state.revisions.length) {
-      const tr = el("tr");
-      const td = el("td", "section-note", "Belum ada catatan revisi. Tambahkan catatan dari sesi Sempro di formulir atas.");
-      td.colSpan = 5; tr.appendChild(td); revBody.appendChild(tr); return;
+/* ---------- Tab 4: Pola Arsip (72 + 18 with FULL answers & follow-up answers) ---------- */
+let arsipTab = "core";
+function renderArsip() {
+  const kw = document.getElementById("arsipSearch").value.trim().toLowerCase();
+  const df = document.getElementById("arsipDiff").value;
+  const customWrap = document.getElementById("arsipBonusCustom");
+  const list = arsipTab === "core" ? bankCore : bankBonus;
+  const items = list.filter(p => {
+    if (df && p.difficulty !== df) return false;
+    if (kw) {
+      const hay = [p.question_template, p.model_answer, p.answer_framework, p.followup_trap, p.followup_answer, p.section].join(" ").toLowerCase();
+      if (!hay.includes(kw)) return false;
     }
-    state.revisions.forEach((r, idx) => {
-      const tr = el("tr");
-      tr.appendChild(el("td", "mono", r.section || "Umum"));
-      tr.appendChild(el("td", "", r.item || ""));
-      tr.appendChild(el("td", "section-note", r.source || "Catatan Sempro"));
-      const stInfo = STATUS_CYCLE[r.status] || STATUS_CYCLE.todo;
-      const tdSt = el("td");
-      const btnSt = el("button", "tag " + stInfo[1], stInfo[0]);
-      btnSt.type = "button";
-      btnSt.style.cursor = "pointer";
-      btnSt.addEventListener("click", () => {
-        r.status = stInfo[2]; saveState(state); renderRevs();
-      });
-      tdSt.appendChild(btnSt);
-      tr.appendChild(tdSt);
-      const tdDel = el("td");
-      const btnDel = el("button", "btn btn-sm", "Hapus");
-      btnDel.type = "button";
-      btnDel.addEventListener("click", () => {
-        state.revisions.splice(idx, 1); saveState(state); renderRevs();
-      });
-      tdDel.appendChild(btnDel);
-      tr.appendChild(tdDel);
-      revBody.appendChild(tr);
-    });
-  };
-  document.getElementById("rev-form").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const txt = document.getElementById("rev-text").value.trim();
-    if (!txt) return;
-    state.revisions.unshift({
-      id: "R" + Date.now().toString(36),
-      section: document.getElementById("rev-sec").value,
-      item: txt,
-      source: "Sidang Sempro",
-      status: "todo"
-    });
-    document.getElementById("rev-text").value = "";
-    saveState(state); renderRevs();
+    return true;
   });
-  const downloadFile = (name, mime, content) => {
-    const blob = new Blob([content], { type: mime });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = name;
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  };
-  document.getElementById("rev-export-json").addEventListener("click", () => {
-    downloadFile("revisi_sempro.json", "application/json", JSON.stringify({ title: META.title, revisions: state.revisions }, null, 2));
-  });
-  document.getElementById("rev-export-md").addEventListener("click", () => {
-    const lines = ["# Catatan Revisi Sempro", "", "Judul: " + (META.title || "-"), ""];
-    state.revisions.forEach(r => {
-      const box = r.status === "done" ? "[x]" : (r.status === "doing" ? "[-]" : "[ ]");
-      lines.push("- " + box + " **[" + (r.section || "Umum") + "]** " + r.item + " _(" + (r.source || "Sempro") + ")_");
-    });
-    downloadFile("revisi_sempro.md", "text/markdown;charset=utf-8", lines.join("\n") + "\n");
-  });
-  renderRevs();
-})();
+
+  if (arsipTab === "bonus" && (PACK.bonus_current_issue || []).length) {
+    customWrap.style.display = "block";
+    customWrap.innerHTML = `<div class="section-kicker" style="margin-bottom:8px">Isu Terkini Spesifik Topikmu</div><div class="grid-2">` +
+      PACK.bonus_current_issue.map(b => `
+        <div class="card card-hover">
+          <div class="qa-tags" style="margin-bottom:8px"><span class="pill pill-biru">${esc(b.category)}</span><span class="pill pill-neutral">${esc(b.id)}</span></div>
+          <div style="font-weight:600;font-size:15.5px;margin-bottom:8px">${esc(b.question)}</div>
+          <p style="font-size:13.5px;line-height:1.62;color:var(--ink-soft);margin:0 0 8px">${esc(b.talking_points)}</p>
+          ${b.followup_trap ? `<div class="fu-box"><p class="fu-q">Follow-up: ${esc(b.followup_trap)}</p><p class="fu-a">${esc(b.followup_answer || "")}</p></div>` : ""}
+          <div style="font-size:11.5px;color:var(--ink-muted);margin-top:8px">Catatan cek: ${esc(b.verify_note || "")}</div>
+        </div>
+      `).join("") + `</div>`;
+  } else { customWrap.style.display = "none"; }
+
+  document.getElementById("arsipList").innerHTML = items.map(p => `
+    <article class="qa-card">
+      <div class="qa-tags">
+        <span class="pill pill-neutral">${esc(p.id)}</span>
+        ${diffPill(p.difficulty)}
+        <span class="pill pill-neutral">${esc(p.section)}</span>
+        <span class="pill pill-neutral">${esc(p.archetype)}</span>
+      </div>
+      <h3 class="qa-q">${esc(p.question_template)}</h3>
+      <div class="ans-block">
+        <span class="ans-lbl">Jawaban Model Lengkap</span>
+        <p class="ans-text">${esc(p.model_answer || p.answer_framework)}</p>
+      </div>
+      ${p.probe_goal ? `<div style="font-size:12.5px;color:var(--ink-muted);margin-bottom:8px"><strong>Yang diuji penguji:</strong> ${esc(p.probe_goal)}</div>` : ""}
+      ${p.followup_trap ? `<div class="fu-box"><p class="fu-q">Pertanyaan Lanjutan: ${esc(p.followup_trap)}</p><p class="fu-a">${p.followup_answer ? "<strong>Jawaban:</strong> " + esc(p.followup_answer) : ""}</p></div>` : ""}
+    </article>
+  `).join("") || `<div class="card">Tidak ada pola cocok dengan filter saat ini.</div>`;
+}
+document.getElementById("arsipCoreBtn").addEventListener("click", () => { arsipTab = "core"; document.getElementById("arsipCoreBtn").classList.add("btn-active"); document.getElementById("arsipBonusBtn").classList.remove("btn-active"); renderArsip(); });
+document.getElementById("arsipBonusBtn").addEventListener("click", () => { arsipTab = "bonus"; document.getElementById("arsipBonusBtn").classList.add("btn-active"); document.getElementById("arsipCoreBtn").classList.remove("btn-active"); renderArsip(); });
+document.getElementById("arsipSearch").addEventListener("input", renderArsip);
+document.getElementById("arsipDiff").addEventListener("change", renderArsip);
+renderArsip();
+
+/* ---------- Tab 5: Panel Dosen (With Real Official Portraits + Fallback) ---------- */
+const panels = (PROFILE && PROFILE.examiner_panels) || [];
+document.getElementById("dosenGrid").innerHTML = panels.length ? panels.map(d => {
+  const photo = d.photo_data_uri || d.photo_url || "";
+  const bg = d.academic_background_public || {};
+  return `
+    <article class="dosen-card">
+      <div class="dosen-hero">
+        <div class="dosen-photo-wrap">
+          ${photo ? `<img src="${esc(photo)}" alt="Foto ${esc(d.name)}" onerror="this.remove();this.parentElement.textContent='${esc(initials(d.name))}'">` : esc(initials(d.name))}
+        </div>
+        <div>
+          <div class="dosen-role">${esc(d.role || "Dosen")}</div>
+          <h3 class="dosen-name">${esc(d.name || "")}</h3>
+          <div class="dosen-unit">${esc(d.unit_or_prodi || "")}</div>
+        </div>
+      </div>
+      <div class="dosen-body">
+        <div><div class="dosen-sub">Latar Belakang &amp; Keahlian</div><div style="color:var(--ink-soft)">${esc(bg.education_or_field || "")}</div></div>
+        <div class="chip-row">${(bg.research_focus || []).map(f => `<span class="chip">${esc(f)}</span>`).join("")}</div>
+        <div><div class="dosen-sub">Strategi Framing Argumen</div><ul>${(d.argument_framing_tips || []).map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>
+        <details class="deep-box"><summary>Watch-Outs &amp; Kemungkinan Sudut Tanya</summary><div class="deep-body">
+          <strong style="font-size:12px;text-transform:uppercase;color:var(--red-fg)">Hal yang Perlu Diwaspadai</strong>
+          <ul style="margin:6px 0 12px">${(d.watch_outs || []).map(w => `<li>${esc(w)}</li>`).join("")}</ul>
+          <strong style="font-size:12px;text-transform:uppercase;color:var(--accent)">Pertanyaan Paling Mungkin</strong>
+          <ul style="margin:6px 0 0">${(d.likely_probe_angles || []).map(a => `<li>${esc(a)}</li>`).join("")}</ul>
+        </div></details>
+      </div>
+    </article>`;
+}).join("") : `<div class="card" style="grid-column:1/-1">Belum ada profil dosen lokal. Berikan nama dosen pembahas di chat agar agent menyiapkan profil akademik publik secara privat (diabaikan Git).</div>`;
+
+/* ---------- Tab 6: Citation Vault & Kamus 30s Flip ---------- */
+document.getElementById("vaultBody").innerHTML = vault.map(v => `
+  <tr>
+    <td><strong>${esc(v.claim)}</strong></td>
+    <td>${esc(v.citation)}<br><span style="font-size:11.5px;color:var(--ink-muted)">${esc(v.pdf_file)} · ${esc(v.page)}</span></td>
+    <td style="font-family:var(--font-serif);font-size:13px">${esc(v.excerpt)}</td>
+    <td><span class="pill pill-neutral">${esc(v.used_in)}</span></td>
+  </tr>
+`).join("");
+
+document.getElementById("glossGrid").innerHTML = (PACK.glossary_30s || []).map(g => `
+  <div class="gloss-card" onclick="this.classList.toggle('flipped')">
+    <div class="gloss-inner">
+      <div class="gloss-face gloss-front">
+        <span class="pill pill-info" style="align-self:flex-start">Istilah Kunci</span>
+        <div style="font-size:18px;font-weight:600;letter-spacing:-0.015em;line-height:1.25">${esc(g.term)}</div>
+        <div style="font-size:11.5px;color:var(--ink-muted)">Klik untuk definisi 30 detik →</div>
+      </div>
+      <div class="gloss-face gloss-back">
+        <div><strong style="color:#FFA26E;display:block;margin-bottom:6px">${esc(g.term)}</strong>${esc(g.simple_def)}</div>
+        <div style="font-size:11px;opacity:.72;margin-top:8px">${esc(g.context_in_proposal || "")}</div>
+      </div>
+    </div>
+  </div>
+`).join("");
+
+/* ---------- Tab 7: Revision Tracker ---------- */
+function renderRev() {
+  document.getElementById("revList").innerHTML = state.revisions.map((r, i) => `
+    <div class="qa-card ${r.status==='done'?'mastered':(r.status==='doing'?'review':'')}">
+      <div class="qa-head">
+        <div class="qa-tags"><span class="pill pill-neutral">${esc(r.id)}</span><span class="pill pill-neutral">${esc(r.section)}</span><span class="pill pill-neutral">${esc(r.source || "Catatan")}</span></div>
+        <select id="revStatus_${i}" name="revStatus_${i}" aria-label="Status revisi ${esc(r.id)}" class="btn btn-sm" onchange="setRevStatus(${i}, this.value)">
+          <option value="todo" ${r.status==='todo'?'selected':''}>Belum</option>
+          <option value="doing" ${r.status==='doing'?'selected':''}>Proses</option>
+          <option value="done" ${r.status==='done'?'selected':''}>Selesai</option>
+        </select>
+      </div>
+      <p style="margin:10px 0 0;font-size:14.5px">${esc(r.item)}</p>
+    </div>
+  `).join("");
+}
+window.setRevStatus = (i, v) => { state.revisions[i].status = v; saveState(); renderRev(); };
+document.getElementById("btnAddRev").addEventListener("click", () => {
+  const txt = document.getElementById("revInput").value.trim();
+  if (!txt) return;
+  state.revisions.unshift({ id: "R" + String(state.revisions.length + 1).padStart(2,"0"), section: document.getElementById("revSec").value, item: txt, source: "Sempro Live", status: "todo" });
+  document.getElementById("revInput").value = "";
+  saveState(); renderRev();
+});
+function downloadFile(name, content, type) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([content], { type }));
+  a.download = name; a.click(); URL.revokeObjectURL(a.href);
+}
+document.getElementById("btnExpJson").addEventListener("click", () => downloadFile("sempro_revisions.json", JSON.stringify(state.revisions, null, 2), "application/json"));
+document.getElementById("btnExpMd").addEventListener("click", () => {
+  const md = "# Tracker Revisi Sempro\n\n" + state.revisions.map(r => `- [${r.status==='done'?'x':' '}] **${r.id} (${r.section}):** ${r.item}`).join("\n");
+  downloadFile("sempro_revisions.md", md, "text/markdown");
+});
+renderRev();
+
+/* ---------- Keyboard Shortcuts ---------- */
+document.addEventListener("keydown", e => {
+  if (["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName)) return;
+  if (currentTab === "simulasi") {
+    if (e.key === "ArrowRight") document.getElementById("btnSimNext").click();
+    if (e.key === "ArrowLeft") document.getElementById("btnSimPrev").click();
+    if (e.code === "Space") { e.preventDefault(); toggleSimPlay(); }
+  } else if (currentTab === "qa" && qaMode !== "list") {
+    if (e.key === "ArrowRight") document.getElementById("flashNext").click();
+    if (e.key === "ArrowLeft") document.getElementById("flashPrev").click();
+    if (e.code === "Space") { e.preventDefault(); document.getElementById("flashCard").classList.toggle("flipped"); }
+  }
+});
+
+requestAnimationFrame(() => { moveTabIndicator(); triggerReveals(); });
 </script>
 </body>
 </html>
 """
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description="Build offline interactive Sempro_Defense_Studio.html")
-    parser.add_argument("--pack", required=True, help="Path to sempro_defense_pack.json")
-    parser.add_argument(
-        "--bank",
-        default=".agents/skills/sempro-defense-prep/references/sempro_pattern_bank.json",
-        help="Path to anonymized sempro_pattern_bank.json",
-    )
-    parser.add_argument("--profile", default="", help="Optional local dosen_pembahas_profile.json")
-    parser.add_argument("--audit", default="", help="Optional sempro_audit_report.json")
-    parser.add_argument("--out", default="06. Output PPTX/Sempro_Defense_Studio.html", help="Output HTML path")
-    args = parser.parse_args()
-
-    pack_path = pathlib.Path(args.pack)
-    if not pack_path.exists():
-        print(f"[ERROR] Defense pack not found: {pack_path}", file=sys.stderr)
-        sys.exit(1)
-
+def build_studio(
+    pack_path: pathlib.Path,
+    bank_path: pathlib.Path,
+    out_path: pathlib.Path,
+    profile_path: str = "",
+) -> None:
     pack = json.loads(pack_path.read_text(encoding="utf-8"))
-    bank = load_json_optional(args.bank) or {"archetypes": [], "core_sempro_patterns": [], "bonus_optional_patterns": []}
-    profile = load_json_optional(args.profile)
-    audit = load_json_optional(args.audit)
+    bank = json.loads(bank_path.read_text(encoding="utf-8"))
+    profile = load_json_optional(profile_path) or {}
 
-    bundle = {"pack": pack, "bank": bank, "profile": profile, "audit": audit}
-    html = HTML_TEMPLATE.replace("__STUDIO_DATA__", safe_embed_json(bundle))
-
-    out_path = pathlib.Path(args.out)
+    html = (
+        HTML_TEMPLATE
+        .replace("__PACK_JSON__", safe_embed_json(pack))
+        .replace("__BANK_JSON__", safe_embed_json(bank))
+        .replace("__PROFILE_JSON__", safe_embed_json(profile))
+    )
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(html, encoding="utf-8")
-    print(f"BUILT: {out_path} ({len(html)} bytes)")
-    print(f"  Core Q&A cards   : {len(pack.get('questions', []))}")
-    print(f"  Universal bank   : {len(bank.get('core_sempro_patterns', []))} core + {len(bank.get('bonus_optional_patterns', []))} bonus")
-    print(f"  Lecturer profile : {'loaded (local)' if profile else 'empty state (optional)'}")
-    print(f"  Audit report     : {'loaded' if audit else 'skipped'}")
+    print(f"[OK] Built {out_path} ({out_path.stat().st_size:,} bytes)")
+    print(
+        f"     core_qa={len(pack.get('questions', []))} | "
+        f"deck_slides={len(pack.get('deck_slides', []))} | "
+        f"bank={len(bank.get('core_sempro_patterns', []))}+{len(bank.get('bonus_optional_patterns', []))} | "
+        f"dosen={len(profile.get('examiner_panels', []))}"
+    )
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Build offline interactive Sempro_Defense_Studio.html (v2.0)")
+    parser.add_argument("--pack", required=True, help="Path to sempro_defense_pack.json")
+    parser.add_argument("--bank", required=True, help="Path to sempro_pattern_bank.json")
+    parser.add_argument("--profile", default="", help="Optional path to private dosen_pembahas_profile.json")
+    parser.add_argument("--out", required=True, help="Output HTML path")
+    args = parser.parse_args()
+
+    pack_p = pathlib.Path(args.pack)
+    bank_p = pathlib.Path(args.bank)
+    if not pack_p.exists():
+        print(f"[ERROR] Pack file not found: {pack_p}", file=sys.stderr)
+        return 1
+    if not bank_p.exists():
+        print(f"[ERROR] Bank file not found: {bank_p}", file=sys.stderr)
+        return 1
+
+    build_studio(pack_p, bank_p, pathlib.Path(args.out), args.profile)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

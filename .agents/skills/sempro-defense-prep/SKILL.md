@@ -28,7 +28,7 @@ Always filter pattern templates by `all` + the student's detected method tag(s) 
 
 ## 2. Three Simple Questions Before Building (Only Ask What's Missing)
 
-1. **Durasi paparan Sempro:** Default `10 menit` (konfirmasi bila prodi memberi `7`, `12`, atau `15` menit).
+1. **Durasi paparan Sempro:** Default **`20 menit`** (konfirmasi bila prodi memberi `10`, `12`, atau `15` menit). Timer HANYA diletakkan di Speaker Notes dan tab `Simulasi Paparan` di HTML Studio, **tidak pernah ditampilkan di wajah slide**.
 2. **Nama *Dosen Pembahas* / Penguji (opsional):** Jelaskan jujur bahwa kalau sudah diumumkan, agent bisa meriset **latar belakang akademik publik** dosen (fokus riset, metode yang sering dipakai, regulasi terkait) untuk menyiapkan strategi argumen yang lebih tajam. **Semua data nama dosen disimpan 100% lokal** di `03. Drafts/dosen_pembahas_profile.json` (otomatis diabaikan `.gitignore` agar tidak pernah bocor ke Git).
 3. **Catatan gaya dosen dari senior (opsional):** Jika mahasiswa punya catatan pribadi gaya bertanya pembahasnya, agent merangkumnya secara lokal di tab *Tips Dosen Pembahas*. Jika belum tahu siapa pengujinya, lewati saja tanpa memblokir proses.
 
@@ -49,6 +49,7 @@ If the student provided examiner name(s):
   - Core research topics & recurring regulatory focus
   - Preferred methodological lenses (qualitative / econometric / audit / policy / system design)
   - 2-5 verifiable publications (never fabricate paper titles!)
+  - Official public headshot portrait (if published on university faculty directory), downloaded locally and embedded as resized base64 `photo_data_uri` (or `photo_url` with graceful monogram fallback in `build_sempro_studio.py`). Never fabricate or AI-generate a lecturer's face!
 - Combine strictly factual public background with any personal notes the student voluntarily supplied.
 - Save to **`03. Drafts/dosen_pembahas_profile.json`** following [`references/dosen_pembahas_profile.example.json`](./references/dosen_pembahas_profile.example.json).
 - **Anti-Gossip & Privacy Rule:** Never invent personality traits, never copy rumors from forums, and never commit `dosen_pembahas_profile.json` to Git. Keep `tips` focused purely on constructive academic framing (e.g., *"Karena fokus riset penguji kuat di ekonometrika panel, tekankan identifikasi endogenitas dan uji ketahanan sejak slide 9."*).
@@ -56,15 +57,17 @@ If the student provided examiner name(s):
 ### Step C: Build Grounded, Zero-Halu `03. Drafts/sempro_defense_pack.json`
 Using [`references/sempro_pattern_bank.json`](./references/sempro_pattern_bank.json) (72 core patterns across 6 empirical examiner archetypes + 18 optional `biru` bonus patterns) and [`references/sempro_defense_pack.example.json`](./references/sempro_defense_pack.example.json):
 
-1. **Select & Personalize 25-40 Core Questions** (balanced across `hijau`, `kuning`, `merah`, plus all relevant archetypes, **rewritten specifically around the student's actual title, variables/informants, regulations, and chapters!**):
+1. **Select & Personalize `>= 50` Core Questions** (minimum 50 Q&A inti komprehensif, balanced across `hijau`, `kuning`, `merah`, plus all relevant archetypes, **rewritten specifically around the student's actual title, variables/informants, regulations, and chapters!**):
    - **`answer_oral`**: Spoken Indonesian cadence (20-45 seconds), calm, polite, never defensive. Polished naturally (zero em-dash, zero AI cliches).
+   - **`answer_deep`**: Deeper conceptual & empirical explanation (1 full paragraph) so the student genuinely masters the topic, not just memorizing a short line.
    - **`evidence_anchor`**: Exact pointer to `Bab / Subbab / Tabel / Gambar` in the student's proposal AND verified `Author (Year, hlm. X)` from `01. Literature/`.
    - **`honesty_status`** (mandatory anti-halu flag!):
      - `TERDUKUNG_KUAT`: Supported directly by verified proposal text & PDF/data.
      - `PERLU_PERKUAT`: Partially addressed; give the honest answer + what to tighten before Sempro.
      - `BELUM_ADA_BUKTI`: **Never invent an answer!** Provide a dignified **`pivot_script`** showing how to acknowledge the gap calmly and note it as a revision/limitation item.
-   - **`followup_trap`**: 1 realistic second-wave follow-up question.
-   - **`slide_ref`**: Maps straight to the slide (`Slide 1-12` or `Backup B1-B5`).
+   - **`followup_trap` + `followup_answer`**: 1 realistic second-wave follow-up question **ALWAYS paired with a full substantive `followup_answer`** (never leave a bare follow-up without its answer!).
+   - **`slide_ref`**: Maps straight to the slide (`Slide 1-11`, `DP 1/3..3/3`, `Penutup`, or `Lampiran 1-5` — **never label slides `"Backup"`**!).
+2. **Build `deck_slides` (Mandatory Synced Rehearsal Deck):** One entry per slide matching the student's actual Canva/PPTX deck (`index`, `code`, `section`, `title`, `duration_sec` totaling `presentation_minutes * 60`, `bullets`, and full oral `script` matching Speaker Notes!). Whenever the student edits/reorders their slides, ALWAYS re-sync `deck_slides` and rebuild `Sempro_Defense_Studio.html`!
 2. **Build `golden_thread`** (1 row per `RM1..RMk`: `RM -> Tujuan -> Teori/Regulasi -> Variabel/Kriteria -> Data -> Metode -> Ekspektasi Output -> status`).
 3. **Build `method_alternatives`** (2-4 sharp comparisons answering *"Mengapa metode A dan bukan B?"* tailored strictly to the student's method).
 4. **Build `citation_vault`** (*"Tunjukkan Kalimat Aslinya!"*): 5-10 highest-risk claims mapped directly to verified local PDF filenames in `01. Literature/`, exact page number, and real excerpt/paraphrase. **Never fabricate a page number or quote!** If a PDF is not yet downloaded locally, label clearly `"PDF belum ada di 01. Literature/ (segera unduh sebelum Sempro)"`.
@@ -79,14 +82,14 @@ python scripts/build_sempro_studio.py --pack "03. Drafts/sempro_defense_pack.jso
 ```
 *(If `03. Drafts/dosen_pembahas_profile.json` does not exist yet, omit `--profile` or let the script handle it gracefully.)*
 
-This single self-contained HTML file (zero server, zero external CDN/JS dependencies, works offline on laptop or phone) ships:
-- **Tab 1 · Ringkasan & Readiness:** *Golden Thread* matrix, *Why This Method vs Alternative*, *Scope In / Out*, *Blind Pitch 60 Detik*, and live **Timer Latihan Presentasi** (default 10 menit).
-- **Tab 2 · Bank Q&A Proposal (`Hijau / Kuning / Merah`):** Instant search, difficulty/section/archetype/honesty filters, **Mode Mock-Sidang** (shuffle, countdown, hide/reveal answer), progress tracking (`Dikuasai` / `Perlu Latihan` persisted in `localStorage`), plus toggle to browse all **72 pola universal** from the anonymized bank.
-- **Tab 3 · Tips Dosen Pembahas (Privat / Lokal):** Shows public academic background + framing strategy cards when present, or a clear empty-state explaining how to tell the agent the examiner's name later.
-- **Tab 4 · Citation Vault & Kamus 30s:** Exact quote/PDF/page lookup table + plain-language technical term cards.
-- **Tab 5 · Bonus Opsional (`Biru`):** *Current Issue* & Konsep Dasar Prodi, cleanly isolated from core Proposal prep.
-- **Tab 6 · Tracker Revisi Sempro:** Interactive checklist (`Belum / Proses / Selesai`) where the student can add new examiner notes during Sempro and **1-click Export JSON / Markdown** ready to feed straight back into `thesis-autopilot` **Phase 6**!
-- **1-Click `Cetak / Simpan PDF`:** Clean `@media print` stylesheet turns all tabs into a crisp, readable pocket book PDF (`Ctrl+P` -> Save as PDF).
+This single self-contained warm-editorial HTML file (zero server, zero external CDN/JS dependencies, animated scroll reveals, SVG progress rings, 3D flashcard flips, dark/light warm theme, works offline on laptop or phone) ships **7 tabs**:
+- **Tab 1 · Ringkasan:** Animated hero with mastery ring, *Blind Pitch 60 Detik* countdown, *Golden Thread* matrix, *Why This Method vs Alternative*, *Scope In / Out*, and collapsible **Catatan Kesiapan Internal** (housing draft/audit reminders removed from visible slides!).
+- **Tab 2 · Simulasi Paparan (`20'`):** Dedicated rehearsal studio synced to `deck_slides`! Live dark projector preview card, bullets, toggleable oral script (*Mode Hafal*), per-slide animated SVG countdown ring + global `20:00` bar, keyboard shortcuts (`←/→`, `Space`), pace delta badge, and slide jump strip.
+- **Tab 3 · Bank Q&A Inti (`>= 50`):** Dual view (**Mode Baca** + **Flashcard 3D** + **Mock-Sidang Acak**), instant search/filters, comprehensive `answer_oral` + expandable `answer_deep` + `followup_trap` & **`followup_answer`**, persisted mastery tracking (`localStorage`).
+- **Tab 4 · Pola Arsip (`72 + 18`):** All 72 universal core patterns + 18 optional `biru` bonus patterns, **every single one equipped with comprehensive `model_answer` + `followup_answer`**!
+- **Tab 5 · Panel Dosen (Privat / Lokal):** Editorial portrait cards with official `photo_data_uri` / `photo_url` (or clean monogram fallback), academic background, framing strategies, watch-outs, and likely probe angles.
+- **Tab 6 · Bukti & Kamus:** Exact *Citation Proof Vault* PDF/page table + *Kamus 30 Detik* interactive 3D flip cards.
+- **Tab 7 · Revisi Sempro:** Interactive checklist (`Belum / Proses / Selesai`), add examiner notes live during Sempro, 1-click **Export JSON / Markdown**, and **1-click `Cetak PDF`** (`@media print`).
 
 ### Step E: Sync With `Proposal_Presentation.pptx` (`Phase 5B`) & Hand Off Simply
 - Ensure slide references (`Slide 1-12` + `Backup B1-B5`) in `Sempro_Defense_Studio.html` match the built `06. Output PPTX/Proposal_Presentation.pptx`.

@@ -6,10 +6,10 @@ Adapt section labels, visual diagrams, and analytical terms cleanly to the stude
 
 ## Track 1 · Paparan Seminar Proposal Ultimate (`Phase 5B` -> `06. Output PPTX/Proposal_Presentation.pptx`)
 
-Target length: **12 Main Slides (10-minute default pace; zero bloat!) + 5 Hidden/Backup Q&A Slides (`Backup B1-B5`)**.
-*(Design Rule: Every main slide carries 1 clear takeaway headline, concise visual/scannable elements rather than text walls, exact `Sumber:` strip, and spoken Indonesian Speaker Notes with suggested timing.)*
+Target length: **11–12 Main Slides (`20:00` default pace — timing in Speaker Notes & Studio ONLY, NEVER on slide faces!) + Full `Daftar Pustaka` (2–3 clean 2-column APA 7th slides) + `Penutup` + `Lampiran 1–5`**.
+*(Examiner-Ready Rules: zero visible timers in slide footers, zero cover meta pills like "20 Menit Paparan" or "Basis Proposal v6", zero internal audit notes like "88/100" / "0 em-dash", and ALWAYS label appendix slides **`Lampiran 1..5`** directly — never `"Backup"`!)*
 
-### 12 Main Slides (Total Target: `10:00`)
+### 12 Main Slides (Total Target: `20:00` inside Speaker Notes)
 
 1. **Slide 1 - Cover Split Editorial (`0:30`):** Institution & study program header, `"SEMINAR PROPOSAL SKRIPSI"` badge, concise 3-4 line title (`>= 24 pt`), thin left-ruled metadata (`Nama/NPM`, `Pembimbing`, `Arketipe/Metode`, `Target Waktu 10 Menit`), right hero visual. Speaker notes start with a crisp 1-sentence elevator hook.
 2. **Slide 2 - Fenomena Inti & Urgensi Masalah (`1:00`):** Jump straight to the core problem (never waste 4-5 slides on generic background warm-up!). One bold problem statement + fiscal/governance/accountability stakes + key regulation anchor.
@@ -29,15 +29,16 @@ Target length: **12 Main Slides (10-minute default pace; zero bloat!) + 5 Hidden
    - *Descriptive Design / IS:* `As-is` vs `To-be` workflow, evaluation framework (`PIECES/TAM/COSO/COBIT`), UAT/black-box validation.
 10. **Slide 10 - Data, Sampel/Informan & Mitigasi Risiko (`PER-9` Art. 2.4) (`1:00`):** Sample selection funnel (`N awal -> eksklusi -> N akhir`) OR informant matrix (`regulator / pelaksana / terdampak`), data quality note (e.g., *realisasi vs pagu*, *missing vs zero*), plus **Path A (utama)** vs **Path B (rencana cadangan)**.
 11. **Slide 11 - Linimasa, Keterbatasan Awal & Kontribusi Konkret (`0:30`):** Compact `300 DPI` Gantt timeline (with data-access buffer) + 2-3 honest early limitations + specific non-normative benefit naming exact user unit (`DJP/DJBC/DJPb/DJPK/Pemda/auditor`).
-12. **Slide 12 - Penutup & Navigasi Cepat Q&A (`0:15`):** 3 crisp readiness takeaways + discreet footer index pointing to `Backup B1-B5` so the student can jump to any proof slide during Q&A in 1 click.
+12. **Daftar Pustaka (2–3 Clean 2-Column Slides, Mandatory!)** — Complete alphabetically sorted APA 7th bibliography matching the proposal manuscript (readable `>= 10 pt` equivalent; no truncated URL noise).
+13. **Penutup (`0:45`):** Clean `"Terima Kasih & Sesi Diskusi"` split closing with zero `"backup slide"` disclaimers or draft metadata.
 
-### 5 Backup Q&A Slides (Appendix - Open Only When Probed!)
+### 5 Lampiran Teknis (`Lampiran 1–5` — Placed After `Penutup`, Never Labeled "Backup")
 
-- **`Backup B1` - *Citation Proof Vault*:** 5-8 highest-risk claims mapped to exact `Author (Year, hlm. X)` and local PDF filename in `01. Literature/`.
-- **`Backup B2` - Model Matematis / Protokol Validasi & *Robustness*:** Full equations (`XML` subscript/superscript), diagnostic checklist (`Chow/Hausman/LM/VIF/SE` or triangulation/UAT rubric), and sensitivity tests.
-- **`Backup B3` - Tabel Lengkap Operasionalisasi Variabel / Matriks Informan / Kriteria Sampel.**
-- **`Backup B4` - Matriks Rinci Penelitian Terdahulu** (extended comparison beyond Slide 4's top 4-6 studies).
-- **`Backup B5` - *Cheat Sheet* Definisi Sederhana & Pasal Regulasi Kunci** (ready if an examiner asks *"istilah X sederhananya apa?"* or *"dasar hukumnya pasal berapa?"*).
+- **`Lampiran 1` - Regulasi, Perlakuan Akuntansi / Bukti Teknis Utama.**
+- **`Lampiran 2` - Model Matematis / Protokol Validasi & *Robustness*.** (Full equations with XML/Unicode subscripts & superscripts, diagnostic checklist.)
+- **`Lampiran 3` - Asumsi Kunci, Batas Metodologis & Keterbatasan.**
+- **`Lampiran 4` - Tabel Lengkap Populasi / Operasionalisasi Variabel / Matriks Informan.**
+- **`Lampiran 5` - Ringkasan Temuan Rujukan Empiris & Metodologis Utama.**
 
 ---
 

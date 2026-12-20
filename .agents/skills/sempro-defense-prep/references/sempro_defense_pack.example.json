@@ -6,8 +6,8 @@
     "program": "D-IV Akuntansi Sektor Publik",
     "advisor": "[Nama Dosen Pembimbing]",
     "archetype": "quantitative_causal",
-    "presentation_minutes": 10,
-    "generated_at": "2026-12-19",
+    "presentation_minutes": 20,
+    "generated_at": "2026-12-20",
     "blind_pitch_60s": "Satu paragraf ringkas 4-5 kalimat tanpa jargon berat: konteks masalah, research gap, rumusan masalah utama, metode + sumber data, dan batasan ruang lingkup.",
     "scope_in": [
       "Periode dan objek yang diteliti secara tegas."
@@ -16,9 +16,26 @@
       "Aspek yang sengaja tidak dibahas agar ruang lingkup tetap realistis."
     ],
     "readiness_summary": {
-      "notes": "Ringkasan hasil audit pra-Sempro."
+      "notes": "Ringkasan audit internal khusus mahasiswa (jangan ditampilkan di slide).",
+      "internal_reminders": [
+        "Contoh pengingat internal pra-Bab IV atau dokumen yang perlu dilengkapi."
+      ]
     }
   },
+  "deck_slides": [
+    {
+      "index": 1,
+      "code": "Slide 01",
+      "section": "Pembuka",
+      "title": "[Judul Proposal Skripsi]",
+      "duration_sec": 60,
+      "bullets": [
+        "Identitas mahasiswa, dosen pembimbing, dan dosen pembahas",
+        "Inti masalah, tujuan, dan periode penelitian"
+      ],
+      "script": "Naskah tutur pembuka sesuai Speaker Notes Slide 1."
+    }
+  ],
   "golden_thread": [
     {
       "rm_id": "RM1",
@@ -49,10 +66,12 @@
       "applies_to": ["all"],
       "question": "Apa kebaruan (novelty) proposal ini dibanding penelitian terdahulu yang paling mirip?",
       "answer_oral": "Jawaban tutur 20-45 detik yang langsung ke inti, sopan, dan tidak defensif.",
+      "answer_deep": "Penjelasan mendalam 1 paragraf penuh agar mahasiswa benar-benar memahami konsep, dasar teori, angka, dan batasannya.",
       "evidence_anchor": "Bab I Subbab 1.1 & Bab II Subbab 2.x (Tabel II.1); Author (Tahun, hlm. X).",
       "honesty_status": "TERDUKUNG_KUAT",
       "pivot_script": "",
       "followup_trap": "Kalau memang baru di objek/periode saja, apakah kontribusi akademisnya cukup kuat?",
+      "followup_answer": "Jawaban lengkap dan tenang untuk pertanyaan lanjutan (tidak boleh dibiarkan kosong).",
       "slide_ref": "Slide 4"
     }
   ],

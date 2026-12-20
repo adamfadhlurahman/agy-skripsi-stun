@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "note": "Bank pola pertanyaan Sempro teranonimisasi berbasis sintesis 2.188 baris pertanyaan riil lintas ASP/MKN/MAP (648 Tentang Skripsi, 91 penguji dengan >=3 catatan untuk kalibrasi arketipe) dan pedoman PER-9/PKN/2020. Bebas nama dosen asli.",
   "empirical_basis": {
     "total_responses": 87,
@@ -82,7 +82,9 @@
       "question_template": "Apa alasan utama memilih topik dan objek penelitian ini dibandingkan topik lain di program studi?",
       "probe_goal": "Menguji motivasi ilmiah berbasis fenomena nyata, bukan sekadar mudah atau ikut-ikutan.",
       "answer_framework": "Sampaikan 1 data/fenomena resmi + 1 celah kebijakan/literatur + kaitan langsung dengan bidang keilmuan prodi.",
-      "followup_trap": "Apakah fenomena tersebut juga terjadi di instansi/daerah lain? Mengapa bukan objek pembanding itu?"
+      "followup_trap": "Apakah fenomena tersebut juga terjadi di instansi/daerah lain? Mengapa bukan objek pembanding itu?",
+      "model_answer": "Topik ini dipilih karena adanya kesenjangan nyata antara besaran risiko/anggaran yang tercatat pada dokumen resmi dan keterbatasan evaluasi empiris di Indonesia. Secara akademik, isu ini berada tepat di irisan keilmuan program studi sehingga teori, regulasi, dan metode kuantitatif/kualitatif yang dipelajari dapat diterapkan langsung. Dukungan ketersediaan data awal yang terverifikasi juga memastikan penelitian realistis diselesaikan dalam satu semester tanpa mengorbankan ketajaman analisis.",
+      "followup_answer": "Fenomena serupa memang dapat muncul di instansi atau daerah lain, namun objek ini dipilih secara sengaja karena skala anggaran/aktivitasnya signifikan, memiliki variasi data yang paling lengkap, serta menjadi rujukan kebijakan nasional. Perbandingan dengan entitas lain dibuka sebagai peluang penelitian lanjutan pada bagian saran Bab V."
     },
     {
       "id": "S02",
@@ -95,7 +97,9 @@
       "question_template": "Seberapa kuat urgensi masalah ini? Apa konsekuensi konkret jika penelitian ini tidak dilakukan?",
       "probe_goal": "Membedakan masalah riset yang berdampak fiskal/tata kelola dari sekadar deskripsi rutin.",
       "answer_framework": "Tautkan masalah dengan besaran angka (anggaran/penerimaan/risiko audit/layanan) dari dokumen resmi yang tercantum di Bab I.",
-      "followup_trap": "Apakah masalah itu baru muncul sementara saja atau memang masalah struktural?"
+      "followup_trap": "Apakah masalah itu baru muncul sementara saja atau memang masalah struktural?",
+      "model_answer": "Urgensi penelitian terletak pada dampak terukur terhadap penerimaan negara, efisiensi belanja, kualitas layanan, atau keandalan tata kelola. Pada Bab I telah disajikan indikator resmi (nilai rupiah, tren persentase, atau celah kepatuhan) yang menunjukkan persoalan ini terus membesar. Jika tidak dievaluasi berbasis bukti, pengambilan keputusan berisiko terus mengandalkan asumsi tanpa mengetahui apakah sumber daya publik digunakan secara optimal.",
+      "followup_answer": "Berdasarkan tren beberapa tahun terakhir, persoalan ini bersifat struktural karena berakar pada desain kebijakan, insentif pelaku, atau keterbatasan proses bisnis, bukan sekadar anomali satu tahun. Hal tersebut terlihat dari persistensi indikator masalah lintas periode observasi."
     },
     {
       "id": "S03",
@@ -108,7 +112,9 @@
       "question_template": "Apa kebaruan (novelty) proposal ini dibanding penelitian terdahulu yang paling mirip? Rasanya topik ini sudah sering diteliti.",
       "probe_goal": "Menguji pemahaman jujur atas posisi riset dalam peta literatur.",
       "answer_framework": "Akui studi terdekat secara eksplisit, lalu tunjukkan perbedaan spesifik pada periode/regulasi baru, metode, proksi, atau unit analisis dengan klaim lembut.",
-      "followup_trap": "Kalau perbedaannya hanya menambah tahun atau mengganti objek, apakah kontribusinya cukup untuk level D-IV?"
+      "followup_trap": "Kalau perbedaannya hanya menambah tahun atau mengganti objek, apakah kontribusinya cukup untuk level D-IV?",
+      "model_answer": "Kebaruan penelitian ini tidak diklaim secara berlebihan sebagai yang pertama di dunia, melainkan dirumuskan secara spesifik dibanding studi terdekat di Bab II. Sepengetahuan penulis, studi sebelumnya masih berbeda pada kombinasi periode regulasi terbaru, tingkat granularitas unit analisis, metode identifikasi/pengujian, atau penyertaan uji sensitivitas/validasi yang lebih ketat. Posisi tersebut mengisi celah praktis maupun literatur secara jujur dan terukur.",
+      "followup_answer": "Untuk level D-IV, penambahan tahun atau penggantian objek saja memang belum cukup kuat kecuali menghasilkan temuan baru akibat perubahan regulasi, struktur data yang lebih rinci, atau penerapan protokol pengujian yang memperbaiki keterbatasan studi lama. Karena itu proposal menegaskan aspek penyempurnaan metode dan keluaran rekomendasi operasional bagi instansi."
     },
     {
       "id": "S04",
@@ -121,7 +127,9 @@
       "question_template": "Mengapa judul ditulis demikian? Apakah seluruh kata kunci pada judul sudah tercermin dalam rumusan masalah dan metode?",
       "probe_goal": "Mengecek konsistensi judul, RM, dan lingkup desain.",
       "answer_framework": "Petakan tiap frasa penting judul langsung ke RM, variabel/fokus, periode, dan metode.",
-      "followup_trap": "Apakah ada istilah di judul yang menjanjikan pengujian kausal padahal metodenya hanya deskriptif?"
+      "followup_trap": "Apakah ada istilah di judul yang menjanjikan pengujian kausal padahal metodenya hanya deskriptif?",
+      "model_answer": "Setiap kata kunci utama pada judul dipilih agar mencerminkan ruang lingkup, metode, dan variabel/fokus penelitian secara tepat. Frasa pertama menjelaskan objek/fenomena, frasa tengah menunjuk sudut pandang analisis atau regulasi yang dipakai, dan bagian akhir mengunci lokasi serta rentang waktu sehingga batas klaim tetap proporsional dan selaras dengan rumusan masalah.",
+      "followup_answer": "Apabila metode bersifat deskriptif, evaluasi simulasi, atau kualitatif, judul sengaja menghindari kata 'pengaruh kausal' atau 'determinan signifikan' dan menggunakan istilah yang akurat seperti 'evaluasi', 'analisis', 'tinjauan', atau 'perancangan'. Penyelarasan ini menjaga ekspektasi pembaca sejak sampul."
     },
     {
       "id": "S05",
@@ -134,7 +142,9 @@
       "question_template": "Pada grafik atau tabel di Latar Belakang, itu data apa, diambil dari mana, dan bagaimana cara menginterpretasikannya?",
       "probe_goal": "Memastikan mahasiswa benar-benar memahami dan memverifikasi visual pembuka di Bab I.",
       "answer_framework": "Sebutkan nama indikator, satuan, periode, instansi penerbit, cara pengolahan (langsung/diolah), dan 1 pesan utama grafik.",
-      "followup_trap": "Mengapa periode grafik berhenti di tahun tersebut? Apakah ada revisi angka terbaru?"
+      "followup_trap": "Mengapa periode grafik berhenti di tahun tersebut? Apakah ada revisi angka terbaru?",
+      "model_answer": "Grafik atau tabel pada Latar Belakang diambil langsung dari publikasi resmi instansi terkait (sebutkan nama laporan, tahun terbit, satuan, dan periode). Interpretasi kuncinya merangkum satu pola utama yang membuktikan adanya masalah atau tren yang mendasari rumusan masalah, bukan sekadar memindahkan angka mentah tanpa makna analitis.",
+      "followup_answer": "Periode grafik mengikuti data final/audited terakhir yang tersedia secara resmi pada saat proposal disusun. Apabila terdapat publikasi pembaruan atau angka revisi audited menjelang pengolahan Bab IV, data pada tabel dan narasi akan diperbarui secara konsisten."
     },
     {
       "id": "S06",
@@ -147,7 +157,9 @@
       "question_template": "Jelaskan rumusan masalah dan alur logika proposalmu tanpa melihat slide atau naskah!",
       "probe_goal": "Menguji penguasaan substantif murni, bukan hafalan teks presentasi.",
       "answer_framework": "Rangkum dalam 4 kalimat: fenomena inti, celah riset, inti RM1..RMk, dan cara menjawab tiap RM.",
-      "followup_trap": "Dari RM yang baru disebutkan, mana yang paling berat untuk dijawab dan mengapa?"
+      "followup_trap": "Dari RM yang baru disebutkan, mana yang paling berat untuk dijawab dan mengapa?",
+      "model_answer": "Mulailah dengan alur 4 kalimat runtut: (1) masalah nyata beserta satu angka kuncinya, (2) celah yang belum dijawab studi sebelumnya, (3) inti rumusan masalah dan metode/data yang dipilih untuk menjawabnya, serta (4) batas ruang lingkup penelitian. Jawaban tenang tanpa membaca slide membuktikan penguasaan penuh atas benang merah proposal.",
+      "followup_answer": "RM yang paling menantang biasanya adalah RM yang membutuhkan validasi data terdalam atau penarikan kesimpulan kritis (misalnya identifikasi hubungan atau perumusan nilai ambang). Alasannya dijawab jujur disertai strategi mitigasi teknis yang sudah disiapkan di Bab III."
     },
     {
       "id": "S07",
@@ -160,7 +172,9 @@
       "question_template": "Apakah setiap rumusan masalah sudah memiliki pasangan tujuan penelitian yang selaras satu-ke-satu?",
       "probe_goal": "Mengecek koherensi struktural Bab I.",
       "answer_framework": "Bacakan pasangan RM1->T1, RM2->T2, dst., sambil menegaskan kata kerja operasionalnya (menganalisis/menguji/merancang).",
-      "followup_trap": "Mengapa menggunakan kata 'pengaruh' jika RM berbunyi 'bagaimana'?"
+      "followup_trap": "Mengapa menggunakan kata 'pengaruh' jika RM berbunyi 'bagaimana'?",
+      "model_answer": "Setiap rumusan masalah pada Subbab 1.2 dipasangkan secara satu-ke-satu dengan tujuan penelitian pada Subbab 1.3 dan teknik analisis pada Bab III. Jumlah, urutan, serta kata kerja operasionalnya konsisten (mis. 'bagaimana' -> 'menganalisis/mengevaluasi', 'apakah berpengaruh' -> 'menguji pengaruh') sehingga tidak ada tujuan yang menggantung tanpa alat ukur.",
+      "followup_answer": "Apabila ditemukan ketidakcocokan kata kerja seperti 'pengaruh' pada desain deskriptif, koreksi segera dicatat ke daftar revisi pasca-Sempro agar rumusan masalah, tujuan, dan ekspektasi output konsisten secara metodologis."
     },
     {
       "id": "S08",
@@ -173,7 +187,9 @@
       "question_template": "Siapa yang akan benar-benar menggunakan hasil penelitian ini? Manfaat praktis yang ditulis masih terasa terlalu normatif.",
       "probe_goal": "Mendorong manfaat yang terukur bagi instansi spesifik, bukan kalimat umum 'menambah wawasan'.",
       "answer_framework": "Sebutkan unit kerja konkret (mis. direktorat/KPP/Pemda/auditor internal), keputusan spesifik yang dibantu, dan bentuk output penelitian.",
-      "followup_trap": "Data atau temuan spesifik apa yang membuat rekomendasi itu bisa langsung ditindaklanjuti?"
+      "followup_trap": "Data atau temuan spesifik apa yang membuat rekomendasi itu bisa langsung ditindaklanjuti?",
+      "model_answer": "Manfaat praktis ditujukan langsung kepada unit pemilik kebijakan atau proses bisnis yang relevan (mis. direktorat perumus kebijakan di Kemenkeu, inspektorat, pemda, atau manajemen objek). Alih-alih kalimat umum seperti 'sebagai bahan masukan', manfaat dirinci dalam bentuk keluaran konkret seperti peta prioritas risiko, skema tarif berjenjang, atau SOP pengendalian yang siap diadopsi.",
+      "followup_answer": "Rekomendasi dapat langsung ditindaklanjuti karena bertumpu pada data terukur (misalnya segmen mana yang paling tidak efisien atau tahap proses mana yang menjadi bottleneck), bukan imbauan normatif tanpa indikator operasional."
     },
     {
       "id": "S09",
@@ -186,7 +202,9 @@
       "question_template": "Apa batasan ruang lingkup penelitian ini, dan mengapa batasan tersebut ditetapkan?",
       "probe_goal": "Memastikan fokus realistis agar selesai tepat waktu.",
       "answer_framework": "Sebutkan batas objek, periode, lokasi, dan aspek yang sengaja tidak dicakup, disertai alasan data/regulasi.",
-      "followup_trap": "Apakah batasan itu tidak justru menghilangkan konteks terpenting dari fenomena?"
+      "followup_trap": "Apakah batasan itu tidak justru menghilangkan konteks terpenting dari fenomena?",
+      "model_answer": "Ruang lingkup ditetapkan agar penelitian tetap tajam, mendalam, dan realistis diselesaikan sesuai jadwal akademik serta akses data yang sah. Aspek yang dikeluarkan (Scope Out) dinyatakan secara transparan sejak Bab I supaya pembaca memahami batas generalisasi hasil penelitian dan tidak menilai kesimpulan melampaui data yang diuji.",
+      "followup_answer": "Batasan tersebut justru melindungi kualitas analisis agar tidak mencampurkan rezim regulasi, kewenangan anggaran, atau karakteristik populasi yang berbeda. Konteks eksternal yang relevan tetap dijelaskan singkat sebagai latar belakang atau batasan interpretasi."
     },
     {
       "id": "S10",
@@ -199,7 +217,9 @@
       "question_template": "Mengapa periode penelitian dimulai dari tahun X dan berakhir di tahun Y?",
       "probe_goal": "Menguji relevansi batas waktu terhadap regulasi, kejadian ekstrem (mis. pandemi), atau ketersediaan data.",
       "answer_framework": "Kaitkan tahun awal dengan berlakunya aturan/ketersediaan seri data dan tahun akhir dengan data final/audited terbaru.",
-      "followup_trap": "Apakah adanya guncangan khusus di salah satu tahun itu tidak membiaskan tren keseluruhan?"
+      "followup_trap": "Apakah adanya guncangan khusus di salah satu tahun itu tidak membiaskan tren keseluruhan?",
+      "model_answer": "Tahun awal periode dipilih tepat saat kebijakan, standar akuntansi, atau rezim regulasi baru mulai berlaku aktif (atau ketersediaan data seragam dimulai), sedangkan tahun akhir mengikuti tahun anggaran terbaru yang sudah tersedia laporan final/audited. Pemilihan ini menjamin komparabilitas data lintas tahun.",
+      "followup_answer": "Apabila terdapat guncangan khusus pada salah satu tahun (mis. pandemi, perubahan tarif, atau revisi aturan di tengah jalan), efek tersebut diantisipasi melalui variabel penanda, pemisahan subperiode, atau catatan interpretasi khusus sehingga tidak membiaskan tren keseluruhan."
     },
     {
       "id": "S11",
@@ -212,7 +232,9 @@
       "question_template": "Apakah rumusan masalah tidak terlalu banyak atau terlalu melebar untuk diselesaikan dalam satu semester?",
       "probe_goal": "Menguji kelayakan cakupan terhadap waktu dan ketersediaan data.",
       "answer_framework": "Tunjukkan keterkaitan antar-RM (saling menopang dalam satu alur analisis) dan jadwal kerja realistis.",
-      "followup_trap": "Jika waktu atau data terpangkas, RM mana yang menjadi prioritas utama dan mana yang harus dipersempit?"
+      "followup_trap": "Jika waktu atau data terpangkas, RM mana yang menjadi prioritas utama dan mana yang harus dipersempit?",
+      "model_answer": "Jumlah rumusan masalah dirancang proporsional dengan durasi penelitian satu semester serta ketersediaan data saat ini. Setiap RM saling menyokong dalam satu alur analisis berurutan sehingga tidak memecah fokus menjadi beberapa topik skripsi yang terpisah.",
+      "followup_answer": "Jika terjadi kendala waktu atau keterbatasan data di lapangan, RM inti yang menjawab kontribusi utama (menghitung/menguji masalah sentral) tetap dipertahankan penuh, sedangkan RM perluasan atau simulasi sekunder dapat disederhanakan tanpa memutus benang merah."
     },
     {
       "id": "S12",
@@ -225,7 +247,9 @@
       "question_template": "Bagaimana struktur sistematika penulisan yang direncanakan dari Bab I sampai Bab V?",
       "probe_goal": "Mengecek kepatuhan arketipe PER-9/PKN/2020 (Kuantitatif/Kualitatif/Simulasi/Desain).",
       "answer_framework": "Jelaskan peran tiap bab dalam 1 kalimat ringkas sesuai arketipe yang dipilih.",
-      "followup_trap": "Mengapa memilih struktur Bab III-IV tersebut dibanding format arketipe lain?"
+      "followup_trap": "Mengapa memilih struktur Bab III-IV tersebut dibanding format arketipe lain?",
+      "model_answer": "Sistematika mengikuti ketentuan resmi PER-9/PKN/2020: Bab I memaparkan urgensi, RM, dan ruang lingkup; Bab II mengulas teori, regulasi, dan studi terdahulu; Bab III merinci metode, data, dan prosedur validasi; Bab IV menyajikan hasil olahan dan pembahasan kritis; serta Bab V merangkum simpulan, batasan, dan saran operasional.",
+      "followup_answer": "Struktur tersebut dipilih sesuai arketipe penelitian pada pedoman PKN STAN agar urutan pembuktian logis, mudah ditelusuri penguji, serta selaras dengan format keluaran yang diharapkan pada program studi."
     },
     {
       "id": "S13",
@@ -238,7 +262,9 @@
       "question_template": "Dari beberapa faktor yang bisa memengaruhi fenomena ini, mengapa hanya fokus pada faktor atau objek yang dipilih?",
       "probe_goal": "Menguji dasar seleksi fokus penelitian.",
       "answer_framework": "Rujuk ke teori utama, literatur terdahulu, dan ketersediaan indikator terukur di sektor publik.",
-      "followup_trap": "Apakah tidak ada faktor eksternal dominan yang luput sehingga kesimpulan nanti menyesatkan?"
+      "followup_trap": "Apakah tidak ada faktor eksternal dominan yang luput sehingga kesimpulan nanti menyesatkan?",
+      "model_answer": "Faktor atau objek yang dipilih merupakan komponen dengan kontribusi terbesar atau paling langsung terkait dengan kewenangan kebijakan dan pertanyaan penelitian (sering kali berbasis literatur utama dan bukti awal Bab I). Memilih fokus utama menjaga kedalaman analisis tanpa mengorbankan akurasi pengukuran.",
+      "followup_answer": "Faktor eksternal di luar fokus tidak diabaikan, melainkan ditampung melalui variabel kontrol (pada desain kausal), skenario sensitivitas (pada simulasi), atau batasan konteks (pada kualitatif) sehingga kesimpulan tetap objektif."
     },
     {
       "id": "S14",
@@ -252,7 +278,9 @@
       "question_template": "Apakah kalimat rumusan masalah sudah konsisten dengan jenis pertanyaan kuantitatif yang diuji?",
       "probe_goal": "Menyelaraskan bahasa RM dengan desain uji statistik.",
       "answer_framework": "Tunjukkan bahwa RM kausal menanyakan pengaruh/dampak/perbedaan yang terukur dengan hipotesis, sedangkan deskriptif fokus besaran/pola.",
-      "followup_trap": "Mengapa tidak sekalian merumuskan mekanisme perantara (mediasi) atau heterogenitas?"
+      "followup_trap": "Mengapa tidak sekalian merumuskan mekanisme perantara (mediasi) atau heterogenitas?",
+      "model_answer": "Rumusan masalah kuantitatif ditulis tegas sesuai jenis pengujian yang dilakukan (deskriptif, asosiatif, komparatif, atau kausal) lengkap dengan arah hubungan atau parameter yang diukur. Tidak ada kalimat ambigu yang membingungkan antara pengujian statistik dan sekadar uraian tren.",
+      "followup_answer": "Pengujian mediasi, moderasi, atau heterogenitas tidak dipaksakan masuk ke RM apabila teori, ketersediaan proksi, atau ukuran sampel belum memadai untuk menopangnya secara valid. Bila memungkinkan, analisis heterogenitas dapat ditambahkan sebagai uji tambahan di Bab IV."
     },
     {
       "id": "S15",
@@ -266,7 +294,9 @@
       "question_template": "Mengapa pertanyaan penelitian kualitatif ini layak diangkat sebagai studi kasus tunggal atau lokus tertentu?",
       "probe_goal": "Menguji alasan pemilihannya (intrinsic/instrumental/critical case).",
       "answer_framework": "Jelaskan kekhasan kasus (percontohan, nilai anggaran besar, temuan audit unik, atau tahap implementasi awal).",
-      "followup_trap": "Kalau hanya satu lokus, seberapa jauh pelajarannya relevan untuk unit lain?"
+      "followup_trap": "Kalau hanya satu lokus, seberapa jauh pelajarannya relevan untuk unit lain?",
+      "model_answer": "Studi kasus tunggal atau lokus tertentu dipilih karena keunikan fenomena, posisi strategis unit sebagai proyek percontohan, atau kedalaman akses data dan informan kunci yang memungkinkan penggalian mekanisme proses secara utuh yang tidak tertangkap oleh survei dangkal.",
+      "followup_answer": "Dalam penelitian kualitatif, kontribusi bukan berupa generalisasi statistik ke seluruh populasi, melainkan generalisasi analitis/transferabilitas. Pelajaran proses bisnis dan hambatan tata kelola dapat diadaptasi oleh unit lain yang memiliki karakteristik regulasi serupa."
     },
     {
       "id": "S16",
@@ -280,7 +310,9 @@
       "question_template": "Apakah masalah operasional atau kebijakan yang disimulasikan/dirancang benar-benar ada bukti awal di lapangan?",
       "probe_goal": "Mencegah perancangan solusi untuk masalah yang tidak nyata.",
       "answer_framework": "Rujuk ke temuan audit, laporan kinerja, regulasi, atau alur proses berjalan yang teridentifikasi di Bab I.",
-      "followup_trap": "Siapa pemilik proses bisnis yang mengonfirmasi bahwa celah tersebut memang hambatan utama?"
+      "followup_trap": "Siapa pemilik proses bisnis yang mengonfirmasi bahwa celah tersebut memang hambatan utama?",
+      "model_answer": "Bukti awal masalah ditunjukkan melalui data pra-penelitian, temuan pemeriksaan resmi, laporan kinerja tahunan, atau hasil pengamatan/diskusi pendahuluan yang terdokumentasi di Bab I. Hal ini membuktikan rancangan atau simulasi menjawab kendala riil, bukan masalah hipotetis.",
+      "followup_answer": "Konfirmasi kebutuhan dilakukan bersama pemilik proses bisnis atau merujuk langsung pada catatan evaluasi resmi instansi, sehingga spesifikasi keluaran selaras dengan kendala operasional yang paling mendesak."
     },
     {
       "id": "S17",
@@ -293,7 +325,9 @@
       "question_template": "Mengapa memilih grand theory ini sebagai pijakan utama penelitian?",
       "probe_goal": "Mengecek ketepatan lensa teori terhadap masalah sektor publik.",
       "answer_framework": "Jelaskan 1 kalimat inti teori, siapa penggagasnya, dan bagaimana asumsi teori itu langsung menjelaskan hubungan/fenomena di proposal.",
-      "followup_trap": "Apa keterbatasan atau kritik utama terhadap teori tersebut?"
+      "followup_trap": "Apa keterbatasan atau kritik utama terhadap teori tersebut?",
+      "model_answer": "Grand theory dipilih karena menjelaskan mekanisme dasar di balik hubungan antarvariabel atau perilaku aktor dalam topik ini (mis. teori keagenan, eksternalitas Pigouvian, signaling, institutional theory, atau teori kepatuhan). Keterkaitannya dengan setiap konstruk di Bab III dijelaskan runtut dalam kerangka pemikiran.",
+      "followup_answer": "Setiap teori memiliki asumsi ideal yang tidak selalu terpenuhi penuh di lapangan (mis. rasionalitas sempurna atau informasi simetris). Keterbatasan tersebut diakui di Bab II dan dilengkapi teori pendukung atau bukti empiris kontekstual Indonesia."
     },
     {
       "id": "S18",
@@ -306,7 +340,9 @@
       "question_template": "Apakah teori yang dipakai ini tidak terlalu jauh hubungannya dengan topik nyata di lapangan?",
       "probe_goal": "Mematahkan kebiasaan menempelkan teori populer yang sebenarnya tidak nyambung.",
       "answer_framework": "Petakan secara tegas elemen teori -> variabel/indikator nyata di objek penelitian. Jika memang agak jauh, catat untuk diganti teori yang lebih dekat.",
-      "followup_trap": "Mengapa tidak memakai teori implementasi kebijakan atau teori lain yang lebih spesifik?"
+      "followup_trap": "Mengapa tidak memakai teori implementasi kebijakan atau teori lain yang lebih spesifik?",
+      "model_answer": "Teori besar tetap berfungsi sebagai payung konseptual makro, namun agar tidak berjarak dengan fenomena praktis, proposal menjembatani teori tersebut ke literatur terapan atau teori menengah (middle-range theory) yang langsung menjelaskan perilaku instansi dan instrumen kebijakan yang diteliti.",
+      "followup_answer": "Jika ada teori implementasi atau kerangka kerja yang lebih operasional untuk melengkapi dimensi pembahasan, teori tersebut dapat disandingkan secara saling melengkapi pada tahap revisi pasca-Sempro tanpa mengganti fondasi utama proposal."
     },
     {
       "id": "S19",
@@ -319,7 +355,9 @@
       "question_template": "Jelaskan istilah kunci atau jargon asing di proposalmu dengan bahasa paling sederhana (1-2 kalimat awam)!",
       "probe_goal": "Menguji apakah mahasiswa paham konsep di luar hafalan definisi buku.",
       "answer_framework": "Gunakan analogi singkat sektor publik/kehidupan sehari-hari, lalu kaitkan ke peran konsep tersebut dalam penelitian.",
-      "followup_trap": "Kalau konsepnya begitu, bagaimana cara membedakannya dari istilah serupa yang sering tertukar?"
+      "followup_trap": "Kalau konsepnya begitu, bagaimana cara membedakannya dari istilah serupa yang sering tertukar?",
+      "model_answer": "Sampaikan analogi kehidupan sehari-hari dalam 1–2 kalimat bersih tanpa jargon akademik, baru kemudian tautkan singkat ke perannya di dalam penelitian. Kemampuan menyederhanakan istilah teknis adalah tanda penguasaan substansi yang sesungguhnya.",
+      "followup_answer": "Untuk membedakannya dari istilah serupa yang sering tertukar, sebutkan satu pembeda kunci (mis. ruang lingkup waktu, pihak yang menanggung beban, atau apakah nilainya kas vs akrual/ekonomi)."
     },
     {
       "id": "S20",
@@ -332,7 +370,9 @@
       "question_template": "Dasar hukum atau standar akuntansi mana yang paling menentukan dalam topik ini, dan apakah sudah memakai aturan terbaru?",
       "probe_goal": "Kekhasan kuat penguji PKN STAN: ketepatan regulasi UU/PP/PMK/SAP/PSAK.",
       "answer_framework": "Sebutkan nomor aturan, tahun, pasal inti yang relevan, dan apakah ada perubahan/pencabutan aturan terbaru.",
-      "followup_trap": "Jika ada aturan peralihan di tengah periode penelitian, bagaimana proposalmu memperlakukannya?"
+      "followup_trap": "Jika ada aturan peralihan di tengah periode penelitian, bagaimana proposalmu memperlakukannya?",
+      "model_answer": "Regulasi dan standar akuntansi utama disusun berdasarkan hierarki hukum (UU -> PP/Perpres -> PMK/Permen -> aturan teknis/PSAP) dengan mencantumkan status berlaku terbarunya sesuai periode pengamatan. Seluruh pasal kunci yang dijadikan dasar pengukuran disebutkan secara eksplisit.",
+      "followup_answer": "Apabila terdapat regulasi peralihan di tengah periode penelitian (seperti perubahan tarif atau standar pelaporan), proposal memperlakukannya secara eksplisit dengan memisahkan aturan sebelum dan sesudah tanggal berlaku efektif agar analisis tidak tercampur."
     },
     {
       "id": "S21",
@@ -345,7 +385,9 @@
       "question_template": "Dari seluruh penelitian terdahulu di Bab II, studi mana yang paling menjadi acuan utama dan apa perbedaannya dengan proposal ini?",
       "probe_goal": "Menguji penguasaan mendalam atas literatur inti.",
       "answer_framework": "Pilih 1-2 jurnal utama, sebutkan penulis-tahun, metode, sampel, temuan inti, lalu 1-2 pembeda konkret di proposal.",
-      "followup_trap": "Mengapa hasil studi terdahulu A dan B bisa berbeda, dan proposalmu condong ke penjelasan mana?"
+      "followup_trap": "Mengapa hasil studi terdahulu A dan B bisa berbeda, dan proposalmu condong ke penjelasan mana?",
+      "model_answer": "Sebutkan 1–2 penelitian acuan utama (benchmark paper) yang paling dekat secara teori atau metode, jelaskan apa temuan kuncinya, lalu nyatakan secara tegas kesamaan yang diadopsi serta perbedaan spesifik yang menjadi nilai tambah proposal ini.",
+      "followup_answer": "Perbedaan temuan antara studi A dan B umumnya dipicu perbedaan periode, konteks negara/instansi, definisi proksi variabel, atau metode estimasi. Proposal ini condong pada pendekatan yang paling relevan dengan karakteristik regulasi dan struktur data Indonesia."
     },
     {
       "id": "S22",
@@ -358,7 +400,9 @@
       "question_template": "Tunjukkan kalimat asli pada jurnal referensi yang mendasari klaim atau angka penting tersebut di proposalmu!",
       "probe_goal": "Uji verifikasi anti-salah-kutip dan anti-halusinasi referensi.",
       "answer_framework": "Buka file PDF asli di folder literatur, tunjukkan halaman dan kalimat persisnya, lalu jelaskan parafrasa di proposal.",
-      "followup_trap": "Apakah konteks sampel/negara di jurnal itu sebanding dengan konteks Indonesia di proposalmu?"
+      "followup_trap": "Apakah konteks sampel/negara di jurnal itu sebanding dengan konteks Indonesia di proposalmu?",
+      "model_answer": "Buka tab Bukti & Kamus (Citation Proof Vault) yang memuat nama berkas PDF lokal, nomor halaman persis, dan kutipan/parafrasa asli untuk klaim tersebut. Bacakan konteks singkatnya secara tenang dan pastikan pemahaman makna sesuai konteks penelitian aslinya.",
+      "followup_answer": "Apabila konteks sampel/negara di jurnal rujukan berbeda dengan Indonesia, akui perbedaan tersebut secara jujur dan jelaskan penyesuaian parameter atau batasan interpretasi yang dipakai saat mengadopsinya ke dalam proposal."
     },
     {
       "id": "S23",
@@ -371,7 +415,9 @@
       "question_template": "Bagaimana cara mengelola sitasi dan daftar pustaka? Apakah memakai Zotero atau Mendeley, dan sudah sesuai APA 7th?",
       "probe_goal": "Memastikan tata kelola sitasi bebas human error dan konsisten.",
       "answer_framework": "Sebutkan manajer referensi yang dipakai, sumber metadata DOI/PDF, dan verifikasi kesesuaian sitasi teks dengan daftar pustaka.",
-      "followup_trap": "Ada beberapa sitasi yang tampak memakai sumber sekunder ('dikutip dalam'); mengapa belum mengecek sumber primernya?"
+      "followup_trap": "Ada beberapa sitasi yang tampak memakai sumber sekunder ('dikutip dalam'); mengapa belum mengecek sumber primernya?",
+      "model_answer": "Seluruh referensi dikelola menggunakan manajer sitasi terstruktur (Zotero atau Mendeley) dengan gaya APA edisi 7 agar tautan antara kutipan dalam teks dan Daftar Pustaka selalu sinkron otomatis tanpa referensi fiktif atau terlewat.",
+      "followup_answer": "Kutipan sekunder ('dikutip dalam') sebisa mungkin dihindari dengan melacak dan mengunduh dokumen sumber primer aslinya sebelum naskah akhir. Untuk sumber lama yang memang tidak tersedia digital, alasan penggunaannya dicatat transparan."
     },
     {
       "id": "S24",
@@ -384,7 +430,9 @@
       "question_template": "Apakah di Bab II masih ada opini pribadi penulis yang seharusnya baru muncul di kerangka pemikiran atau pembahasan?",
       "probe_goal": "Menjaga pemisahan ketat antara tinjauan teori/jurnal (Bab II) dan analisis hasil (Bab IV).",
       "answer_framework": "Tegaskan bahwa subbab teori murni merujuk literatur/regulasi terverifikasi, sementara sintesis hubungan dibangun pada subbab Kerangka Pemikiran.",
-      "followup_trap": "Tunjukkan mana bagian yang merupakan kutipan literatur dan mana yang merupakan alur penalaran proposal."
+      "followup_trap": "Tunjukkan mana bagian yang merupakan kutipan literatur dan mana yang merupakan alur penalaran proposal.",
+      "model_answer": "Bab II pada prinsipnya murni menyajikan teori, regulasi, dan sintesis hasil penelitian terdahulu yang bersumber jelas. Penalaran penghubung dari penulis baru diletakkan secara terstruktur pada bagian Kerangka Pemikiran (dan interpretasi akhir pada Bab IV).",
+      "followup_answer": "Apabila penguji menemukan kalimat bernada opini tanpa sitasi di subbab tinjauan pustaka, tandai pada Tracker Revisi untuk diberi rujukan sumber primer atau dipindahkan ke subbab Kerangka Pemikiran."
     },
     {
       "id": "S25",
@@ -397,7 +445,9 @@
       "question_template": "Coba jelaskan alur Kerangka Pemikiran secara runut mulai dari fenomena/masalah hingga keluaran penelitian!",
       "probe_goal": "Menguji koherensi gambar diagram kerangka berpikir.",
       "answer_framework": "Telusuri panah dari kiri ke kanan / atas ke bawah: Masalah/Regulasi -> Teori -> Mekanisme/Variabel -> Analisis -> Output.",
-      "followup_trap": "Apakah setiap panah pada bagan tersebut sudah punya dukungan teori atau literatur?"
+      "followup_trap": "Apakah setiap panah pada bagan tersebut sudah punya dukungan teori atau literatur?",
+      "model_answer": "Jelaskan bagan Kerangka Pemikiran dari kiri ke kanan (atau atas ke bawah): dimulai dari masalah/fenomena dan regulasi -> mekanisme teori/persamaan -> variabel atau tahapan analisis -> hingga keluaran jawaban RM dan rekomendasi. Setiap panah melambangkan hubungan logis yang dapat dipertanggungjawabkan.",
+      "followup_answer": "Setiap panah hubungan wajib didukung minimal satu dasar teori, ketentuan peraturan, atau temuan empiris dari Bab II. Panah yang belum punya pijakan literatur akan ditinjau ulang atau dihapus agar bagan tidak sekadar hiasan."
     },
     {
       "id": "S26",
@@ -410,7 +460,9 @@
       "question_template": "Apa dasar penentuan arah hipotesis (positif/negatif/dua arah)? Mengapa tidak bersifat tidak berarah (two-tailed)?",
       "probe_goal": "Menguji kekuatan landasan teori dan konsistensi bukti terdahulu sebelum menguji data.",
       "answer_framework": "Rujuk langsung ke prediksi teori dan mayoritas hasil jurnal empiris terdahulu untuk setiap hipotesis.",
-      "followup_trap": "Bagaimana jika ternyata hasil penelitian terdahulu masih terbelah (mixed findings)?"
+      "followup_trap": "Bagaimana jika ternyata hasil penelitian terdahulu masih terbelah (mixed findings)?",
+      "model_answer": "Arah hipotesis ditentukan dari konsensus teori utama serta mayoritas temuan empiris relevan pada penelitian sebelumnya. Hipotesis satu arah dipakai hanya jika arah teoretisnya sangat konsisten; jika literatur masih terbelah kuat, pendekatan dua arah (two-tailed) jauh lebih objektif.",
+      "followup_answer": "Apabila penelitian terdahulu menunjukkan hasil campuran (mixed findings), hal itu justru menjadi alasan ilmiah mengapa pengujian kembali di konteks Indonesia penting dilakukan, sekaligus mendukung pemilihan hipotesis tidak berarah yang netral."
     },
     {
       "id": "S27",
@@ -423,7 +475,9 @@
       "question_template": "Apakah jumlah hipotesis sudah cocok dengan jumlah rumusan masalah yang bersifat pengujian hubungan?",
       "probe_goal": "Mengecek konsistensi RM vs Hipotesis.",
       "answer_framework": "Tunjukkan pemetaan tegas: RM deskriptif tidak dipaksa punya hipotesis kausal, sementara RM pengujian hubungan punya hipotesis terukur.",
-      "followup_trap": "Apakah ada hipotesis tambahan yang tidak diminta di rumusan masalah?"
+      "followup_trap": "Apakah ada hipotesis tambahan yang tidak diminta di rumusan masalah?",
+      "model_answer": "Jumlah hipotesis selaras langsung dengan jumlah rumusan masalah yang menguji asosiasi, perbedaan, atau pengaruh antarvariabel. Rumusan masalah yang murni deskriptif tidak perlu dipaksakan memiliki hipotesis statistik.",
+      "followup_answer": "Apabila ditemukan hipotesis tambahan yang tidak diminta di RM, penyelarasan dilakukan dengan menyederhanakan hipotesis menjadi tepat satu-ke-satu atau melengkapi RM agar tidak ada pengujian tanpa pertanyaan induk."
     },
     {
       "id": "S28",
@@ -436,7 +490,9 @@
       "question_template": "Mengapa memilih kerangka konseptual atau dimensi evaluasi ini untuk memandu wawancara dan analisis kualitatif?",
       "probe_goal": "Mencegah pertanyaan wawancara yang sporadis tanpa landasan teori.",
       "answer_framework": "Kaitkan setiap indikator/dimensi kerangka dengan daftar tema wawancara dan kriteria interpretasi.",
-      "followup_trap": "Apakah kerangka ini tidak justru membatasi keterbukaan terhadap temuan baru dari lapangan (emergent themes)?"
+      "followup_trap": "Apakah kerangka ini tidak justru membatasi keterbukaan terhadap temuan baru dari lapangan (emergent themes)?",
+      "model_answer": "Kerangka konseptual dipakai sebagai panduan awal (sensitizing concept) agar wawancara dan analisis dokumen terfokus pada dimensi penting kebijakan tanpa melebar. Namun kerangka tetap bersifat lentur sebagai alat bantu pengorganisasian data.",
+      "followup_answer": "Dalam penelitian kualitatif, temuan baru di luar dimensi awal (emergent themes) tetap wajib dicatat, diberi kode tersendiri, dan dibahas di Bab IV agar suara lapangan tidak dipaksa masuk ke kotak teori sempit."
     },
     {
       "id": "S29",
@@ -449,7 +505,9 @@
       "question_template": "Dari mana parameter, asumsi elastisitas, atau tolok ukur (benchmark) yang dipakai dalam skenario simulasi?",
       "probe_goal": "Memastikan asumsi simulasi tidak dibuat asal-asalan (arbitrary).",
       "answer_framework": "Sebutkan sumber terverifikasi tiap parameter (regulasi, laporan resmi, atau jurnal empiris) dan rencana uji sensitivitasnya.",
-      "followup_trap": "Seberapa besar hasil simulasi berubah jika salah satu asumsi kunci meleset 10-20%?"
+      "followup_trap": "Seberapa besar hasil simulasi berubah jika salah satu asumsi kunci meleset 10-20%?",
+      "model_answer": "Seluruh parameter, elastisitas, faktor konversi, dan tolok ukur diambil dari dokumen resmi instansi (BPS, BI, DJP, PLN, ESDM) atau literatur bereputasi yang dicantumkan lengkap dalam tabel parameter Bab III beserta rentang nilai minimum–maksimumnya.",
+      "followup_answer": "Untuk mengantisipasi ketidakpastian asumsi, model dilengkapi analisis sensitivitas satu arah dan skenario terpadu (optimis, dasar, pesimis). Dengan demikian pembaca langsung melihat apakah kesimpulan utama tetap kokoh ketika asumsi kunci meleset 10%–20%."
     },
     {
       "id": "S30",
@@ -462,7 +520,9 @@
       "question_template": "Mengapa memilih framework evaluasi atau perancangan sistem ini (mis. PIECES/TAM/COSO/COBIT/SDLC) dibanding framework lain?",
       "probe_goal": "Menguji kecocokan standar evaluasi sistem/pengendalian.",
       "answer_framework": "Bandingkan kecocokan cakupan framework dengan karakter masalah organisasi (kontrol internal, adopsi pengguna, atau kinerja proses).",
-      "followup_trap": "Bagaimana cara menerjemahkan dimensi framework tersebut menjadi kriteria lulus/berhasil yang terukur?"
+      "followup_trap": "Bagaimana cara menerjemahkan dimensi framework tersebut menjadi kriteria lulus/berhasil yang terukur?",
+      "model_answer": "Pemilihan framework (mis. PIECES, TAM, UTAUT, COSO, COBIT, atau SDLC) disesuaikan dengan sasaran utama objek: apakah menilai penerimaan pengguna, kualitas proses bisnis, pengendalian internal, atau arsitektur tata kelola TI. Dimensinya langsung cocok dengan keluhan awal di Bab I.",
+      "followup_answer": "Setiap dimensi framework diterjemahkan ke indikator operasional, pertanyaan evaluasi, dan ambang lulus/kriteria keberhasilan yang terukur sebelum pengujian dilakukan sehingga penilaian tidak berhenti pada opini subjektif."
     },
     {
       "id": "S31",
@@ -475,7 +535,9 @@
       "question_template": "Mengapa proporsi jurnal bereputasi atau literatur terbaru (5-10 tahun terakhir) di Bab II masih terbatas?",
       "probe_goal": "Mendorong pembaruan state-of-the-art sebelum masuk penelitian penuh.",
       "answer_framework": "Tunjukkan mana referensi klasik (grand theory) yang memang abadi dan mana studi empiris terbaru; catat celah literatur yang siap dilengkapi.",
-      "followup_trap": "Jika ada jurnal Q1/Sinta 1-2 terbaru yang bertentangan dengan hipotesismu, bagaimana posisimu?"
+      "followup_trap": "Jika ada jurnal Q1/Sinta 1-2 terbaru yang bertentangan dengan hipotesismu, bagaimana posisimu?",
+      "model_answer": "Proporsi jurnal bereputasi terbaru (5–10 tahun terakhir) dijaga tinggi terutama untuk bagian literatur empiris agar metode dan temuan pembanding selalu relevan dengan kondisi ekonomi terkini, sementara rujukan klasik tetap dipertahankan khusus untuk teori dasar (grand theory).",
+      "followup_answer": "Apabila terdapat jurnal terbaru Q1/Sinta 1–2 yang bertentangan dengan ekspektasi awal, penelitian wajib menyertakannya secara seimbang untuk memperkaya diskusi perbedaan konteks, metode, atau periode antara penelitian tersebut dan objek Indonesia."
     },
     {
       "id": "S32",
@@ -488,7 +550,9 @@
       "question_template": "Bagaimana definisi operasional membedakan konsep teoritis yang abstrak dengan ukuran nyata yang akan dipakai di penelitian?",
       "probe_goal": "Jembatan wajib antara Bab II dan Bab III.",
       "answer_framework": "Tunjukkan satu contoh jelas: konsep di Bab II -> definisi operasional -> proksi/indikator di Bab III.",
-      "followup_trap": "Apakah ada bagian konsep penting yang hilang saat diturunkan menjadi indikator tersebut?"
+      "followup_trap": "Apakah ada bagian konsep penting yang hilang saat diturunkan menjadi indikator tersebut?",
+      "model_answer": "Definisi operasional menjabarkan langkah persis bagaimana konsep abstrak (mis. efisiensi, akuntabilitas, kinerja, kepatuhan) diterjemahkan menjadi indikator kuantitatif/kriteria kualitatif yang dapat dihitung atau diamati pada data nyata lengkap dengan rumus dan satuan ukurnya.",
+      "followup_answer": "Setiap konsep yang diturunkan ke indikator pasti memiliki keterbatasan cakupan (construct coverage). Bagian konsep yang tidak tertangkap proksi dijelaskan jujur sebagai keterbatasan pengukuran sekaligus rujukan pengembangan proksi alternatif."
     },
     {
       "id": "S33",
@@ -501,7 +565,9 @@
       "question_template": "Jelaskan alur teknik analisis data dari awal sampai akhir secara runut, mulai dari data mentah hingga menjawab setiap RM!",
       "probe_goal": "Menguji kesiapan eksekusi teknis Bab III.",
       "answer_framework": "Gambarkan 4-5 tahap berurutan (pengumpulan -> pembersihan/validasi -> analisis inti -> uji ketahanan/triangulasi -> interpretasi).",
-      "followup_trap": "Pada tahap mana risiko kegagalan teknis paling besar dan bagaimana antisipasinya?"
+      "followup_trap": "Pada tahap mana risiko kegagalan teknis paling besar dan bagaimana antisipasinya?",
+      "model_answer": "Uraikan alur analisis secara kronologis dari input -> pra-pemrosesan/pembersihan -> pengujian utama sesuai RM -> validasi/sensitivitas -> hingga penarikan simpulan. Menyebutkan input dan output tiap tahap menunjukkan kesiapan eksekusi teknis.",
+      "followup_answer": "Titik risiko teknis terbesar biasanya berada pada tahap penggabungan data antar-sumber, validasi asumsi, atau ketepatan perizinan data. Mitigasi konkret (table crosswalk, uji rekonsiliasi, serta jalur alternatif data) sudah dirancang sejak Bab III."
     },
     {
       "id": "S34",
@@ -514,7 +580,9 @@
       "question_template": "Mengapa memilih model ini (mis. OLS/Fixed Effects/Random Effects) dan bukan metode alternatif seperti DiD, PSM, IV, atau GMM?",
       "probe_goal": "Pertanyaan paling klasik dosen metodologis keras terkait kausalitas & endogenitas.",
       "answer_framework": "Jelaskan struktur data (cross-section/panel/time-series), ketersediaan grup kontrol/instrumen, serta kelebihan-kekurangan metode yang dipilih.",
-      "followup_trap": "Jika modelmu tidak sepenuhnya mengatasi endogenitas, apakah bahasamu tetap menyebut 'pengaruh kausal' atau perlu diturunkan menjadi 'asosiasi'?"
+      "followup_trap": "Jika modelmu tidak sepenuhnya mengatasi endogenitas, apakah bahasamu tetap menyebut 'pengaruh kausal' atau perlu diturunkan menjadi 'asosiasi'?",
+      "model_answer": "Metode utama dipilih karena paling sesuai dengan struktur data (cross-section, panel, time series, atau agregat), jumlah observasi, dan asumsi yang realistis terpenuhi. Perbandingan jujur dengan metode alternatif (DiD, PSM, IV, GMM) menunjukkan mahasiswa memahami trade-off antara kekuatan identifikasi dan kebutuhan data.",
+      "followup_answer": "Apabila desain belum sepenuhnya memutus endogenitas atau seleksi tidak teramati, bahasa simpulan wajib diturunkan secara disiplin dari 'hubungan kausal' menjadi 'asosiasi/keterkaitan' atau 'indikasi empiris' agar klaim tetap jujur secara ilmiah."
     },
     {
       "id": "S35",
@@ -527,7 +595,9 @@
       "question_template": "Potensi endogenitas apa saja (omitted variable bias, reverse causality, measurement error) yang mengancam modelmu?",
       "probe_goal": "Menguji kedewasaan identifikasi ekonometrika.",
       "answer_framework": "Identifikasi sumber bias paling realistis pada topikmu dan jelaskan langkah mitigasi (variabel kontrol, FE, lag, atau robustness check).",
-      "followup_trap": "Adakah variabel kontrol penting yang tidak dimasukkan karena ketiadaan data? Bagaimana dampaknya pada koefisien?"
+      "followup_trap": "Adakah variabel kontrol penting yang tidak dimasukkan karena ketiadaan data? Bagaimana dampaknya pada koefisien?",
+      "model_answer": "Sebutkan tiga sumber utama endogenitas yang mungkin muncul: variabel terlewat (omitted variable bias), kausalitas terbalik (reverse causality), dan kesalahan pengukuran (measurement error), lalu hubungkan mana yang paling relevan dengan data penelitian ini.",
+      "followup_answer": "Variabel kontrol penting yang tidak tersedia datanya diakui secara terbuka sebagai batasan identifikasi di Bab III dan Bab V. Bila relevan, arah bias yang mungkin timbul dijelaskan secara teoretis serta dikendalikan lewat fixed effects atau uji ketahanan."
     },
     {
       "id": "S36",
@@ -540,7 +610,9 @@
       "question_template": "Apakah tepat memberi nilai 0 untuk variabel kebijakan pada tahun sebelum kebijakan tersebut resmi berlaku?",
       "probe_goal": "Mendeteksi kesalahan konseptual pemodelan dummy/treatment dan missing vs zero.",
       "answer_framework": "Bedakan tegas antara nilai 0 karena kebijakan memang belum aktif (interaksi post/treatment) versus data yang sebenarnya tidak tersedia (missing).",
-      "followup_trap": "Bagaimana jika ada masa transisi atau adopsi bertahap antar-entitas/wilayah (staggered adoption)?"
+      "followup_trap": "Bagaimana jika ada masa transisi atau adopsi bertahap antar-entitas/wilayah (staggered adoption)?",
+      "model_answer": "Pemberian nilai 0 sebelum tanggal berlaku efektif kebijakan tepat selama tidak terdapat efek antisipasi kuat atau penerapan bertahap yang berbeda antar-entitas. Pastikan tanggal cutoff mengikuti tanggal efektif regulasi (bukan sekadar tanggal terbitnya aturan).",
+      "followup_answer": "Apabila terjadi adopsi bertahap (staggered adoption) atau masa transisi kebijakan, model klasik dua periode dapat bias sehingga perlu mempertimbangkan pemisahan periode transisi, estimator staggered DiD modern, atau catatan keterbatasan yang jujur."
     },
     {
       "id": "S37",
@@ -553,7 +625,9 @@
       "question_template": "Bagaimana justifikasi pemilihan setiap proksi variabel independen dan dependen? Apakah ada referensi jurnal yang memakai proksi persis sama?",
       "probe_goal": "Menguji apakah proksi benar-benar mewakili konstruk.",
       "answer_framework": "Tunjukkan tabel operasionalisasi variabel beserta rujukan jurnalnya; akui bila memakai proksi sekunder.",
-      "followup_trap": "Adakah alternatif proksi lain yang akan dipakai sebagai uji ketahanan (robustness check)?"
+      "followup_trap": "Adakah alternatif proksi lain yang akan dipakai sebagai uji ketahanan (robustness check)?",
+      "model_answer": "Setiap proksi dipilih mengacu langsung pada jurnal rujukan utama di Bab II agar validitas konstruknya teruji secara akademik, sekaligus tersedia secara konsisten pada data resmi seluruh unit pengamatan.",
+      "followup_answer": "Sebagai uji ketahanan (robustness check), disiapkan proksi alternatif (mis. rasio ukuran berbeda atau indikator deflasi) untuk memastikan temuan utama tidak bergantung semata pada satu cara pengukuran tertentu."
     },
     {
       "id": "S38",
@@ -568,7 +642,9 @@
       "question_template": "Apakah penggunaan data anggaran/pagu (bukan realisasi) atau data rata-rata tidak menyebabkan bias estimasi?",
       "probe_goal": "Menguji ketelitian atas kualitas dan sifat data publik Indonesia.",
       "answer_framework": "Jelaskan alasan menggunakan jenis data tersebut (mis. keterbatasan publikasi audited) dan potensi arah biasnya secara jujur.",
-      "followup_trap": "Apakah memungkinkan memvalidasi sebagian sampel memakai data realisasi audited?"
+      "followup_trap": "Apakah memungkinkan memvalidasi sebagian sampel memakai data realisasi audited?",
+      "model_answer": "Data pagu/anggaran mencerminkan rencana kebijakan, bukan pelaksanaan riil. Oleh sebab itu, penelitian sedapat mungkin memprioritaskan data realisasi audited (LKPP/LKPD/LK K/L) agar tidak timbul bias akibat perbedaan serapan atau perubahan anggaran di tengah tahun.",
+      "followup_answer": "Jika untuk sebagian tahun/indikator hanya tersedia angka sementara atau rencana, status datanya ditandai tegas dan dibandingkan terhadap realisasi audited pada periode sebelumnya untuk mengukur besaran deviasinya."
     },
     {
       "id": "S39",
@@ -582,7 +658,9 @@
       "question_template": "Apa saja uji diagnostik / uji asumsi klasik / uji pemilihan model (Chow, Hausman, LM, VIF, autokorelasi, heteroskedastisitas) yang akan dijalankan?",
       "probe_goal": "Memastikan prosedur statistik standar tidak terlewat.",
       "answer_framework": "Sebutkan urutan uji sesuai jenis data (panel vs cross-section vs time-series) dan tindakan perbaikan bila asumsi dilanggar (mis. clustered/robust SE).",
-      "followup_trap": "Kalau uji Hausman dan teori berbeda rekomendasi antara FEM dan REM, mana yang akan diikuti dan mengapa?"
+      "followup_trap": "Kalau uji Hausman dan teori berbeda rekomendasi antara FEM dan REM, mana yang akan diikuti dan mengapa?",
+      "model_answer": "Rangkaian uji pemilihan model (Chow, Hausman, Lagrange Multiplier) dan uji diagnostik (multikolinearitas/VIF, heteroskedastisitas, autokorelasi) dijalankan berurutan sesuai panduan buku ekonometrika standar, lengkap dengan perlakuan koreksi (mis. clustered robust standard error) bila asumsi dilanggar.",
+      "followup_answer": "Jika uji Hausman berbeda rekomendasi dengan logika teori/struktur sampel, keputusan dijelaskan secara substantif dengan melaporkan perbandingan estimasi FEM dan REM pada tabel robustness agar pembaca dapat menilai kestabilan koefisien."
     },
     {
       "id": "S40",
@@ -596,7 +674,9 @@
       "question_template": "Berapa jumlah populasi, kriteria pemilihan sampel (purposive sampling), dan berapa jumlah observasi akhir? Apakah cukup kuat secara statistik?",
       "probe_goal": "Mengecek risiko small sample atau survivorship bias.",
       "answer_framework": "Tunjukkan corong seleksi sampel (N awal -> kriteria eksklusi -> N estimasi) dan alasan objektif tiap kriteria.",
-      "followup_trap": "Apakah mengecualikan entitas tertentu tidak menimbulkan bias seleksi?"
+      "followup_trap": "Apakah mengecualikan entitas tertentu tidak menimbulkan bias seleksi?",
+      "model_answer": "Populasi target, kriteria purposive sampling (inklusi dan eksklusi), serta perkiraan jumlah observasi akhir dijelaskan rinci dalam tabel seleksi sampel. Setiap kriteria memiliki alasan substantif agar sampel tetap representatif terhadap tujuan penelitian.",
+      "followup_answer": "Pengecualian entitas tertentu (mis. unit ekstrem atau data tidak lengkap) selalu disertai dokumentasi jumlah dan persentase yang hilang serta pengujian perbandingan karakter agar tidak memicu bias seleksi tersembunyi."
     },
     {
       "id": "S41",
@@ -609,7 +689,9 @@
       "question_template": "Untuk instrumen kuesioner, bagaimana meminimalkan bias responden (subjektivitas, common method bias) dan menguji validitas/reliabilitas?",
       "probe_goal": "Menguji kualitas pengukuran primer pada riset survei/SEM.",
       "answer_framework": "Jelaskan adaptasi item dari jurnal tervalidasi, uji pilot, validitas konstruk/AVE/CR, dan teknik anonimitas responden.",
-      "followup_trap": "Kalau ada butir pertanyaan dengan sebaran jawaban sangat jauh, bagaimana membuktikan butir itu tidak lemah secara substansi?"
+      "followup_trap": "Kalau ada butir pertanyaan dengan sebaran jawaban sangat jauh, bagaimana membuktikan butir itu tidak lemah secara substansi?",
+      "model_answer": "Bias responden dan common method bias ditekan melalui penggunaan butir kuesioner yang diadopsi dari instrumen tervalidasi, jaminan anonimitas, urutan pertanyaan yang netral, serta uji validitas konvergen/diskriminan dan reliabilitas (Cronbach's Alpha / CR / AVE).",
+      "followup_answer": "Butir dengan variansi ekstrem atau loading rendah tidak langsung dihapus sembarangan, melainkan ditinjau substansi redaksinya dulu (uji keterbacaan/pilot test) agar tidak membuang aspek penting konstruk yang hendak diukur."
     },
     {
       "id": "S42",
@@ -622,7 +704,9 @@
       "question_template": "Mengapa memilih CB-SEM / PLS-SEM / regresi biasa untuk mengolah data kuesioner ini, bukan alternatifnya?",
       "probe_goal": "Menguji kesesuaian alat analisis dengan tujuan konfirmatori vs eksploratori dan ukuran sampel.",
       "answer_framework": "Tautkan alasan dengan kompleksitas model (mediasi/moderasi), distribusi data, ukuran sampel, dan tujuan prediksi vs pengujian teori.",
-      "followup_trap": "Apakah seluruh asumsi distribusi dan kelayakan ukuran sampel minimum sudah terverifikasi?"
+      "followup_trap": "Apakah seluruh asumsi distribusi dan kelayakan ukuran sampel minimum sudah terverifikasi?",
+      "model_answer": "Pemilihan CB-SEM, PLS-SEM, atau regresi biasa mengikuti tujuan (konfirmasi teori kovarians vs prediksi model kompleks dengan indikator formatif) serta ukuran sampel dan distribusi normalitas data yang realistis di lapangan.",
+      "followup_answer": "Seluruh syarat teknis seperti jumlah sampel minimum (rule of thumb / power analysis), kecukupan indikator per konstruk, serta indikator goodness-of-fit diverifikasi sebelum penarikan kesimpulan struktural."
     },
     {
       "id": "S43",
@@ -635,7 +719,9 @@
       "question_template": "Mengapa pendekatan kualitatif (studi kasus/fenomenologi/implementasi kebijakan) lebih tepat dibanding kuantitatif untuk menjawab RM?",
       "probe_goal": "Memastikan pemilihan kualitatif bukan karena menghindar dari statistik.",
       "answer_framework": "Tekankan bahwa pertanyaan 'mengapa/bagaimana proses' membutuhkan pendalaman konteks, narasi aktor, dan dokumen yang tidak tertangkap angka agregat.",
-      "followup_trap": "Mengapa tidak mengombinasikannya dengan data kuantitatif pendukung (mixed methods)?"
+      "followup_trap": "Mengapa tidak mengombinasikannya dengan data kuantitatif pendukung (mixed methods)?",
+      "model_answer": "Pendekatan kualitatif dipilih karena rumusan masalah berfokus pada 'bagaimana' dan 'mengapa' proses implementasi, kendala aktor, serta dinamika kontekstual yang tidak bisa dirangkum oleh angka rata-rata atau korelasi semata.",
+      "followup_answer": "Mixed methods memang memperkaya perspektif, namun dalam batas waktu satu semester penelitian kualitatif mendalam dengan triangulasi sumber dokumen dan wawancara sering kali jauh lebih kokoh daripada menggabungkan dua metode secara dangkal."
     },
     {
       "id": "S44",
@@ -648,7 +734,9 @@
       "question_template": "Siapa saja informan kunci yang dipilih, apa kriteria pemilihannya, dan berapa jumlah informannya? Bagaimana jika instansi menolak diwawancarai?",
       "probe_goal": "Menguji kedalaman narasumber sekaligus mitigasi akses lapangan.",
       "answer_framework": "Tampilkan matriks informan (triangulasi sumber: regulator, pelaksana, dan objek/pihak terdampak) + rencana kontingensi Path B.",
-      "followup_trap": "Bagaimana memastikan informan tidak hanya memberikan jawaban normatif sesuai SOP resmi?"
+      "followup_trap": "Bagaimana memastikan informan tidak hanya memberikan jawaban normatif sesuai SOP resmi?",
+      "model_answer": "Informan kunci dipilih secara purposive berdasarkan peran langsung, masa kerja, dan keterlibatan operasional dalam proses yang diteliti (mulai dari pengambil kebijakan, pelaksana teknis, hingga pihak terdampak). Bila instansi utama menolak, disiapkan alternatif unit setara atau penguatan analisis dokumen resmi.",
+      "followup_answer": "Untuk mencegah jawaban normatif ala SOP, pewawancara menyiapkan pertanyaan menggali berbasis kasus nyata (probing), menjaga kerahasiaan identitas informan, serta mengonfirmasi pernyataan wawancara terhadap data dokumen/laporan kinerja riil."
     },
     {
       "id": "S45",
@@ -661,7 +749,9 @@
       "question_template": "Bagaimana menjaga objektivitas, kredibilitas, dan keabsahan data kualitatif (triangulasi, member check, audit trail)?",
       "probe_goal": "Menangkis kritik bahwa riset kualitatif terlalu subjektif.",
       "answer_framework": "Sebutkan triangulasi sumber (wawancara vs dokumen/regulasi vs data sekunder), rekaman/transkrip, dan kode tematik sistematis.",
-      "followup_trap": "Jika pernyataan informan A bertentangan dengan dokumen resmi, mana yang dijadikan kesimpulan dan bagaimana melaporkannya?"
+      "followup_trap": "Jika pernyataan informan A bertentangan dengan dokumen resmi, mana yang dijadikan kesimpulan dan bagaimana melaporkannya?",
+      "model_answer": "Kredibilitas dijaga melalui triangulasi sumber dan teknik (membandingkan hasil wawancara lintas aktor dengan regulasi dan laporan resmi), member check ringkasan transkrip kepada informan, serta dokumentasi audit trail lengkap dari catatan lapangan hingga tema temuan.",
+      "followup_answer": "Jika keterangan informan bertentangan dengan dokumen resmi, keduanya tidak ditutupi melainkan dilaporkan secara objektif beserta kemungkinan penyebab kesenjangannya (mis. praktik informal lapangan, keterlambatan pemutakhiran SOP, atau perbedaan tafsir)."
     },
     {
       "id": "S46",
@@ -674,7 +764,9 @@
       "question_template": "Bagaimana teknis analisis data kualitatifnya (mis. transkripsi -> coding manual/NVivo -> reduksi -> kategorisasi -> penarikan kesimpulan)?",
       "probe_goal": "Menghindari penjelasan kabur 'dianalisis secara deskriptif'.",
       "answer_framework": "Jabarkan tahap konkret dari rekaman wawancara menjadi tema/temuan yang menjawab setiap RM, termasuk contoh kode awal.",
-      "followup_trap": "Kapan wawancara dianggap mencapai titik jenuh data (data saturation)?"
+      "followup_trap": "Kapan wawancara dianggap mencapai titik jenuh data (data saturation)?",
+      "model_answer": "Tahapan analisis mengikuti siklus sistematis: transkripsi verbatim -> reduksi dan open coding (manual atau NVivo) -> pengelompokan kategori/tema (axial coding) -> penyusunan matriks temuan lintas informan -> verifikasi dan penarikan kesimpulan.",
+      "followup_answer": "Kejenuhan data (data saturation) tercapai ketika wawancara tambahan sudah mengulangi pola informasi dan kendala yang sama tanpa memunculkan tema substansial baru, yang tetap dicatat transparan di Bab IV."
     },
     {
       "id": "S47",
@@ -687,7 +779,9 @@
       "question_template": "Bagaimana cara mengintegrasikan hasil kuantitatif dan kualitatif dalam desain mixed methods agar tidak berjalan terpisah?",
       "probe_goal": "Memastikan bukan sekadar dua penelitian mini yang ditempel.",
       "answer_framework": "Jelaskan titik integrasi (joint display, pemilihan informan dari hasil kuantitatif ekstrem, atau konfirmasi narasi terhadap tren angka).",
-      "followup_trap": "Jika temuan kuantitatif dan kualitatif saling bertentangan, bagaimana cara menjelaskannya?"
+      "followup_trap": "Jika temuan kuantitatif dan kualitatif saling bertentangan, bagaimana cara menjelaskannya?",
+      "model_answer": "Integrasi mixed methods dilakukan secara eksplisit melalui desain sambungan (connecting/joint display table): temuan kuantitatif digunakan untuk menentukan pola umum dan memilih informan kunci (explanatory), lalu temuan kualitatif menjelaskan mekanisme di balik angka tersebut.",
+      "followup_answer": "Apabila temuan kuantitatif dan kualitatif saling bertentangan (divergent findings), keduanya dilaporkan berdampingan secara jujur sebagai temuan menarik yang memicu evaluasi asumsi pengukuran atau dinamika implementasi yang tersembunyi."
     },
     {
       "id": "S48",
@@ -700,7 +794,9 @@
       "question_template": "Bagaimana validitas logika skenario baseline dan counterfactual dalam simulasi ini? Apa risikonya jika tidak ada respons perilaku (behavioral response)?",
       "probe_goal": "Menguji ketajaman pemodelan kebijakan/fiskal (static vs dynamic scoring).",
       "answer_framework": "Nyatakan tegas apakah simulasi bersifat statis atau dinamis, jelaskan alasan teknisnya, dan sajikan rentang skenario konservatif-moderat-optimis.",
-      "followup_trap": "Angka apa yang menjadi tolok ukur keberhasilan simulasi dibanding status quo?"
+      "followup_trap": "Angka apa yang menjadi tolok ukur keberhasilan simulasi dibanding status quo?",
+      "model_answer": "Baseline menggambarkan kondisi aktual tanpa intervensi kebijakan (status quo), sedangkan skenario alternatif/counterfactual mengubah parameter kebijakan secara terisolasi. Bila respons perilaku konsumen/pasar tidak dimodelkan penuh, hasil disajikan tegas sebagai efek statis (first-round effect) yang dilengkapi uji sensitivitas parameter perilaku.",
+      "followup_answer": "Tolok ukur keberhasilan simulasi mengacu pada indikator terstandar seperti selisih penerimaan/belanja, biaya per unit hasil (CEA), rasio manfaat-biaya, atau titik impas (break-even) dibanding baseline."
     },
     {
       "id": "S49",
@@ -713,7 +809,9 @@
       "question_template": "Dari mana asal rumus/persamaan perhitungan di simulasi, dan apakah sudah mengikuti metodologi instansi resmi (mis. Kemenkeu/OECD/literatur)?",
       "probe_goal": "Menjaga kredibilitas rumus perhitungan biaya/manfaat/revenue forgone.",
       "answer_framework": "Petakan tiap komponen rumus ke dokumen referensi resminya dan cantumkan catatan definisi satuan.",
-      "followup_trap": "Adakah komponen biaya eksternal atau biaya administrasi yang belum tercakup dalam persamaan?"
+      "followup_trap": "Adakah komponen biaya eksternal atau biaya administrasi yang belum tercakup dalam persamaan?",
+      "model_answer": "Seluruh persamaan diturunkan langsung dari panduan lembaga otoritatif (seperti IMF, OECD, Kemenkeu, Bank Dunia) atau artikel jurnal utama yang dikutip nomor persamaannya secara jelas di Bab III sehingga logika aljabar dapat diperiksa langkah demi langkah.",
+      "followup_answer": "Komponen biaya tidak langsung atau biaya administrasi yang belum tersedia datanya disebutkan jujur pada bagian asumsi dan keterbatasan sehingga pembaca memahami apakah angka simulasi bersifat batas bawah atau batas atas."
     },
     {
       "id": "S50",
@@ -726,7 +824,9 @@
       "question_template": "Bagaimana metodologi pengujian prototipe atau rancangan sistem agar tidak berhenti di gambar mockup saja?",
       "probe_goal": "Mencegah desain sistem yang tidak pernah divalidasi pengguna.",
       "answer_framework": "Sebutkan skenario pengujian (UAT, black-box testing, evaluasi ahli, atau rubrik PIECES/SUS) dan kriteria keberhasilan terukur.",
-      "followup_trap": "Siapa penguji yang independen dan bagaimana bukti hasil pengujian akan didokumentasikan?"
+      "followup_trap": "Siapa penguji yang independen dan bagaimana bukti hasil pengujian akan didokumentasikan?",
+      "model_answer": "Pengujian prototipe dirancang konkret menggunakan skenario uji terukur (mis. black-box testing fungsional, User Acceptance Testing dengan skala terstandar seperti SUS/PIECES, atau perbandingan waktu proses sebelum vs sesudah) agar rancangan terbukti layak pakai, bukan sekadar mockup statis.",
+      "followup_answer": "Penguji independen berasal dari pengguna aktual atau perwakilan pemilik proses bisnis (di luar penulis), dengan dokumentasi skenario uji, skor hasil, dan catatan umpan balik lengkap sebagai lampiran Bab IV."
     },
     {
       "id": "S51",
@@ -739,7 +839,9 @@
       "question_template": "Bagaimana keamanan, privasi, dan keterkaitan rancangan sistem/dashboard baru dengan proses bisnis serta regulasi eksisting?",
       "probe_goal": "Memastikan desain relevan dengan lingkungan sektor publik.",
       "answer_framework": "Tunjukkan pemetaan alur as-is vs to-be, hak akses pengguna, dan kepatuhan aturan kerahasiaan data.",
-      "followup_trap": "Apakah instansi benar-benar memiliki sumber daya dan kesiapan SDM untuk mengadopsi rancangan ini?"
+      "followup_trap": "Apakah instansi benar-benar memiliki sumber daya dan kesiapan SDM untuk mengadopsi rancangan ini?",
+      "model_answer": "Rancangan sistem/dashboard memperhitungkan prinsip keamanan akses berbasis peran (RBAC), kerahasiaan data pribadi/pajak sesuai ketentuan hukum, serta keselarasan dengan alur kerja dan regulasi eksisting (bukan membuat pulau sistem yang bertentangan).",
+      "followup_answer": "Kesiapan SDM dan infrastruktur dinilai jujur dalam analisis kelayakan singkat atau rekomendasi tahap adopsi (pilot project, pelatihan, dan pemeliharaan) agar solusi realistis diterapkan di lingkungan instansi publik."
     },
     {
       "id": "S52",
@@ -752,7 +854,9 @@
       "question_template": "Bagaimana cara mengakses data tersebut secara legal dan tepat waktu? Bagaimana jika data dikecualikan atau izin riset terlambat?",
       "probe_goal": "Uji kesiapan mitigasi risiko data sesuai PER-9/PKN/2020 pasal 2.4.",
       "answer_framework": "Tampilkan Path A (data primer/izin resmi + status pengajuan) dan Path B (rencana cadangan berbasis data publik terbuka).",
-      "followup_trap": "Jika harus berpindah ke Path B, apakah rumusan masalah dan metode masih bisa berjalan utuh?"
+      "followup_trap": "Jika harus berpindah ke Path B, apakah rumusan masalah dan metode masih bisa berjalan utuh?",
+      "model_answer": "Pengajuan data dilakukan secara legal melalui mekanisme resmi instansi (e-Riset, surat izin kampus, atau permintaan informasi publik UU KIP) sejak awal jadwal. Apabila data terkendala waktu atau dikecualikan karena kerahasiaan, jalur alternatif (Path B) berbasis data publik resmi sudah disiapkan penuh.",
+      "followup_answer": "Path B dirancang menjaga keutuhan rumusan masalah utama tanpa mengubah inti penelitian; apabila terjadi penyesuaian tingkat rincian data, keterbatasan tersebut dijelaskan terbuka di Bab III dan V."
     },
     {
       "id": "S53",
@@ -765,7 +869,9 @@
       "question_template": "Apa rencana penanganan nilai hilang (missing values), data ekstrem (outlier), atau perbedaan format antar-tahun/unit?",
       "probe_goal": "Menunjukkan kerapian data hygiene sebelum eksekusi.",
       "answer_framework": "Sebutkan aturan objektif (pengecekan dokumen asli, winsorizing pembanding, atau konsistensi klasifikasi) tanpa manipulasi hasil.",
-      "followup_trap": "Bagaimana memastikan tindakan pembersihan data tidak mengubah substansi kesimpulan?"
+      "followup_trap": "Bagaimana memastikan tindakan pembersihan data tidak mengubah substansi kesimpulan?",
+      "model_answer": "Penanganan missing values, outlier, serta perbedaan format/penamaan antar-tahun dilakukan secara terstruktur memakai aturan objektif yang didokumentasikan (mis. verifikasi sumber asli sebelum memutuskan imputasi/winsorizing atau pembuatan tabel crosswalk).",
+      "followup_answer": "Uji sensitivitas dijalankan dengan membandingkan hasil sebelum dan sesudah pembersihan data (atau dengan vs tanpa outlier) untuk memastikan tindakan pra-pemrosesan tidak merekayasa arah kesimpulan."
     },
     {
       "id": "S54",
@@ -778,7 +884,9 @@
       "question_template": "Perangkat lunak apa yang digunakan (Python/R/Stata/EViews/SPSS/NVivo/Excel) dan apakah mahasiswa benar-benar menguasainya?",
       "probe_goal": "Memastikan eksekusi mandiri dan siap reproduksi saat sidang hasil.",
       "answer_framework": "Sebutkan alat utama, alasan kecocokannya, dan komitmen mendokumentasikan skrip/berkas olahan sebagai lampiran audit.",
-      "followup_trap": "Jika penguji meminta replikasi ulang satu angka langsung saat sidang nanti, bagian mana yang perlu dirapikan sejak sekarang?"
+      "followup_trap": "Jika penguji meminta replikasi ulang satu angka langsung saat sidang nanti, bagian mana yang perlu dirapikan sejak sekarang?",
+      "model_answer": "Perangkat lunak dipilih sesuai kebutuhan metode (Python/R/Stata untuk ekonometrika & simulasi terotomasi, Excel untuk model akuntansi transparan, NVivo/manual untuk kualitatif) dan dikelola dengan pemisahan input, kode/rumus, dan output sehingga mudah diaudit.",
+      "followup_answer": "Sejak tahap awal, seluruh skrip atau sheet perhitungan disimpan berversi rapi beserta keterangan satuan dan sumbernya agar satu angka dapat direplikasi ulang secara langsung saat sidang hasil nanti."
     },
     {
       "id": "S55",
@@ -792,7 +900,9 @@
       "question_template": "Apa rencana robustness check atau analisis sensitivitas untuk membuktikan temuanmu tidak kebetulan karena satu spesifikasi?",
       "probe_goal": "Ciri khas proposal yang kokoh dan susah dibantah di level D-IV.",
       "answer_framework": "Siapkan minimal 2 uji ketahanan (mis. proksi alternatif, subsample tanpa tahun krisis, metode estimasi alternatif, atau clustered SE).",
-      "followup_trap": "Kalau hasil robustness check nanti berlawanan dengan model utama, bagaimana cara menuliskannya secara jujur?"
+      "followup_trap": "Kalau hasil robustness check nanti berlawanan dengan model utama, bagaimana cara menuliskannya secara jujur?",
+      "model_answer": "Robustness check dirancang untuk menguji apakah kesimpulan utama tetap bertahan terhadap perubahan spesifikasi: mengganti proksi variabel, mengubah definisi sampel/outlier, menambahkan variabel kontrol atau efek tetap, serta memvariasikan parameter kunci simulasi.",
+      "followup_answer": "Apabila hasil uji ketahanan berbeda dari model utama, keduanya dilaporkan secara transparan. Perbedaan itu justru memberikan informasi penting tentang kondisi batas berlakunya temuan penelitian."
     },
     {
       "id": "S56",
@@ -805,7 +915,9 @@
       "question_template": "Bagaimana linimasa pengerjaan dari pasca-Sempro hingga siap sidang hasil, dan titik kritis apa yang paling mungkin mundur?",
       "probe_goal": "Mengecek kelayakan waktu selesai sesuai kalender akademik.",
       "answer_framework": "Rujuk slide Gantt chart: waktu perizinan data, pengolahan, drafting Bab IV-V, dan buffer revisi pembimbing.",
-      "followup_trap": "Berapa lama waktu minimal menunggu balasan izin data sebelum mengaktifkan rencana cadangan?"
+      "followup_trap": "Berapa lama waktu minimal menunggu balasan izin data sebelum mengaktifkan rencana cadangan?",
+      "model_answer": "Linimasa disusun mundur dari tenggat pengumpulan dan sidang sesuai kalender akademik terbaru program studi, dengan titik kritis (critical path) pada perizinan/pengambilan data, pengolahan model, bimbingan bab hasil, dan uji orisinalitas akhir.",
+      "followup_answer": "Ditetapkan tanggal batas tunggu (cut-off date) yang realistis sebelum beralih ke jalur cadangan agar keterlambatan balasan eksternal tidak menggagalkan tenggat sidang."
     },
     {
       "id": "S57",
@@ -818,7 +930,9 @@
       "question_template": "Jika nanti hasil penelitian ternyata berlawanan dengan hipotesis atau ekspektasi awal, apa yang akan dilakukan?",
       "probe_goal": "Menguji integritas ilmiah (anti-p-hacking dan anti-manipulasi).",
       "answer_framework": "Tegaskan bahwa hasil tak signifikan/berlawanan tetap dilaporkan apa adanya, lalu dicari penjelasannya melalui konteks kelembagaan, data, atau literatur pembanding.",
-      "followup_trap": "Apakah keterbatasan desain yang sudah diketahui sejak sekarang ikut memicu risiko hasil tersebut?"
+      "followup_trap": "Apakah keterbatasan desain yang sudah diketahui sejak sekarang ikut memicu risiko hasil tersebut?",
+      "model_answer": "Dalam penelitian ilmiah, hasil yang berlawanan dengan hipotesis awal bukanlah kegagalan selama proses pengumpulan data dan metodologi dilakukan secara jujur dan benar. Hasil tersebut justru menjadi temuan bernilai yang perlu dijelaskan melalui konteks lokal, teori alternatif, atau batas kebijakan.",
+      "followup_answer": "Sebelum menyimpulkan temuan berlawanan sebagai fakta substantif, dilakukan pemeriksaan menyeluruh terhadap kesalahan input, spesifikasi fungsional, dan kecukupan sampel agar interpretasi tetap akurat."
     },
     {
       "id": "S58",
@@ -831,7 +945,9 @@
       "question_template": "Apa potensi keterbatasan penelitian yang sudah terlihat sejak tahap proposal?",
       "probe_goal": "Menunjukkan kerendahan hati ilmiah dan kematangan metodologis.",
       "answer_framework": "Sebutkan 2-3 keterbatasan realistis (cakupan data publik, periode awal, atau jumlah informan) beserta upaya meminimalkannya.",
-      "followup_trap": "Apakah keterbatasan itu masih bisa ditoleransi untuk menjawab RM secara memadai?"
+      "followup_trap": "Apakah keterbatasan itu masih bisa ditoleransi untuk menjawab RM secara memadai?",
+      "model_answer": "Menyebutkan keterbatasan sejak proposal menunjukkan kematangan akademik. Fokus pada 3–4 keterbatasan paling relevan (cakupan data/periode, asumsi kunci, potensi bias pengukuran, atau batas generalisasi) lengkap dengan langkah mitigasi yang ditempuh.",
+      "followup_answer": "Keterbatasan tersebut masih dapat ditoleransi untuk level D-IV selama tidak membatalkan validitas jawaban atas rumusan masalah utama dan seluruh klaim simpulan disesuaikan dengan batas tersebut."
     },
     {
       "id": "S59",
@@ -844,7 +960,9 @@
       "question_template": "Sudahkah seluruh format naskah proposal mengikuti PER-9/PKN/2020 (margin, spasi, penomoran halaman, judul tabel/gambar, sumber)?",
       "probe_goal": "Mengecek kesiapan administratif yang kerap menurunkan nilai kerapian.",
       "answer_framework": "Konfirmasi verifikasi otomatis tata tulis, margin 4-4-3-3 (7,5 cm awal bab), Times New Roman 12 pt, penomoran Romawi/Arab, dan rujukan bernomor.",
-      "followup_trap": "Apakah ada rujukan 'tabel di atas' atau 'gambar di bawah' yang masih tersisa?"
+      "followup_trap": "Apakah ada rujukan 'tabel di atas' atau 'gambar di bawah' yang masih tersisa?",
+      "model_answer": "Tata letak naskah (margin, spasi, penomoran halaman romawi vs arab, format tabel/gambar beserta sumber, dan daftar pustaka APA edisi 7) sudah mengacu langsung pada PER-9/PKN/2020 dan terus diaudit ulang sebelum pengumpulan.",
+      "followup_answer": "Seluruh penyebutan tabel dan gambar selalu menggunakan nomor resmi (mis. 'Tabel III.1', 'Gambar II.2') tanpa rujukan lokasi seperti 'di atas' atau 'di bawah' sehingga tetap akurat bila posisi halaman berubah."
     },
     {
       "id": "S60",
@@ -857,7 +975,9 @@
       "question_template": "Apakah masih ditemukan kalimat tidak efektif, kata ganti orang pertama/kedua, atau istilah asing yang tidak konsisten dicetak miring?",
       "probe_goal": "Menjaga bahasa akademik formal sesuai KBBI dan PER-9.",
       "answer_framework": "Jelaskan pemeriksaan bahasa otomatis dan peninjauan ulang (zero saya/aku/kita/kami/Anda, istilah teknis asing italic).",
-      "followup_trap": "Bagian mana dari draf proposal yang paling banyak memakai istilah asing dan apakah sudah diberi penjelasan singkat?"
+      "followup_trap": "Bagian mana dari draf proposal yang paling banyak memakai istilah asing dan apakah sudah diberi penjelasan singkat?",
+      "model_answer": "Naskah disunting untuk menggunakan kalimat efektif akademik tanpa kata ganti orang pertama/kedua ('saya', 'aku', 'kita', 'kami', 'Anda'), konsisten memiringkan istilah asing yang belum diserap KBBI, dan menghindari pengulangan kata klise.",
+      "followup_answer": "Istilah asing teknis yang berulang dijelaskan singkat maknanya pada kemunculan pertama atau dirangkum pada bagian definisi operasional/glosarium agar pembaca non-spesialis tetap mudah mengikuti alur."
     },
     {
       "id": "S61",
@@ -870,7 +990,9 @@
       "question_template": "Apakah seluruh sitasi di dalam teks sudah masuk di Daftar Pustaka dan sebaliknya, tanpa satu pun referensi fiktif atau terlewat?",
       "probe_goal": "Mencegah pelanggaran integritas ilmiah dan salah kutip.",
       "answer_framework": "Tunjukkan hasil audit 1-ke-1 (jumlah kutipan cocok dengan daftar pustaka + metadata terverifikasi dari file PDF/DOI asli).",
-      "followup_trap": "Bagaimana memastikan parafrasa sudah aman dari batas kemiripan Turnitin PER-4/PKN/2020 (maks. 30%)?"
+      "followup_trap": "Bagaimana memastikan parafrasa sudah aman dari batas kemiripan Turnitin PER-4/PKN/2020 (maks. 30%)?",
+      "model_answer": "Audit silang dua arah antara sitasi dalam teks dan Daftar Pustaka dilakukan dengan bantuan Zotero/Mendeley serta pemeriksaan manual agar tidak ada sitasi yatim (orphan) atau referensi fiktif. Parafrasa penuh dilakukan untuk menjaga kemiripan jauh di bawah batas 30% PER-4/PKN/2020.",
+      "followup_answer": "Pengujian orisinalitas (Turnitin) tidak hanya melihat skor persentase total, melainkan juga memeriksa blok kesamaan per paragraf agar tidak ada penyalinan utuh dari satu sumber tertentu."
     },
     {
       "id": "S62",
@@ -883,7 +1005,9 @@
       "question_template": "Apakah angka atau fakta yang disebutkan di Bab I, Bab II, dan Bab III sudah konsisten (periode tahun, nama aturan, jumlah sampel)?",
       "probe_goal": "Mendeteksi ketidaksinkronan antar-bab yang sering terjadi saat revisi.",
       "answer_framework": "Rujuk ke matriks benang merah dan sebutkan bahwa periode, definisi, serta ruang lingkup diselaraskan di ketiga bab.",
-      "followup_trap": "Cek lagi: apakah judul pada lembar persetujuan, cover, dan slide sudah persis sama huruf demi huruf?"
+      "followup_trap": "Cek lagi: apakah judul pada lembar persetujuan, cover, dan slide sudah persis sama huruf demi huruf?",
+      "model_answer": "Pemeriksaan konsistensi lintas bab memastikan periode tahun, jumlah populasi/sampel, penyebutan nama peraturan, serta satuan angka pada Bab I, Bab II, Bab III, dan lampiran seragam seluruhnya tanpa angka berbeda.",
+      "followup_answer": "Judul pada sampul, lembar persetujuan pembimbing, formulir konsultasi, dan slide presentasi juga dicek persis huruf demi huruf agar selaras saat proses administrasi sidang."
     },
     {
       "id": "S63",
@@ -896,7 +1020,9 @@
       "question_template": "Berapa lama lagi sampai pengambilan data siap dimulai, dan apakah surat izin atau instrumen awal sudah disiapkan?",
       "probe_goal": "Menguji kesiapan eksekusi segera setelah Sempro disetujui.",
       "answer_framework": "Sebutkan progres nyata saat ini (data publik sudah diunduh / draf kuesioner atau pedoman wawancara sudah siap di lampiran).",
-      "followup_trap": "Bila butuh izin resmi instansi, apa dokumen pendukung yang sudah disiapkan?"
+      "followup_trap": "Bila butuh izin resmi instansi, apa dokumen pendukung yang sudah disiapkan?",
+      "model_answer": "Seluruh dokumen prasyarat (ringkasan proposal, surat izin riset/formulir e-Riset, draf kuesioner atau pedoman wawancara, serta daftar data sekunder awal) disiapkan pararel sehingga pengambilan data dapat segera berjalan begitu Seminar Proposal disetujui.",
+      "followup_answer": "Dokumen pendukung seperti jadwal pengambilan data, daftar variabel agregat anonim yang diminta, dan surat pengantar akademik siap diajukan sesuai prosedur resmi instansi tujuan."
     },
     {
       "id": "S64",
@@ -909,7 +1035,9 @@
       "question_template": "Dalam 30 detik, mengapa proposal ini layak disetujui untuk lanjut ke tahap penelitian penuh?",
       "probe_goal": "Pertanyaan penutup tajam yang menguji kepercayaan diri dan ringkasan nilai jual.",
       "answer_framework": "Padatkan: (1) masalah nyata terukur, (2) gap & kontribusi realistis, (3) metode cocok + data terjangkau, (4) mitigasi risiko jelas.",
-      "followup_trap": "Apa satu hal paling lemah di proposalmu saat ini yang paling perlu bantuan masukan penguji?"
+      "followup_trap": "Apa satu hal paling lemah di proposalmu saat ini yang paling perlu bantuan masukan penguji?",
+      "model_answer": "Ringkas dalam 30 detik: (1) masalah nyata bernilai strategis bagi keuangan negara/prodi, (2) posisi riset yang jelas di literatur dengan metode yang pas terhadap struktur data, (3) jalur data utama dan cadangan siap dijalankan sesuai jadwal, serta (4) keluaran rekomendasi konkret bagi pembuat kebijakan.",
+      "followup_answer": "Menyebutkan satu titik paling rentan secara jujur (mis. ketidakpastian parameter atau kebutuhan validasi batas alternatif) sambil meminta masukan penguji mencerminkan sikap terbuka dan kesiapan riset."
     },
     {
       "id": "S65",
@@ -922,7 +1050,9 @@
       "question_template": "Jika terjadi perubahan regulasi atau kebijakan baru selama proses penelitian berlangsung, bagaimana cara menyikapinya?",
       "probe_goal": "Relevan untuk topik fiskal/pajak/APBN yang dinamis di Indonesia.",
       "answer_framework": "Tetapkan tanggal cut-off regulasi di ruang lingkup, lalu bahas aturan terbaru sebagai implikasi/catatan perkembangan bila terbit setelah cut-off.",
-      "followup_trap": "Apakah perubahan regulasi itu bisa membatalkan relevansi kesimpulanmu nanti?"
+      "followup_trap": "Apakah perubahan regulasi itu bisa membatalkan relevansi kesimpulanmu nanti?",
+      "model_answer": "Penelitian mempertahankan konsistensi periode evaluasi (cut-off aturan yang berlaku selama rentang data penelitian) agar analisis tidak berubah-ubah di tengah jalan. Perubahan aturan baru sesudah periode riset dicatat khusus sebagai perkembangan terkini atau bahan saran Bab V.",
+      "followup_answer": "Apabila perubahan regulasi mengubah langsung kelanjutan program yang diteliti, relevansi penelitian justru menguat sebagai evaluasi ex-post berbasis bukti bagi desain kebijakan terbaru tersebut."
     },
     {
       "id": "S66",
@@ -935,7 +1065,9 @@
       "question_template": "Sejauh mana penggunaan alat bantu AI atau perangkat lunak selama menyusun proposal, dan bagaimana kamu memverifikasi keakuratannya?",
       "probe_goal": "Transparansi etika akademik di era AI.",
       "answer_framework": "Jelaskan secara jujur peran alat bantu (penataan format/eksplorasi teknis), lalu tekankan verifikasi manual ke PDF asli, data resmi, dan pemahaman pribadi atas setiap argumen.",
-      "followup_trap": "Dapatkah kamu menjelaskan sendiri tanpa bantuan catatan satu bagian teknis di Bab III?"
+      "followup_trap": "Dapatkah kamu menjelaskan sendiri tanpa bantuan catatan satu bagian teknis di Bab III?",
+      "model_answer": "Teknologi dan alat bantu digunakan secara etis dan transparan hanya untuk membantu penelusuran, pengecekan bahasa, atau otomatisasi teknis. Seluruh substansi akademik, angka, regulasi, serta kutipan diverifikasi langsung terhadap berkas sumber primer asli.",
+      "followup_answer": "Mahasiswa bertanggung jawab penuh atas setiap klaim dalam naskah dan mampu menjelaskan sendiri alur teori, persamaan, maupun alasan metodologis tanpa membaca catatan."
     },
     {
       "id": "S67",
@@ -948,7 +1080,9 @@
       "question_template": "Kalau ada satu variabel, metode, atau subbab yang menurut penguji harus diganti setelah Sempro, mana yang paling krusial dan apa dampaknya?",
       "probe_goal": "Menguji fleksibilitas berpikir ilmiah dan kesadaran arsitektur proposal.",
       "answer_framework": "Tunjukkan keterkaitan antar-komponen (mis. ubah proksi Y mengubah tabel operasionalisasi & definisi Bab II) dan sikap terbuka menerima revisi.",
-      "followup_trap": "Berapa lama waktu penyesuaian yang dibutuhkan jika perubahan itu disepakati?"
+      "followup_trap": "Berapa lama waktu penyesuaian yang dibutuhkan jika perubahan itu disepakati?",
+      "model_answer": "Perubahan yang paling berdampak biasanya berkaitan dengan penyesuaian proksi utama, rentang periode, atau penambahan uji sensitivitas/alternatif metode. Perubahan tersebut dievaluasi secara konstruktif bersama dosen pembimbing segera pasca-Sempro.",
+      "followup_answer": "Durasi penyesuaian bergantung pada ketersediaan data baru; revisi minor parameter/proksi umumnya selesai dalam 1–2 minggu, sementara perubahan besar sumber data dikoordinasikan ulang bersama linimasa bimbingan Tahap 1."
     },
     {
       "id": "S68",
@@ -961,7 +1095,9 @@
       "question_template": "Apakah semua sumber tabel, gambar, dan data pada lampiran sudah tercantum lengkap sehingga bisa diaudit ulang?",
       "probe_goal": "Menjaga keterlacakan data sejak tahap proposal.",
       "answer_framework": "Tunjukkan struktur lampiran (jadwal, pedoman wawancara/kuesioner, daftar sampel/data awal) yang sudah terhubung dengan teks utama.",
-      "followup_trap": "Apakah ada data sekunder dari portal web yang berisiko berubah tautannya? Bagaimana mengarsipkannya?"
+      "followup_trap": "Apakah ada data sekunder dari portal web yang berisiko berubah tautannya? Bagaimana mengarsipkannya?",
+      "model_answer": "Setiap tabel, gambar, dan lampiran mencantumkan nama instansi/dokumen sumber, tahun terbit, dan keterangan pengolahan ('Diolah penulis') agar siapa pun dapat melacak balik ke dokumen asli.",
+      "followup_answer": "Data sekunder dari portal daring diarsipkan segera dalam bentuk salinan lokal (PDF/CSV/screenshot bertanggal akses) agar tetap tersedia dan tidak berubah bila tautan situs diperbarui."
     },
     {
       "id": "S69",
@@ -975,7 +1111,9 @@
       "question_template": "Jika hasil estimasi awal nanti sangat rendah nilai R-squared-nya atau banyak variabel tidak signifikan, apakah modelnya dianggap gagal?",
       "probe_goal": "Menguji pemahaman statistik yang sehat di atas sekadar 'kejar bintang p-value'.",
       "answer_framework": "Jelaskan bahwa dalam riset kebijakan/sosial, R-squared sedang tidak otomatis buruk selama spesifikasi tepat dan bias dikendalikan; fokus pada makna ekonomi/statistik dan keterbatasan.",
-      "followup_trap": "Bagaimana memastikan ketidak-signifikan bukan akibat underpowered sample atau kesalahan spesifikasi fungsional?"
+      "followup_trap": "Bagaimana memastikan ketidak-signifikan bukan akibat underpowered sample atau kesalahan spesifikasi fungsional?",
+      "model_answer": "Nilai R-squared rendah atau koefisien tidak signifikan tidak otomatis berarti model gagal dalam ilmu sosial/ekonomi publik, selama spesifikasi model tepat, data bersih, dan standar error akurat. Temuan tidak signifikan dapat mengindikasikan memang belum terdapat bukti kuat hubungan pada populasi tersebut.",
+      "followup_answer": "Sebelum menerima hasil tidak signifikan sebagai temuan substantif, tetap dilakukan pemeriksaan kecukupan ukuran sampel (power), multikolinearitas, kesalahan pengukuran proksi, serta bentuk fungsional hubungan (linear vs nonlinear)."
     },
     {
       "id": "S70",
@@ -989,7 +1127,9 @@
       "question_template": "Apakah ada protokol etika wawancara (persetujuan informan, anonimitas nama/jabatan, kerahasiaan dokumen internal)?",
       "probe_goal": "Menjaga perlindungan informan dan kepatuhan kerahasiaan instansi.",
       "answer_framework": "Jelaskan mekanisme informed consent, pengkodean anonim (Informan 1, 2, dst.), dan pemisahan data publik vs rahasia.",
-      "followup_trap": "Jika informan menolak direkam, bagaimana strategi pencatatan bukti agar tetap akurat?"
+      "followup_trap": "Jika informan menolak direkam, bagaimana strategi pencatatan bukti agar tetap akurat?",
+      "model_answer": "Etika penelitian kualitatif dijaga melalui persetujuan sukarela informan (informed consent), anonimitas nama/identitas bila diminta, perlindungan dokumen internal yang bersifat terbatas, serta fokus pelaporan pada proses tata kelola bukan penilaian pribadi.",
+      "followup_answer": "Jika informan menolak direkam, pewawancara membuat catatan lapangan terstruktur segera selama dan sesaat setelah wawancara, lalu mengirimkan ringkasan poin kunci (member check) untuk memastikan akurasi tanpa melanggar kenyamanan informan."
     },
     {
       "id": "S71",
@@ -1002,7 +1142,9 @@
       "question_template": "Apakah slide presentasi sudah selaras dengan naskah proposal yang dikumpulkan (tanpa perbedaan angka, judul, atau istilah)?",
       "probe_goal": "Menghindari kecerobohan versi naskah lama vs slide baru.",
       "answer_framework": "Pastikan sumber data dan istilah di slide ditarik langsung dari draf proposal final yang sama.",
-      "followup_trap": "Slide mana yang paling padat dan bisa diringkas agar lebih mudah diikuti penguji?"
+      "followup_trap": "Slide mana yang paling padat dan bisa diringkas agar lebih mudah diikuti penguji?",
+      "model_answer": "Setiap angka, judul, rumusan masalah, periode, dan sitasi pada slide dicocokkan langsung ke versi mutakhir naskah proposal yang dikumpulkan agar tidak menimbulkan kebingungan saat penguji membuka kedua dokumen bersamaan.",
+      "followup_answer": "Slide yang terlalu padat diringkas menjadi pesan inti, visualisasi grafik, atau tabel ringkas sementara detail teknis penuh ditempatkan di slide Lampiran sehingga alur paparan tetap nyaman diikuti."
     },
     {
       "id": "S72",
@@ -1015,7 +1157,9 @@
       "question_template": "Ada perbedaan angka atau istilah antara paragraf Bab I dengan tabel/jurnal rujukan aslinya. Coba jelaskan mana yang benar!",
       "probe_goal": "Skenario jebakan ketelitian fakta (sering terjadi di angka triliun, persen, atau tahun aturan).",
       "answer_framework": "Jangan menebak! Buka bukti asli (Citation Proof Vault / PDF). Jika benar ada kekeliruan di draf, akui sopan dan catat langsung ke daftar revisi.",
-      "followup_trap": "Di bagian lain proposal, adakah angka serupa yang ikut perlu diperiksa ulang?"
+      "followup_trap": "Di bagian lain proposal, adakah angka serupa yang ikut perlu diperiksa ulang?",
+      "model_answer": "Tanggapi dengan tenang dan terima kasih atas ketelitian penguji. Periksa langsung bukti sumber aslinya (buka PDF/tabel rujukan bila tersedia). Bila memang terdapat salah ketik atau salah salin angka, akui dengan jujur tanpa membela diri dan segera catat untuk dikoreksi di Tracker Revisi.",
+      "followup_answer": "Pasca-Sempro, lakukan audit menyeluruh pada seluruh angka serupa di Bab I–III, tabel, grafik, dan slide presentasi agar tidak ada perbedaan kecil yang terlewat di bagian lain."
     }
   ],
   "bonus_optional_patterns": [
@@ -1030,7 +1174,9 @@
       "question_template": "Bagaimana kaitan topik proposalmu dengan postur APBN terbaru dan prioritas belanja negara saat ini?",
       "probe_goal": "Mengecek kepekaan fiskal dan konteks makro mahasiswa.",
       "answer_framework": "Hubungkan topik ke pos penerimaan, belanja prioritas, atau defisit/pembiayaan APBN tahun berjalan secara ringkas dan berbasis data Kemenkeu terbaru.",
-      "followup_trap": "Kalau ada efisiensi anggaran tahun berjalan, apakah rekomendasi penelitianmu tetap realistis dijalankan?"
+      "followup_trap": "Kalau ada efisiensi anggaran tahun berjalan, apakah rekomendasi penelitianmu tetap realistis dijalankan?",
+      "model_answer": "Kaitkan topik secara spesifik ke salah satu pilar postur APBN (optimalisasi pendapatan, efisiensi/kualitas belanja negara, atau kehati-hatian pembiayaan defisit). Jelaskan apakah temuan penelitian mendukung penguatan ruang fiskal atau perbaikan ketepatan sasaran belanja publik.",
+      "followup_answer": "Saat ada agenda efisiensi anggaran, rekomendasi kebijakan berbasis prioritas/bukti (seperti plafon insentif berjenjang atau fokus ke program berbiaya paling rendah per hasil) justru paling realistis dijalankan tanpa memangkas capaian layanan inti."
     },
     {
       "id": "B02",
@@ -1043,7 +1189,9 @@
       "question_template": "Apa dampak kebijakan efisiensi anggaran atau realokasi belanja pemerintah terhadap isu yang kamu teliti?",
       "probe_goal": "Isu aktual lintas unit Kemenkeu & Pemda.",
       "answer_framework": "Uraikan sisi penghematan fiskal di satu sisi dan risiko kualitas layanan/output di sisi lain.",
-      "followup_trap": "Bagaimana indikator kinerja yang tepat agar efisiensi tidak menurunkan capaian program?"
+      "followup_trap": "Bagaimana indikator kinerja yang tepat agar efisiensi tidak menurunkan capaian program?",
+      "model_answer": "Efisiensi anggaran menuntut keseimbangan antara penghematan fiskal jangka pendek dan keberlanjutan kualitas layanan publik jangka menengah. Pemotongan belanja administratif yang tidak produktif bermanfaat, tetapi pengurangan investasi pemeliharaan atau layanan dasar dapat memicu biaya lebih besar di masa depan.",
+      "followup_answer": "Indikator kinerja harus bergeser dari sekadar serapan input (persentase anggaran habis) menuju indikator efisiensi dan output/outcome nyata (biaya per unit layanan, tingkat kepuasan, atau capaian target program)."
     },
     {
       "id": "B03",
@@ -1056,7 +1204,9 @@
       "question_template": "Bagaimana kebijakan transfer ke daerah (TKD/DAU/DAK/Dana Desa) terkini memengaruhi ruang fiskal pemerintah daerah terkait topikmu?",
       "probe_goal": "Sering muncul pada topik ASP, MKN, dan fiskal daerah.",
       "answer_framework": "Sebutkan mekanisme penyaluran/syarat salur dan tantangan kemandirian fiskal daerah.",
-      "followup_trap": "Apa risiko bila ketergantungan daerah pada transfer pusat tetap tinggi?"
+      "followup_trap": "Apa risiko bila ketergantungan daerah pada transfer pusat tetap tinggi?",
+      "model_answer": "TKD (DAU, DAK, Dana Desa, DBH) merupakan tulang punggung pembiayaan layanan daerah sekaligus instrumen pemerataan fiskal nasional. Kebijakan terbaru mengarahkan penyaluran berbasis kinerja dan keselarasan prioritas nasional sehingga ruang fiskal daerah sangat dipengaruhi kepatuhan syarat salur dan optimalisasi PAD.",
+      "followup_answer": "Ketergantungan tinggi pada transfer pusat melemahkan insentif inovasi penerimaan lokal serta meningkatkan kerentanan APBD terhadap perubahan kebijakan fiskal pusat atau gejolak penerimaan negara."
     },
     {
       "id": "B04",
@@ -1069,7 +1219,9 @@
       "question_template": "Sejauh mana digitalisasi layanan publik atau pemanfaatan AI (mis. sistem perpajakan/kepabeanan/audit digital) mengubah masalah di topikmu?",
       "probe_goal": "Isu transformasi digital Kemenkeu & instansi publik.",
       "answer_framework": "Jelaskan manfaat efisiensi/pengawasan sekaligus risiko kualitas data, tata kelola, keamanan siber, dan kesiapan SDM.",
-      "followup_trap": "Bagaimana cara mengaudit keputusan berbasis algoritma atau sistem otomatis?"
+      "followup_trap": "Bagaimana cara mengaudit keputusan berbasis algoritma atau sistem otomatis?",
+      "model_answer": "Digitalisasi (seperti Coretax, CEISA, SPAN/SAKTI, e-audit) meningkatkan efisiensi pemrosesan, mengurangi kontak tatap muka rawan penyimpangan, dan memperkaya analitika data pengawasan. Namun risiko kualitas data input, bias algoritma, serta ketahanan siber tetap wajib dikelola.",
+      "followup_answer": "Audit keputusan otomatis dilakukan melalui pemeriksaan kontrol umum TI (ITGC), pengujian integritas data input, evaluasi kewajaran logika aturan bisnis/model, serta mekanisme tinjauan manusia (human-in-the-loop) pada kasus berisiko tinggi."
     },
     {
       "id": "B05",
@@ -1082,7 +1234,9 @@
       "question_template": "Bagaimana dinamika ekonomi global (suku bunga, nilai tukar, tensi geopolitik, atau tarif dagang) berpotensi memengaruhi objek penelitianmu?",
       "probe_goal": "Mengecek wawasan makroekonomi terapan.",
       "answer_framework": "Tautkan transmisi risiko global ke variabel kunci di topikmu (penerimaan, harga komoditas, pembiayaan utang, atau nilai aset).",
-      "followup_trap": "Apakah mekanisme mitigasi kebijakan domestik sudah memadai?"
+      "followup_trap": "Apakah mekanisme mitigasi kebijakan domestik sudah memadai?",
+      "model_answer": "Gejolak global seperti suku bunga tinggi AS, fluktuasi rupiah, tensi geopolitik, dan perubahan tarif dagang memengaruhi APBN melalui empat jalur: biaya bunga utang, penerimaan pajak/komoditas, beban subsidi energi, serta nilai impor barang modal/bahan baku yang relevan dengan objek penelitian.",
+      "followup_answer": "Mitigasi domestik bertumpu pada kebijakan counter-cyclical terukur, lindung nilai pembiayaan utang, diversifikasi pasar ekspor, serta disiplin menjaga defisit dan rasio utang dalam koridor aman undang-undang."
     },
     {
       "id": "B06",
@@ -1095,7 +1249,9 @@
       "question_template": "Dalam konteks insentif pajak/subsidi/fasilitas fiskal terkini, bagaimana cara menilai apakah manfaatnya sepadan dengan biaya fiskalnya?",
       "probe_goal": "Menilai trade-off tax expenditure & efektivitas subsidi.",
       "answer_framework": "Gunakan sudut pandang tujuan kebijakan, revenue forgone, potensi deadweight loss, dan indikator dampak terukur.",
-      "followup_trap": "Siapa pihak yang harus bertanggung jawab melakukan evaluasi berkala atas fasilitas tersebut?"
+      "followup_trap": "Siapa pihak yang harus bertanggung jawab melakukan evaluasi berkala atas fasilitas tersebut?",
+      "model_answer": "Efektivitas fasilitas fiskal dinilai dari apakah tambahan manfaat ekonomi/lingkungan/investasi yang benar-benar tercipta (additionality) sepadan dengan biaya fiskal atau kehilangan penerimaan negara yang ditanggung. Evaluasi berkala dan klausul batas waktu (sunset clause) mencegah fasilitas terus berjalan tanpa kinerja.",
+      "followup_answer": "Evaluasi ideal melibatkan kolaborasi antara Kementerian Keuangan sebagai pengampu fiskal (analisis biaya-manfaat/tax expenditure), kementerian teknis sektor sebagai pemilik target kinerja, dan pengawasan independen BPK/DPR."
     },
     {
       "id": "B07",
@@ -1108,7 +1264,9 @@
       "question_template": "Isu tata kelola pajak ekonomi digital / e-commerce atau kepatuhan sektor informal terkini apa kaitannya dengan topikmu?",
       "probe_goal": "Isu aktual perpajakan dan penerimaan negara.",
       "answer_framework": "Jelaskan tantangan basis pajak, pertukaran data, dan keseimbangan antara kepatuhan dengan beban administrasi.",
-      "followup_trap": "Apa risiko bila pengawasan terlalu agresif atau justru terlalu longgar?"
+      "followup_trap": "Apa risiko bila pengawasan terlalu agresif atau justru terlalu longgar?",
+      "model_answer": "Pertumbuhan ekonomi digital dan sektor informal menimbulkan tantangan pemungutan pajak yang adil (level playing field) antara pelaku konvensional dan daring. Pemanfaatan integrasi data platform serta penunjukan pemungut pajak digital memperluas basis penerimaan tanpa menaikkan tarif.",
+      "followup_answer": "Pengawasan terlalu agresif berisiko mendorong pelaku berpindah ke aktivitas tidak tercatat atau menekan pertumbuhan UMKM baru; sebaliknya, pengawasan terlalu longgar merusak rasa keadilan kepatuhan dan menggerus basis pajak."
     },
     {
       "id": "B08",
@@ -1121,7 +1279,9 @@
       "question_template": "Bagaimana isu keberlanjutan (transisi energi, pembiayaan hijau/SDG, ekonomi sirkular) bersinggungan dengan topik keuangan negara yang kamu teliti?",
       "probe_goal": "Topik kebijakan hijau dan fiskal berkelanjutan.",
       "answer_framework": "Sebutkan instrumen relevan (green/SDG bond, insentif pajak hijau, pelaporan keberlanjutan) dan tantangan verifikasinya.",
-      "followup_trap": "Bagaimana mencegah risiko greenwashing dalam pelaporan atau fasilitas fiskal?"
+      "followup_trap": "Bagaimana mencegah risiko greenwashing dalam pelaporan atau fasilitas fiskal?",
+      "model_answer": "Transisi energi dan pembiayaan hijau (Green Sukuk, SDG Bonds, insentif pajak hijau) menuntut agar belanja maupun fasilitas fiskal benar-benar menurunkan emisi atau memperbaiki keberlanjutan lingkungan, bukan sekadar label hijau pada kegiatan bisnis biasa.",
+      "followup_answer": "Risiko greenwashing dicegah melalui taksonomi keuangan berkelanjutan yang tegas, pengukuran dampak kuantitatif terverifikasi pihak ketiga, transparansi pelaporan kinerja lingkungan, dan sanksi bila syarat teknis dilanggar."
     },
     {
       "id": "B09",
@@ -1134,7 +1294,9 @@
       "question_template": "Apa isu strategis atau risiko utama terbaru di instansi objek penelitianmu dalam 1-2 tahun terakhir?",
       "probe_goal": "Mengecek apakah mahasiswa mengikuti berita resmi instansi terkait.",
       "answer_framework": "Rujuk ke siaran pers resmi, LKPP/IHPS BPK, atau laporan tahunan instansi terkait (verifikasi sebelum hari Sempro).",
-      "followup_trap": "Bagaimana temuan penelitianmu nanti bisa menjawab salah satu risiko tersebut?"
+      "followup_trap": "Bagaimana temuan penelitianmu nanti bisa menjawab salah satu risiko tersebut?",
+      "model_answer": "Fokus pada 1–2 isu strategis resmi yang tercantum pada Laporan Kinerja, rencana strategis, atau hasil pemeriksaan BPK terbaru terhadap instansi objek (seperti kepatuhan, transformasi sistem informasi, ketepatan sasaran program, atau keterbatasan SDM).",
+      "followup_answer": "Tautkan temuan penelitian langsung sebagai masukan berbasis data yang membantu instansi memitigasi risiko tersebut secara terukur dan realistis."
     },
     {
       "id": "B10",
@@ -1147,7 +1309,9 @@
       "question_template": "Apa perbedaan mendasar antara keuangan negara, uang negara, dan kekayaan daerah (termasuk dalam konteks BUMN/BLU/APBD)?",
       "probe_goal": "Konsep inti klasik lintas prodi PKN STAN.",
       "answer_framework": "Rujuk definisi UU Keuangan Negara, pemisahan/konsolidasi laporan, dan konsekuensi pengawasan/pertanggungjawabannya.",
-      "followup_trap": "Mengapa perbedaan status tersebut penting dalam pemeriksaan kerugian negara?"
+      "followup_trap": "Mengapa perbedaan status tersebut penting dalam pemeriksaan kerugian negara?",
+      "model_answer": "Berdasarkan UU 17/2003, Keuangan Negara mencakup seluruh hak dan kewajiban negara yang dapat dinilai dengan uang (cakupan luas termasuk APBN, APBD, kekayaan negara dipisahkan pada BUMN/BUMD, dan BLU). Uang Negara merujuk kas dan setara kas yang dikelola Bendahara Umum Negara, sedangkan Kekayaan Daerah mencakup aset dan dana milik pemda (APBD).",
+      "followup_answer": "Perbedaan status penting dalam pemeriksaan kerugian negara karena rezim tata kelola, prosedur tuntutan ganti rugi, dan penentuan apakah kerugian masuk kategori kerugian keuangan negara langsung atau risiko bisnis korporasi (business judgment rule) bergantung pada pemisahan hukum tersebut."
     },
     {
       "id": "B11",
@@ -1160,7 +1324,9 @@
       "question_template": "Jelaskan secara ringkas pengertian kerugian negara serta perbedaan pengawasan internal dan eksternal pada instansi pemerintah!",
       "probe_goal": "Konsep inti audit & akuntansi sektor publik.",
       "answer_framework": "Sebutkan unsur nyata dan pasti jumlahnya (UU Perbendaharaan Negara), contoh APIP/SPI (internal) vs BPK (eksternal).",
-      "followup_trap": "Apa konsekuensi bila rekomendasi hasil pemeriksaan tidak ditindaklanjuti?"
+      "followup_trap": "Apa konsekuensi bila rekomendasi hasil pemeriksaan tidak ditindaklanjuti?",
+      "model_answer": "Kerugian negara menurut UU 1/2004 adalah kekurangan uang, surat berharga, dan barang yang nyata dan pasti jumlahnya sebagai akibat perbuatan melawan hukum baik sengaja maupun lalai. Pengawasan internal dilakukan APIP/Itjen/BPKP untuk perbaikan preventif manajemen, sementara pemeriksaan eksternal dilakukan BPK untuk opini independen atas laporan keuangan dan kinerja bagi DPR.",
+      "followup_answer": "Ketidakpatuhan menindaklanjuti rekomendasi pemeriksaan wajib dijawab dengan rencana aksi berbatas waktu; dalam ketentuan UU Pemeriksaan Pengelolaan Keuangan Negara, kegagalan tanpa alasan sah dapat berujung pada sanksi administratif maupun penegakan hukum."
     },
     {
       "id": "B12",
@@ -1173,7 +1339,9 @@
       "question_template": "Apa saja komponen utama laporan keuangan pemerintah (berbasis akrual) dan apa fungsi masing-masing komponen?",
       "probe_goal": "Konsep dasar ASP & SAP.",
       "answer_framework": "Sebutkan 7 komponen LKPP/LKPD (LRA, LPSAL, Neraca, LO, LPE, LAK, CaLK) dan fungsi pelaporan anggaran vs kinerja finansial.",
-      "followup_trap": "Apa beda substansial LO dengan LRA?"
+      "followup_trap": "Apa beda substansial LO dengan LRA?",
+      "model_answer": "Tujuh komponen utama laporan keuangan pemerintah berbasis akrual (SAP): LRA (realisasi kas anggaran), Laporan Perubahan SAL, Neraca (aset, kewajiban, ekuitas), LO (pendapatan dan beban akrual), Laporan Arus Kas, LPE (perubahan ekuitas), dan CaLK (catatan penjelasan rinci).",
+      "followup_answer": "Beda utamanya: LRA berbasis kas (menunjukkan pelaksanaan APBN/APBD dibanding pagu) menghasilkan SiLPA/SiKPA, sedangkan LO berbasis akrual (mengakui hak pendapatan dan kewajiban beban saat peristiwa ekonomi terjadi termasuk penyusutan dan tagihan belum dibayar) menghasilkan surplus/defisit operasional."
     },
     {
       "id": "B13",
@@ -1186,7 +1354,9 @@
       "question_template": "Mengapa Indonesia menerapkan kebijakan anggaran defisit, apa saja instrumen pembiayaannya, dan apa batas aman fiskalnya?",
       "probe_goal": "Konsep dasar treasuri & ekonomi publik.",
       "answer_framework": "Jelaskan fungsi counter-cyclical, pembiayaan utang/non-utang, serta aturan batas defisit 3% dan rasio utang 60% PDB.",
-      "followup_trap": "Apa risiko utama pembiayaan defisit bila suku bunga global tinggi?"
+      "followup_trap": "Apa risiko utama pembiayaan defisit bila suku bunga global tinggi?",
+      "model_answer": "Kebijakan anggaran defisit ekspansif diterapkan secara terukur untuk menjaga stabilitas ekonomi, membangun infrastruktur produktif, dan melindungi kelompok rentan saat penerimaan belum menutup kebutuhan belanja. Pembiayaannya bersumber dari penerbitan SBN/Sukuk, pinjaman multilateral/bilateral, dan SAL, dengan batas aman defisit maksimal 3% PDB dan rasio utang maksimal 60% PDB sesuai UU Keuangan Negara.",
+      "followup_answer": "Ketika suku bunga global tinggi, biaya penerbitan ulang utang (refinancing risk) dan beban pembayaran bunga APBN meningkat sehingga menyempitkan ruang fiskal belanja produktif lainnya (crowding out)."
     },
     {
       "id": "B14",
@@ -1199,7 +1369,9 @@
       "question_template": "Apa perbedaan fasilitas perpajakan seperti tax holiday, tax allowance, pembebasan PPN, dan PPN DTP?",
       "probe_goal": "Konsep inti perpajakan dan kebijakan fiskal.",
       "answer_framework": "Bandingkan mekanisme (tarif/pengurang laba bersih/tidak dipungut/ditanggung APBN), pencatatan tax expenditure, dan target penerimanya.",
-      "followup_trap": "Mana yang paling membebani kas negara secara eksplisit vs kehilangan potensi penerimaan?"
+      "followup_trap": "Mana yang paling membebani kas negara secara eksplisit vs kehilangan potensi penerimaan?",
+      "model_answer": "Tax holiday membebaskan PPh badan untuk jangka waktu tertentu bagi investasi pionir; tax allowance memberi pengurangan penghasilan kena pajak/penyusutan dipercepat; pembebasan PPN membuat penyerahan bebas pajak tanpa hak pengkreditan pajak masukan; sementara PPN DTP menanggung langsung porsi PPN terutang oleh APBN.",
+      "followup_answer": "PPN DTP membebani kas/anggaran negara secara eksplisit karena dicatat bruto sebagai pendapatan pajak DTP dan belanja subsidi pajak DTP (pasca-PSAP 18), sedangkan tax holiday/allowance dan pembebasan PPN bersifat potensi penerimaan yang tidak dipungut (revenue forgone)."
     },
     {
       "id": "B15",
@@ -1212,7 +1384,9 @@
       "question_template": "Apa perbedaan konsep dasar pabean, daerah pabean, kawasan pabean, serta 6 metode penetapan nilai pabean?",
       "probe_goal": "Konsep inti kepabeanan dan cukai.",
       "answer_framework": "Ringkas definisi wilayah hukum, pengawasan impor-ekspor, dan hierarki metode nilai transaksi hingga pengulangan.",
-      "followup_trap": "Bagaimana keterkaitan tarif cukai dengan elastisitas permintaan dan potensi barang ilegal?"
+      "followup_trap": "Bagaimana keterkaitan tarif cukai dengan elastisitas permintaan dan potensi barang ilegal?",
+      "model_answer": "Daerah pabean adalah wilayah NKRI termasuk ruang udara dan perairan yurisdiksi; kawasan pabean adalah area terbatas di pelabuhan/bandara yang diawasi DJBC. Enam metode penetapan nilai pabean diterapkan berurutan (hierarkis): nilai transaksi barang impor, barang identik, barang serupa, deduksi, komputasi, dan fallback.",
+      "followup_answer": "Kenaikan tarif cukai pada barang berelastisitas permintaan tertentu dapat menurunkan konsumsi legal namun sekaligus memperbesar selisih harga dengan barang ilegal, sehingga optimalisasi penerimaan cukai wajib diimbangi penindakan barang ilegal."
     },
     {
       "id": "B16",
@@ -1225,7 +1399,9 @@
       "question_template": "Jelaskan tiga pendekatan utama dalam penilaian properti/bisnis dan kapan masing-masing pendekatan paling tepat digunakan!",
       "probe_goal": "Konsep inti manajemen aset dan penilaian.",
       "answer_framework": "Sebutkan pendekatan pasar, pendapatan, dan biaya beserta syarat ketersediaan data pembanding dan jenis asetnya.",
-      "followup_trap": "Bagaimana cara merekonsiliasi nilai jika dua pendekatan menghasilkan angka berbeda cukup jauh?"
+      "followup_trap": "Bagaimana cara merekonsiliasi nilai jika dua pendekatan menghasilkan angka berbeda cukup jauh?",
+      "model_answer": "Tiga pendekatan utama penilaian: Pendekatan Pasar (membandingkan transaksi objek sebanding, cocok untuk properti umum yang pasarnya aktif), Pendekatan Pendapatan (mendiskontokan proyeksi arus kas, cocok untuk aset komersial/bisnis), dan Pendekatan Biaya (biaya pengganti baru dikurangi penyusutan, cocok untuk aset khusus yang jarang diperjualbelikan).",
+      "followup_answer": "Rekonsiliasi dilakukan secara berbobot (bukan rata-rata mekanis), dengan memberi bobot terbesar pada pendekatan yang paling didukung data transaksi pasar yang andal, transparan, dan paling relevan dengan karakteristik aset."
     },
     {
       "id": "B17",
@@ -1238,7 +1414,9 @@
       "question_template": "Apa perbedaan klasifikasi biaya (langsung/tidak langsung, tetap/variabel) dan konsep activity-based costing dalam efisiensi organisasi?",
       "probe_goal": "Konsep akuntansi biaya & manajemen sektor publik.",
       "answer_framework": "Jelaskan komponen DM/DL/FOH, perilaku biaya terhadap volume, dan keunggulan pemicu biaya (cost driver) pada ABC.",
-      "followup_trap": "Bagaimana penerapan prinsip efisiensi biaya pada entitas pemerintah yang tidak mencari laba?"
+      "followup_trap": "Bagaimana penerapan prinsip efisiensi biaya pada entitas pemerintah yang tidak mencari laba?",
+      "model_answer": "Biaya langsung dapat ditelusuri tegas ke objek biaya (mis. gaji dokter poli), sedangkan biaya tidak langsung perlu dialokasikan (mis. listrik gedung). Biaya tetap tidak berubah terhadap volume jangka pendek, sedangkan biaya variabel bergerak sejalan aktivitas. Activity-Based Costing (ABC) membebankan overhead berdasarkan pemicu aktivitas nyata (cost driver).",
+      "followup_answer": "Pada organisasi pemerintah nirlaba, efisiensi biaya bertujuan menghasilkan volume dan kualitas layanan publik maksimal per rupiah anggaran (value for money: ekonomis, efisien, efektif), bukan mengejar margin laba."
     },
     {
       "id": "B18",
@@ -1251,7 +1429,9 @@
       "question_template": "Dalam sistem informasi dan pengendalian internal, apa perbedaan kontrol preventif, detektif, dan korektif serta risiko garbage in, garbage out?",
       "probe_goal": "Konsep inti sistem informasi & audit TI.",
       "answer_framework": "Beri 1 contoh konkret tiap kontrol (otorisasi, rekonsiliasi/log audit, pemulihan/koreksi) dan kaitkan dengan integritas basis data.",
-      "followup_trap": "Mengapa pengendalian aplikasi saja tidak cukup tanpa pengendalian umum TI (ITGC)?"
+      "followup_trap": "Mengapa pengendalian aplikasi saja tidak cukup tanpa pengendalian umum TI (ITGC)?",
+      "model_answer": "Kontrol preventif mencegah kesalahan sebelum terjadi (otorisasi berjenjang, validasi input); detektif mendeteksi penyimpangan setelah terjadi (rekonsiliasi bank, audit log); dan korektif memperbaiki dampak serta mencegah pengulangan. Risiko garbage in, garbage out terjadi saat data input tidak akurat sehingga secanggih apa pun sistem, output analisisnya ikut menyesatkan.",
+      "followup_answer": "Kontrol aplikasi saja tidak memadai karena jika kontrol umum TI (ITGC) seperti manajemen akses administrator, perubahan kode program, dan backup sistem lemah, seseorang berhak tinggi dapat memodifikasi data atau menonaktifkan kontrol aplikasi secara langsung."
     }
   ]
 }

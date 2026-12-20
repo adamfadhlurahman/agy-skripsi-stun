@@ -43,6 +43,8 @@ AI_SLOP_RE = re.compile(
 PRONOUN_RE = re.compile(r"\b(saya|aku|kita|kami|anda)\b", re.IGNORECASE)
 CITATION_RE = re.compile(r"\[(\d+(?:[–,-]\d+)*)\]")
 ASCII_MATH_RE = re.compile(r"(?:\bCO2e?\b|<=|>=|!=)")
+FOOTER_TIMER_RE = re.compile(r"(?:·|\|)\s*\d{1,2}:\d{2}\b")
+INTERNAL_META_RE = re.compile(r"(?:skor\s+audit|0\s+pronoun|0\s+em-?dash|catatan\s+audit\s+pra-?sempro|basis\s+proposal\s+v\d|slide\s+backup)", re.IGNORECASE)
 
 
 def _expand_citation_tokens(text: str) -> set[int]:
@@ -184,6 +186,17 @@ def audit_pptx(
                         errors.append(f"Slide {s_idx} shape[{shp_idx}]: em-dash ('—') in '{full_p[:60]}'.")
                     if _has_markup_leak(full_p):
                         errors.append(f"Slide {s_idx} shape[{shp_idx}]: unparsed markup leak in '{full_p[:60]}'.")
+                    if is_footer_or_source and FOOTER_TIMER_RE.search(full_p):
+                        warnings.append(
+                            f"Slide {s_idx} shape[{shp_idx}]: visible timer '{FOOTER_TIMER_RE.search(full_p).group(0)}' in footer '{full_p[:50]}'. "
+                            "Keep timing inside Speaker Notes and Sempro_Defense_Studio.html, never on slide face."
+                        )
+                    meta_hit = INTERNAL_META_RE.search(full_p)
+                    if meta_hit:
+                        warnings.append(
+                            f"Slide {s_idx} shape[{shp_idx}]: internal meta-jargon '{meta_hit.group(0)}' on slide '{full_p[:60]}'. "
+                            "Move audit/draft notes into Sempro_Defense_Studio.html and label appendices 'Lampiran'."
+                        )
                     if not is_footer_or_source and full_p.count("|") >= 2:
                         errors.append(
                             f"Slide {s_idx} shape[{shp_idx}]: fake pipe ('|') table/strip detected in '{full_p[:60]}'. "

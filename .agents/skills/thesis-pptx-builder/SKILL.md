@@ -37,7 +37,8 @@ Every single deck—whether STAN Default or Custom Adapted—MUST enforce all si
    - **Body / Cards / Callouts:** `10.5–12.0 pt` target (`10.0 pt` hard floor).
    - **Tables:** `9.0–10.0 pt` target (`8.5 pt` hard floor).
    - **Sumber & Footer:** `8.0–9.0 pt`.
-   - **De-crowding Rule:** Limit main content slides to 1 key takeaway line + at most 3 columns/cards or 4–5 concise scannable bullets. For Seminar Proposal decks, strictly target **12 main slides (10-minute default pace) + 5 Backup Q&A slides (`B1–B5`)** covering *Citation Proof Vault*, equations/diagnostics, full variable/informant tables, extended prior-study matrix, and plain-language glossary/regulations!
+   - **De-crowding & Examiner-Ready Hygiene (Default `20 menit`):** Limit main content slides to 1 key takeaway line + at most 3 columns/cards or 4–5 concise scannable bullets. For Seminar Proposal decks, strictly target **11–12 main slides (`20:00` default pace in Speaker Notes only!) + full `Daftar Pustaka` (2–3 clean 2-column APA 7th slides) + `Penutup` + `Lampiran 1–5`**!
+   - **Zero Internal/Meta Clutter on Visible Slides:** NEVER display visible timers (`· 1:30`, `15 Menit Paparan`), draft/audit badges (`Basis Proposal v6`, `88/100`, `0 pronoun, 0 em-dash`, `Catatan audit`), or cover meta pills under illustrations. Keep the word **`Backup`** out of slide faces (always label them **`Lampiran 1..N`** directly). Internal reminders belong inside `Sempro_Defense_Studio.html`, never in front of examiners!
 3. **Relevant Visuals & 300 DPI Charts on Visual Slides:**
    - Always configure `matplotlib` with `configure_matplotlib_theme(theme)` from `scripts/pptx_kit.py` so every chart (`300 DPI`, zero top/right spines, exact palette sync) blends seamlessly onto the slide canvas.
    - Generate or pull real empirical figures (`02. Data & Analysis/figures/` + proposal Gantt timeline / diagnostic / benchmark charts) sourced strictly from verified project data.

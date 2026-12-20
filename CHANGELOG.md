@@ -4,6 +4,26 @@ Semua perubahan nyata dicatat berdasarkan riwayat commit di repository `adamfadh
 
 ---
 
+## v1.7.0 (2026-12-20) - Examiner-Ready Slides, 20-Min Default & Animated Sempro Studio v2
+
+Pembaruan besar untuk kenyamanan belajar mahasiswa dan profesionalisme slide di depan dosen penguji (lintas **Default STAN**, **Template Sendiri**, dan **Canva**).
+
+- **Standar slide siap tampil di depan penguji (`thesis-pptx-builder`, `slide-blueprints.md`, `canva-craft-playbook.md`, `verify_pptx.py`):**
+  - Default durasi paparan Sempro diubah menjadi **`20 menit`** (waktu per slide hanya di Speaker Notes & Studio HTML, **tidak pernah ditampilkan di footer slide**).
+  - Melarang metadata internal/AI/audit tampil di slide (seperti `88/100`, `0 pronoun`, `0 em-dash`, `Basis Proposal v6`, atau pill meta di bawah ilustrasi cover); catatan tersebut dipindahkan ke panel internal di Studio HTML.
+  - Wajib menyertakan **Daftar Pustaka lengkap** (2–3 slide 2 kolom APA Edisi 7) sebelum penutup.
+  - Seluruh slide tambahan wajib dinamai **`Lampiran 1..N`** sejak awal (tanpa kata `"Backup"`).
+  - Validator `verify_pptx.py` kini juga memberi peringatan otomatis untuk timer footer dan jargon audit/meta internal.
+- **Desain ulang total `Sempro_Defense_Studio.html` v2.0 (`build_sempro_studio.py`):**
+  - Tema editorial hangat krem-espresso & aksen oranye menyala (terinspirasi estetika *backedbyample.com*), lengkap dengan ambient orbs, scroll reveals, count-up angka, SVG progress rings, sliding tab indicator, **Flashcard 3D**, akordeon *Penjelasan Mendalam*, mode gelap/terang hangat, `prefers-reduced-motion`, dan `@media print` PDF (tetap **100% offline tanpa CDN**).
+  - **Tab baru `Simulasi Paparan (20')`:** tersinkron langsung dengan `deck_slides` milik mahasiswa (preview slide gelap ala proyektor, toggle skrip *Mode Hafal*, timer SVG per slide + global `20:00`, indikator tempo, navigasi `←/→` & `Spasi`, dan strip lompat slide).
+  - **Tab `Panel Dosen` dengan dukungan foto resmi:** mendukung `photo_data_uri` / `photo_url` (dengan fallback monogram elegan) pada profil lokal privat.
+- **Bank Q&A jauh lebih dalam (`sempro_pattern_bank.json` v1.1.0 & `SKILL.md`):**
+  - Seluruh **72 pola inti + 18 pola bonus (`90/90`)** kini dilengkapi **`model_answer` lengkap** DAN **`followup_answer` lengkap** (tidak ada pertanyaan atau follow-up tanpa jawaban!).
+  - Target personalisasi inti di `sempro-defense-prep` dinaikkan menjadi **minimal `50` pertanyaan inti** dengan field `answer_deep` + `followup_answer`.
+
+---
+
 ## v1.6.2 (2026-12-19) - Cross-Track Editorial Craft Parity (STAN Default & Custom Template)
 
 Menyamakan standar selera desain `v1.6.1` ke seluruh jalur pembuatan slide (**Default PKN STAN** & **Adaptasi Template Sendiri `.pptx`**), tidak hanya Canva.

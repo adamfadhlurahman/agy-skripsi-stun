@@ -94,5 +94,6 @@ Never present the very first draft directly to the user for commit. After stagin
 | **Visual Integration** | Zero faint rectangular seams around illustrations; zero clipped chart titles/legends/footnotes. |
 | **Contrast & Rhythm** | `>= 4.5:1` readable contrast everywhere; no 3+ identical card grids on consecutive slides. |
 | **Data & Prose Integrity** | Every figure matches verified drafts/outputs; zero em-dashes (`—`), zero AI clichés, zero `saya/aku/kita/kami/Anda` on slide faces. |
+| **Examiner-Ready Hygiene** | Zero visible footer timers (`· 1:30`), zero cover meta pills (`20 Menit`, `Basis v6`), zero internal audit notes (`88/100`, `0 em-dash`), full **Daftar Pustaka** included (2–3 slides), and appendices labeled **`Lampiran 1..N`** (never `"Backup"`). |
 
 Fix every defect found **inside the same open transaction**, re-read the affected thumbnails to verify, then show the preview and ask explicit user confirmation before sending `finalize: "commit"` (in a separate call with no `operations`).
