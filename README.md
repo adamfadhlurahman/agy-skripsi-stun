@@ -1,5 +1,10 @@
 # AGY Thesis Starter Kit — STUN Edition
 
+[![CI](https://github.com/adamfadhlurahman/agy-skripsi-stun/actions/workflows/ci.yml/badge.svg)](https://github.com/adamfadhlurahman/agy-skripsi-stun/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/adamfadhlurahman/agy-skripsi-stun?color=brightgreen)](https://github.com/adamfadhlurahman/agy-skripsi-stun/releases/latest)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
+[![License: Personal Use](https://img.shields.io/badge/license-personal%20use-lightgrey.svg)](LICENSE)
+
 An end-to-end automated research and thesis-writing system powered by **Antigravity (AGY)**, tailored for **STUN** students across all departments and study programs.
 
 Designed specifically for **complete beginners with zero prior knowledge of AI agents or coding**—whether you are **starting from scratch ("from minus")**, **bringing an advisor-approved title**, **uploading an existing Blueprint / Outline**, or **continuing from Proposal Chapters I–III**—all the way through your **Thesis Proposal (Chapters I–III)** and **Complete Thesis (Chapters I–V + References + Appendices + CV)** exported as a submission-ready `.docx` following the **latest official STUN formatting and anti-plagiarism regulations**.
