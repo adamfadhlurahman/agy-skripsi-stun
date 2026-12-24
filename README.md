@@ -71,7 +71,7 @@ Your AI agent detects what you already have (or asks in the first chat) and **au
 * `04. Output DOCX/` — Built `Proposal_Thesis.docx` and `Complete_Thesis.docx` files.
 * `05. Voice Reference/` — Place 1–2 of your own earlier essays/papers here for style calibration.
 * `06. Output PPTX/` — Built 100% editable `Proposal_Presentation.pptx` & `Defense_Presentation.pptx` decks (3 tracks: Default PKN STAN Editorial, Custom Template Clone, or Canva Link Edit/Export — all verified for WCAG `>= 4.5:1` contrast, layout variety, zero em-dash/AI slop, and visual PNG QA).
-* `.agents/skills/` — **20 local AGY skills pre-bundled** out of the box (`17` core research/Notion/PKN STAN skills + `thesis-pptx-builder` + `canva-thesis-studio` + `sempro-defense-prep`).
+* `.agents/skills/` — **21 local AGY skills pre-bundled** out of the box (`18` core research/Notion/PKN STAN skills + `thesis-pptx-builder` + `canva-thesis-studio` + `sempro-defense-prep`).
 * `scripts/` — Ready-to-run Python utilities (`search_papers.py` for OpenAlex/CrossRef + OA PDFs, `build_zotero_map.py` for hybrid Zotero & Mendeley `.bib`/`.ris`/SQLite, `sync_notion.py` for optional Notion Research Dashboard sync, voice extractor, manuscript auditor, `.docx` builder/verifier, `build_consultation_docx.py` for standalone `Formulir Konsultasi Proposal` & PER-9 `Routing Slip`, editable `.pptx` toolkit/inspector/verifier/QA renderer, `snap_canvas_bg.py` for seamless illustration backgrounds, and `audit_sempro_readiness.py` + `verify_glossary_sources.py` + `fetch_dosen_photos.py` + `build_sempro_studio.py` for Sempro-Ready offline defense prep).
 * `templates/` — Clean blank Word template conforming to the latest STUN formatting standards, PKN STAN emblem assets (`pptx_assets/`), and `custom_pptx_reference/` drop-in folder for custom slide designs.
 
@@ -149,9 +149,15 @@ All PDF workflows route through an MIT-licensed, layout-aware PDF reader instead
 - **Precision Tables (`--tables`):** Extracts regression, financial, and regulatory annex tables into clean Markdown via `pdfplumber` (MIT).
 - **Scanned PDF Safety Gate:** Automatically flags image-only PDFs with `[NEEDS_OCR]` and exports PNG pages (`--render-png <dir>`) for vision inspection instead of guessing from empty text.
 
-*(No AGPL code is bundled; `pymupdf` and optional `pymupdf4llm==0.3.4` for Python 3.14+/3.15+ are invoked solely as external pip dependencies. See `THIRD_PARTY_NOTICES.md`.)*
+*(Permissive defaults in `requirements.txt`: `pdfplumber` (MIT) & `pypdf` (BSD-3-Clause). Optional `pymupdf` / `pymupdf4llm==0.3.4` (AGPL-3.0) live separately in `requirements-agpl-optional.txt` so commercial operators can avoid AGPL exposure. See `THIRD_PARTY_NOTICES.md`.)*
 
 ## License & Third-Party Attributions
 
 * **Original Starter Kit Components:** See [`LICENSE`](./LICENSE).
 * **Open-Source Skills & Attributions:** This starter kit integrates permissive open-source agent skills licensed under **MIT**, **Apache License 2.0**, and **CC0 1.0 Universal** (`humanizer-indonesia` by Pribadi Mumpuni Adhi, `ai-research-skills` by Wenyu Chiou, `canva-skills` by Canva, and `EconAgentSkills` by Jonas Weinert). Full copyright notices, upstream repository links, and license texts are provided in [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md).
+
+---
+
+## Support (Optional)
+
+All templates, scripts, and guides in this repo are free to use for personal academic work. If this kit saves you hours on your thesis, optional creator support for AI token & testing costs is always appreciated via [Saweria](https://saweria.co/adamfadhlurahman).

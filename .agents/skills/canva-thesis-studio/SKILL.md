@@ -6,6 +6,8 @@ license: Apache-2.0
 
 # Canva Thesis Studio (Official Canva + Token-Lean + Anti-Slop)
 
+> **Apache-2.0 Modification Notice (Section 4(b)) & Trademark Disclaimer (Section 6):** Modified from [`canva-sdks/canva-skills`](https://github.com/canva-sdks/canva-skills) on **2026-12-24** to add thesis presentation guardrails, token-lean workflow routing, and `canva-craft-playbook.md` quality checks. Original `LICENSE` and `NOTICE` are preserved inside this directory. This project is independent and **not affiliated with, endorsed by, or sponsored by Canva**.
+
 Activate whenever the student chooses **Track 3 (Link / Desain Canva Sendiri)** during **Phase 5B / Phase 7B**, or shares a Canva link (`canva.com/design/...`, `canva.link/...`) to populate, review, restyle, or export their thesis slides.
 
 > **Reference Attribution (Apache-2.0):** Detailed official Canva MCP & CLI procedures live in `./references/` (`canva-agent-guide.md`, `canva-edit-design.md`, `canva-design-feedback.md`, `canva-brand-check.md`, `canva-cli.md`), plus our template-agnostic first-try quality playbook in **`references/canva-craft-playbook.md`**. Read **on demand** only when that step runs so idle context overhead stays near zero.

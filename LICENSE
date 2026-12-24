@@ -8,7 +8,7 @@ This document governs the **original components** created for this starter kit. 
 
 Copyright © 2026 AGY Thesis Starter Kit Author.
 
-Applies to all original files listed in Section 1 of [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md) (`AGENTS.md`, `GEMINI.md`, `README.md`, `PROJECT_STATUS.md`, `.agents/rules/`, `.agents/skills/thesis-autopilot/`, `.agents/skills/stun-thesis-writer/`, `scripts/`, `templates/Template_STUN_Blank.docx`, and `docs/`):
+Applies to all original files listed in Section 1 of [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md) (`AGENTS.md`, `GEMINI.md`, `README.md`, `PROJECT_STATUS.md`, `.agents/rules/`, `.agents/skills/thesis-autopilot/`, `.agents/skills/pkn-stan-thesis-writer/`, `.agents/skills/thesis-pptx-builder/`, `.agents/skills/sempro-defense-prep/`, `scripts/`, `templates/Template_STUN_Blank.docx`, and `docs/`):
 
 ### Permitted Use (Authorized Users)
 1. Use and customize this starter kit in full to research, draft, format, and export your own personal Thesis Proposal and Complete Thesis (including modifying scripts, templates, and configs for your own academic research).
@@ -20,11 +20,12 @@ Applies to all original files listed in Section 1 of [`THIRD_PARTY_NOTICES.md`](
 
 ---
 
-## 2. Bundled Third-Party Open-Source Components (MIT & CC0 1.0)
+## 2. Bundled Third-Party Open-Source Components (MIT, Apache-2.0 & CC0 1.0)
 
 * **Humanizer Indonesia** (`.agents/skills/humanizer-indonesia/`) — **MIT License**, Copyright (c) 2026 Pribadi Mumpuni Adhi.
 * **AI Research Skills** (`gap-to-topic`, `research-design-helper`, `literature-triage-matrix`, `paper-review`, `paper-summarize`, and `research-hub/references/`) — **MIT License**, Copyright (c) 2026 Wenyu Chiou.
 * **EconAgentSkills** (`research-ideation`, `lit-review-assistant`, `working-with-data`, `python-panel-data`, `r-econometrics`, `stata-data-cleaning`, `stata-regression`, `econ-visualization`, and `.agents/AGENT_POLICY.md`) — **CC0 1.0 Universal (Public Domain)**.
+* **Canva Skills** (`.agents/skills/canva-thesis-studio/`, `LICENSE` & `NOTICE` preserved) — **Apache License 2.0**, Copyright Canva. Not affiliated with or endorsed by Canva.
 
 Nothing in Section 1 restricts any rights granted under the respective MIT and CC0 1.0 licenses for those third-party components. Full license texts and upstream links are provided in [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md).
 
