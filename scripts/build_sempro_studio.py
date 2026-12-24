@@ -1785,11 +1785,34 @@ def build_studio(
     out_path: pathlib.Path,
     profile_path: str = "",
     slides_dir: str = "",
+    skip_photo_fetch: bool = False,
 ) -> None:
     pack = json.loads(pack_path.read_text(encoding="utf-8"))
     bank = json.loads(bank_path.read_text(encoding="utf-8"))
     profile = load_json_optional(profile_path) or {}
     slide_imgs = load_slide_images(slides_dir)
+
+    # Auto-embed offline base64 portraits so photos never break on offline/firewall machines
+    panels = profile.get("examiner_panels", [])
+    if panels and not skip_photo_fetch:
+        needs_fetch = any(
+            not str(p.get("photo_data_uri", "")).startswith("data:image/")
+            and any(str(p.get(k, "")).strip() for k in ("photo_path", "photo_source_url", "photo_url", "profile_page_url"))
+            for p in panels
+        )
+        if needs_fetch:
+            try:
+                sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+                import fetch_dosen_photos  # type: ignore
+
+                base_d = pathlib.Path(profile_path).parent if profile_path else None
+                fetch_dosen_photos.embed_profile_photos(profile, base_dir=base_d, verbose=True)
+            except Exception as exc:
+                print(f"[WARN] Auto photo embedding skipped ({exc}); using existing data URIs / monogram fallback.")
+
+    embedded_cnt = sum(1 for p in panels if str(p.get("photo_data_uri", "")).startswith("data:image/"))
+    if panels and embedded_cnt < len(panels):
+        print(f"[WARN] Only {embedded_cnt}/{len(panels)} lecturer photo(s) embedded offline. Run scripts/fetch_dosen_photos.py for reliable display.")
 
     html = (
         HTML_TEMPLATE
@@ -1807,7 +1830,7 @@ def build_studio(
         f"slide_imgs={len(slide_imgs)} | "
         f"glossary={len(pack.get('glossary_30s', []))} | "
         f"bank={len(bank.get('core_sempro_patterns', []))}+{len(bank.get('bonus_optional_patterns', []))} | "
-        f"dosen={len(profile.get('examiner_panels', []))}"
+        f"dosen={len(panels)} (embedded_photos={embedded_cnt}/{len(panels)})"
     )
 
 
@@ -1817,6 +1840,7 @@ def main() -> int:
     parser.add_argument("--bank", required=True, help="Path to sempro_pattern_bank.json")
     parser.add_argument("--profile", default="", help="Optional path to private dosen_pembahas_profile.json")
     parser.add_argument("--slides-dir", default="", help="Optional directory of slide_01.webp/png previews")
+    parser.add_argument("--skip-photo-fetch", action="store_true", help="Do not auto-fetch missing lecturer photos at build time")
     parser.add_argument("--out", required=True, help="Output HTML path")
     args = parser.parse_args()
 
@@ -1829,7 +1853,7 @@ def main() -> int:
         print(f"[ERROR] Bank file not found: {bank_p}", file=sys.stderr)
         return 1
 
-    build_studio(pack_p, bank_p, pathlib.Path(args.out), args.profile, args.slides_dir)
+    build_studio(pack_p, bank_p, pathlib.Path(args.out), args.profile, args.slides_dir, args.skip_photo_fetch)
     return 0
 
 

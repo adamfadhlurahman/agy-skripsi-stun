@@ -6,6 +6,9 @@
       "role": "Ketua Penguji / Pembahas",
       "name": "",
       "unit_or_prodi": "",
+      "profile_page_url": "",
+      "photo_source_url": "",
+      "photo_path": "",
       "photo_data_uri": "",
       "photo_url": "",
       "academic_background_public": {
@@ -25,5 +28,6 @@
       ],
       "likely_probe_angles": []
     }
-  ]
+  ],
+  "_photo_note": "Jangan hanya menaruh photo_url eksternal (rawan gagal saat offline / hotlink / token ?itok= Drupal). Isi profile_page_url (laman resmi kampus) atau photo_path lokal, lalu jalankan `python scripts/fetch_dosen_photos.py --profile \"03. Drafts/dosen_pembahas_profile.json\"` agar ter-embed sebagai base64 photo_data_uri."
 }

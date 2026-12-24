@@ -49,7 +49,15 @@ If the student provided examiner name(s):
   - Core research topics & recurring regulatory focus
   - Preferred methodological lenses (qualitative / econometric / audit / policy / system design)
   - 2-5 verifiable publications (never fabricate paper titles!)
-  - Official public headshot portrait (if published on university faculty directory), downloaded locally and embedded as resized base64 `photo_data_uri` (or `photo_url` with graceful monogram fallback in `build_sempro_studio.py`). Never fabricate or AI-generate a lecturer's face!
+- **Dosen Pembahas Official Portraits (100% Offline, Accurate & Never Broken):**
+  - **NEVER** leave a bare external `photo_url` hotlink (it breaks offline, behind firewalls, or when Drupal/WordPress sites rotate `?itok=` tokens!).
+  - **NEVER** guess image filenames (e.g., `/team/name.jpg` — real files are often named `Background Foto Dosen (3).jpg`!).
+  - Use `search_web` (`site:<kampus>.ac.id "<Full Name>"`, e.g., `site:pknstan.ac.id`) to locate the lecturer's **official individual profile page** or prodi directory page, verify **full name + prodi/unit**, and save it as `"profile_page_url"` (or `"photo_source_url"` only when copied directly from that verified page).
+  - Run the dedicated verifier & offline embedder:
+    ```powershell
+    python scripts/fetch_dosen_photos.py --profile "03. Drafts/dosen_pembahas_profile.json"
+    ```
+    It verifies the lecturer's core name on the page (accuracy guard), extracts the portrait bound to that name, rejects logos/banners/tiny images, resizes cleanly (`320px` JPEG), and embeds offline base64 `photo_data_uri`! If no official public photo exists, leave `photo_data_uri` empty (clean monogram fallback — **never** use a namesake photo or AI-generated face!).
 - Combine strictly factual public background with any personal notes the student voluntarily supplied.
 - Save to **`03. Drafts/dosen_pembahas_profile.json`** following [`references/dosen_pembahas_profile.example.json`](./references/dosen_pembahas_profile.example.json).
 - **Anti-Gossip & Privacy Rule:** Never invent personality traits, never copy rumors from forums, and never commit `dosen_pembahas_profile.json` to Git. Keep `tips` focused purely on constructive academic framing (e.g., *"Karena fokus riset penguji kuat di ekonometrika panel, tekankan identifikasi endogenitas dan uji ketahanan sejak slide 9."*).
@@ -91,7 +99,7 @@ This single self-contained warm-editorial HTML file (zero server, zero external 
 - **Tab 2 · Simulasi Paparan (`20'`):** Dedicated rehearsal studio synced to `deck_slides`! Live dark projector preview card, bullets, toggleable oral script (*Mode Hafal*), per-slide animated SVG countdown ring + global `20:00` bar, keyboard shortcuts (`←/→`, `Space`), pace delta badge, and slide jump strip.
 - **Tab 3 · Bank Q&A Inti (`>= 50`):** Dual view (**Mode Baca** + **Flashcard 3D** + **Mock-Sidang Acak**), instant search/filters, comprehensive `answer_oral` + expandable `answer_deep` + `followup_trap` & **`followup_answer`**, persisted mastery tracking (`localStorage`).
 - **Tab 4 · Pola Arsip (`72 + 18`):** All 72 universal core patterns + 18 optional `biru` bonus patterns, **every single one equipped with comprehensive `model_answer` + `followup_answer`**!
-- **Tab 5 · Panel Dosen (Privat / Lokal):** Editorial portrait cards with official `photo_data_uri` / `photo_url` (or clean monogram fallback), academic background, framing strategies, watch-outs, and likely probe angles.
+- **Tab 5 · Panel Dosen (Privat / Lokal):** Editorial portrait cards with **offline embedded base64 `photo_data_uri`** (auto-verified & embedded via `scripts/fetch_dosen_photos.py`, with clean monogram fallback if no public official photo exists), academic background, framing strategies, watch-outs, and likely probe angles.
 - **Tab 6 · Bukti & Kamus:** Exact *Citation Proof Vault* PDF/page table + **Kamus Utuh Pra-Sempro** (search, filter kategori & *"Belum Dipahami"*, `Mode Baca Utuh` default + `Mode Flashcard 3D`, analogi, cara ucap, contoh di proposal, progres `localStorage`, dan kotak **`Asal Sumber Terverifikasi (Cek PDF)`** ber-badge `PDF_VERIFIED` / `PDF_SUMMARY` / `Daftar Pustaka`).
 - **Tab 7 · Revisi Sempro:** Interactive checklist (`Belum / Proses / Selesai`), add examiner notes live during Sempro, 1-click **Export JSON / Markdown**, and **1-click `Cetak PDF`** (`@media print`).
 

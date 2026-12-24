@@ -4,6 +4,19 @@ Semua perubahan nyata dicatat berdasarkan riwayat commit di repository `adamfadh
 
 ---
 
+## v1.8.1 (2026-12-24) - Reliable & Accurate Offline Lecturer Portraits
+
+Memperbaiki masalah foto dosen yang tidak muncul pada sebagian pengguna `Sempro_Defense_Studio.html` akibat tautan eksternal (`photo_url`) yang diblokir *firewall*/offline atau token `?itok=` Drupal yang berubah, tanpa mengorbankan akurasi identitas dosen.
+
+- **Skrip baru `scripts/fetch_dosen_photos.py` (verifikasi identitas + embed offline):**
+  - Menerima `photo_path` lokal, `photo_source_url` terverifikasi, atau `profile_page_url` resmi kampus (tidak pernah menebak nama file foto atau memakai gambar AI).
+  - Menanggalkan gelar akademik Indonesia/internasional, memverifikasi nama inti dosen benar-benar ada di laman sumber (*accuracy guard*), serta memilih `<img>` terdekat tepat di atas/dalam kartu nama dosen (mendukung laman profil individu maupun daftar dosen prodi).
+  - Memvalidasi format gambar asli (menolak HTML/SVG error, logo, banner rasio melebar, dan gambar `< 120 px`), memiliki fallback `curl` bila `urllib` terkena blokir `403`, lalu memperkecil proporsional ke JPEG `max 320 px` (`~15–20 KB`) sebagai **`photo_data_uri` base64**.
+- **Auto-embed & diagnostik di `scripts/build_sempro_studio.py`:** otomatis memanggil `fetch_dosen_photos.embed_profile_photos()` bila `photo_data_uri` masih kosong (opsi `--skip-photo-fetch` tersedia), serta menampilkan ringkasan eksplisit `embedded_photos=N/M` dan `[WARN]` bila masih ada dosen tanpa foto ter-embed.
+- **Pembaruan skema & panduan (`dosen_pembahas_profile.example.json`, `sempro-defense-prep/SKILL.md`):** menambahkan field `profile_page_url`, `photo_source_url`, dan `photo_path`, serta mewajibkan alur embed offline base64 (dengan fallback monogram bersih jika tidak tersedia foto resmi publik).
+
+---
+
 ## v1.8.0 (2026-12-24) - Kamus Utuh Pra-Sempro, Verified PDF Citations & 100% Native Editable Slides
 
 Menyempurnakan pengalaman persiapan Sempro agar setiap istilah teknis mudah dipahami, setiap kutipan terverifikasi langsung ke halaman PDF asli (nol kutipan potongan/metadata), dan seluruh slide presentasi tetap 100% *native editable*.
