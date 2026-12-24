@@ -782,6 +782,25 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     .orb { display: none; }
   }
+  .studio-footer {
+    max-width: 1180px;
+    margin: 36px auto 0;
+    padding: 18px 20px 34px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 18px;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+  .studio-footer a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    font-weight: 600;
+  }
   @media print {
     .topbar, .ambient-wrap, .no-print, .hero-ctas, .toolbar, .flash-controls, .sim-controls-card, .sim-strip { display: none !important; }
     .panel { display: block !important; page-break-after: always; }
@@ -1092,6 +1111,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     <div id="revList" class="qa-list"></div>
   </section>
 </main>
+
+<footer class="studio-footer no-print">
+  <span>Data tersimpan lokal di perangkatmu &middot; Bebas dipakai offline</span>
+  <span>Opsional: bantu biaya token AI pengembang di <a href="https://saweria.co/adamfadhlurahman" target="_blank" rel="noopener noreferrer">Saweria</a></span>
+</footer>
 
 <script>
 const PACK = __PACK_JSON__;
@@ -1832,6 +1856,11 @@ def build_studio(
         f"bank={len(bank.get('core_sempro_patterns', []))}+{len(bank.get('bonus_optional_patterns', []))} | "
         f"dosen={len(panels)} (embedded_photos={embedded_cnt}/{len(panels)})"
     )
+    try:
+        from output_guard import maybe_emit_milestone_notice
+        maybe_emit_milestone_notice("sempro_studio_ready", label="Sempro Defense Studio", lang="id")
+    except Exception:
+        pass
 
 
 def main() -> int:

@@ -21,3 +21,6 @@ trigger: always_on
 6. **Mandatory Anti-Overwrite Output Guard (`scripts/output_guard.py`):**
    - `build_thesis_docx.py`, `build_consultation_docx.py`, `update_word_fields.py`, and `pptx_kit.save_presentation_guarded` verify SHA-256 checksums in `.kit_output_manifest.json` before overwriting any existing `.docx` or `.pptx`.
    - If a script exits with `[GUARD_BLOCKED]` (exit code `2` — manual user edits detected or existing untracked file), **NEVER silently pass `--force`**. Stop, inform the student in friendly Bahasa Indonesia which file has existing/manual edits, and ask explicitly whether to **(1) overwrite with backup snapshot** (`--force`), **(2) write to a new filename** (`--out`), or **(3) cancel**.
+7. **One-Time Major-Milestone Note (Optional Support, Anti-Spam):**
+   - Only when the student truly reaches a major milestone (`proposal_approved`, `sempro_studio_ready`, or `thesis_final_ready`), run `python scripts/output_guard.py milestone <key> --label "<label>" --lang id`.
+   - If the command prints a `[Catatan]` line, include that single polite sentence once at the end of your reply. If it prints nothing (already shown before in `.kit_output_manifest.json`), **never** mention Saweria manually. Never repeat on routine drafts or minor revisions, and never place any support link inside `.docx`, `.pptx`, or `.pdf` thesis deliverables.
