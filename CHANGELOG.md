@@ -4,6 +4,26 @@ Semua perubahan nyata dicatat berdasarkan riwayat commit di repository `adamfadh
 
 ---
 
+## v1.8.0 (2026-12-24) - Kamus Utuh Pra-Sempro, Verified PDF Citations & 100% Native Editable Slides
+
+Menyempurnakan pengalaman persiapan Sempro agar setiap istilah teknis mudah dipahami, setiap kutipan terverifikasi langsung ke halaman PDF asli (nol kutipan potongan/metadata), dan seluruh slide presentasi tetap 100% *native editable*.
+
+- **Verifikator sitasi kamus anti-halu baru (`scripts/verify_glossary_sources.py`):**
+  - Memetakan halaman cetak dan subbab **Daftar Isi resmi** dari PDF proposal (otomatis melewati `Sistematika Penulisan Skripsi` / `Daftar Isi` / `Daftar Pustaka`).
+  - Memindai PDF lokal di `01. Literature/` sambil menyaring file *Correction/Erratum* pendek agar selalu mengutamakan paper penuh.
+  - Menolak otomatis potongan metadata/sampah (email, kode `JEL`, `DOI`, katalog perpustakaan, daftar isi, URL, em-dash, potongan tengah kata) dan mewajibkan kecocokan token **`>= 80%`** langsung pada halaman PDF yang diklaim.
+  - Membedakan jujur **`PDF_VERIFIED`** (kutipan kalimat utuh), **`PDF_SUMMARY`** (ringkasan untuk PDF pindai OCR lama / tabel angka), dan **`DAFTAR_PUSTAKA_ONLY`**.
+- **Upgrade `Sempro_Defense_Studio.html` ke v3.5 (`scripts/build_sempro_studio.py`):**
+  - **Kamus Utuh Pra-Sempro** menggantikan kartu mini 30 detik: pencarian instan, filter kategori & *"Belum Dipahami Saja"*, **`Mode Baca Utuh`** (default) + **`Mode Flashcard 3D`**, cara ucap, analogi, contoh di proposal, alasan penting saat sidang, pelacakan progres `localStorage`, serta kotak **`Asal Sumber Terverifikasi (Cek PDF)`** kontras mode terang/gelap (tetap *backward-compatible* dengan format lama).
+  - Opsi **`--slides-dir`** untuk menanamkan preview slide `WebP/PNG` langsung di tab **Simulasi Paparan** (fallback mulus ke proyektor gelap jika tidak diisi).
+  - Opsi kartu **`meta.schedule`** di tab **Ringkasan** (jadwal resmi, ruang, akses Zoom, dan tata tertib).
+- **Aturan 100% Native Editable & Guardrail PPTX (`canva-craft-playbook.md`, `verify_pptx.py`, `sempro-defense-prep/SKILL.md`):**
+  - Melarang tabel teks/matriks raster PNG datar di Canva/PPTX; wajib membangun elemen teks & shape *native editable* (`>= 10.5 pt`, `13.5–15 pt` ideal di `Lampiran`), dan mencatat aturan `1 px = 0.75 pt` serta kewajiban *commit* setelah `add_page` sebelum `read-design`.
+  - Memperluas deteksi string internal di `verify_pptx.py` (`Sempro_Defense_Studio`, `Citation Vault`, `Literature Matrix`, `segera dilengkapi`, `Revisi: seragamkan`) serta saran diksi formal (`bila` -> `apabila`/`jika`).
+  - Mendukung fleksibilitas durasi paparan **`5'`, `10'`, `15'`, dan `20'`** (termasuk checklist `5 menit` + `Lampiran` diskusi `40 menit`).
+
+---
+
 ## v1.7.0 (2026-12-20) - Examiner-Ready Slides, 20-Min Default & Animated Sempro Studio v2
 
 Pembaruan besar untuk kenyamanan belajar mahasiswa dan profesionalisme slide di depan dosen penguji (lintas **Default STAN**, **Template Sendiri**, dan **Canva**).

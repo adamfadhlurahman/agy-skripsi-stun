@@ -1,17 +1,21 @@
-"""Build self-contained offline interactive Sempro_Defense_Studio.html (v2.0).
+"""Build self-contained offline interactive Sempro_Defense_Studio.html (v3.5).
 
-Warm editorial cream-and-espresso aesthetic inspired by backedbyample.com:
+Warm editorial cream-and-espresso aesthetic:
 - Ambient floating warm mesh orbs, scroll reveals, animated count-ups, SVG progress rings
 - Sliding tab indicator, 3D flashcard flip, smooth accordions, dark/light warm theme
-- Dedicated synced 'Simulasi Paparan' tab (default 20 min, synced via pack.deck_slides)
+- Dedicated synced 'Simulasi Paparan' tab (flexible 5/10/15/20 min, optional WebP/PNG slide previews)
+- Optional official schedule card (Zoom / room / session / dress code via pack.meta.schedule)
 - Comprehensive Q&A cards (>=50 core + 72 universal + 18 bonus) WITH deep notes & follow-up answers
 - Official lecturer portrait support (`photo_data_uri` / `photo_url`) with monogram fallback
-- Zero external CDN dependencies, full keyboard accessibility, localStorage tracking, @media print PDF
+- Full 'Kamus Utuh Pra-Sempro' (search, category filters, Mode Baca Utuh + Flashcard 3D, localStorage
+  mastery tracking, and verified PDF provenance boxes: PDF_VERIFIED / PDF_SUMMARY / Daftar Pustaka)
+- Zero external CDN dependencies, full keyboard accessibility, @media print PDF
 """
 
 from __future__ import annotations
 
 import argparse
+import base64
 import json
 import pathlib
 import sys
@@ -679,9 +683,69 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   .chip-row { display: flex; flex-wrap: wrap; gap: 5px; }
   .chip { font-size: 11px; padding: 3px 9px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); color: var(--ink-soft); }
 
-  /* ---------- Glossary Flip Mini Cards ---------- */
-  .gloss-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
-  .gloss-card { perspective: 1000px; height: 168px; cursor: pointer; }
+  /* ---------- Kamus Utuh Pra-Sempro (Read Mode + Flashcard 3D + Provenance) ---------- */
+  .gloss-toolbar {
+    display: flex; flex-direction: column; gap: 10px;
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 14px 16px; border-radius: var(--radius); margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+  }
+  .gloss-toolbar-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .gloss-search {
+    flex: 1; min-width: 210px; padding: 8px 14px; border-radius: 999px;
+    border: 1px solid var(--border-strong); background: var(--bg); font-size: 13.5px;
+  }
+  .gloss-cat-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .gloss-cat-btn {
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--ink-muted);
+    padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 500;
+    transition: all 0.2s var(--ease);
+  }
+  .gloss-cat-btn.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  [data-theme="dark"] .gloss-cat-btn.active { background: var(--accent); color: #160902; border-color: var(--accent); }
+  .gloss-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; }
+  .gloss-read-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 18px 20px; display: flex; flex-direction: column; gap: 10px;
+    box-shadow: var(--shadow-sm); transition: border-color 0.22s var(--ease), box-shadow 0.22s var(--ease);
+  }
+  .gloss-read-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md); }
+  .gloss-read-card.done { border-left: 4px solid #16A34A; }
+  .gloss-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .gloss-term { font-size: 17px; font-weight: 650; line-height: 1.28; letter-spacing: -0.015em; color: var(--ink); }
+  .gloss-pron { font-size: 11.5px; color: var(--ink-muted); font-style: italic; margin-top: 2px; }
+  .gloss-sec-lbl {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 2px;
+  }
+  .gloss-def { font-size: 13.8px; line-height: 1.56; color: var(--ink-soft); }
+  .gloss-analogy {
+    background: var(--bg-cream); border: 1px solid var(--border); border-left: 3px solid var(--accent-bright);
+    border-radius: 10px; padding: 9px 12px; font-size: 13px; line-height: 1.5; color: var(--ink-soft);
+  }
+  .gloss-why { font-size: 12.6px; line-height: 1.48; color: var(--ink-muted); }
+  .gloss-src-box {
+    background: color-mix(in srgb, var(--surface-2) 82%, #002060 4%);
+    border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px;
+    font-size: 11.8px; line-height: 1.44; display: flex; flex-direction: column; gap: 5px;
+  }
+  .gloss-prop-loc { font-weight: 700; color: #002060; font-size: 11.3px; }
+  [data-theme="dark"] .gloss-prop-loc { color: #93C5FD; }
+  .gloss-src-item { border-left: 2.5px solid #0F766E; padding-left: 7px; color: var(--ink-soft); }
+  .gloss-src-item.sum { border-left-color: #B45309; }
+  .gloss-src-item.unv { border-left-color: #94A3B8; }
+  .gloss-badge-ok { color: #0F766E; font-weight: 700; }
+  .gloss-badge-sum { color: #B45309; font-weight: 700; }
+  [data-theme="dark"] .gloss-badge-ok { color: #5EEAD4; }
+  [data-theme="dark"] .gloss-badge-sum { color: #FCD34D; }
+  .gloss-src-file { font-size: 10.8px; color: var(--ink-muted); word-break: break-word; }
+  .gloss-src-snip { font-family: var(--font-serif); font-size: 11.3px; color: var(--ink-muted); font-style: italic; margin-top: 1px; line-height: 1.48; }
+  .gloss-foot {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    border-top: 1px dashed var(--border); padding-top: 8px; margin-top: auto; font-size: 11.5px; color: var(--ink-muted);
+  }
+  .gloss-grid.flash-mode { grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); }
+  .gloss-grid.flash-mode .gloss-card { perspective: 1000px; height: 278px; cursor: pointer; }
   .gloss-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.55s var(--ease); }
   .gloss-card.flipped .gloss-inner { transform: rotateY(180deg); }
   .gloss-face {
@@ -690,8 +754,17 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     display: flex; flex-direction: column; justify-content: space-between; overflow-y: auto;
   }
   .gloss-front { background: linear-gradient(145deg, var(--surface), var(--bg-cream)); }
-  .gloss-back { background: var(--espresso); color: var(--espresso-ink); transform: rotateY(180deg); font-size: 13px; line-height: 1.5; }
+  .gloss-back { background: var(--espresso); color: var(--espresso-ink); transform: rotateY(180deg); font-size: 12.6px; line-height: 1.48; }
   [data-theme="dark"] .gloss-back { background: #2A170C; color: #FFF6EB; border-color: var(--border-strong); }
+  .sim-preview-img { width: 100%; border-radius: 14px; display: block; box-shadow: 0 12px 30px rgba(0,0,0,0.35); margin-bottom: 14px; }
+  .sched-card {
+    background: linear-gradient(120deg, var(--surface), var(--bg-cream));
+    border: 1px solid var(--border); border-left: 4px solid #002060;
+    border-radius: var(--radius); padding: 18px 22px; margin-top: 18px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px 18px;
+    font-size: 13.5px;
+  }
+  [data-theme="dark"] .sched-card { border-left-color: #93C5FD; }
 
   /* ---------- Responsive ---------- */
   @media (max-width: 980px) {
@@ -787,6 +860,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         </div>
       </div>
     </div>
+
+    <div id="schedWrap"></div>
 
     <div class="section-head reveal">
       <div><div class="section-kicker">Latihan Pembuka</div><h2>Blind Pitch 60 Detik</h2></div>
@@ -980,7 +1055,22 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       </table>
     </div>
     <div class="section-head">
-      <div><div class="section-kicker">Klik Kartu Untuk Membalik</div><h2>Kamus 30 Detik (Bahasa Awam)</h2></div>
+      <div>
+        <div class="section-kicker">Pahami Sebelum Paparan · Dilengkapi Analogi &amp; Sumber PDF</div>
+        <h2 id="glossHeading">Kamus Utuh Pra-Sempro</h2>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center" class="no-print">
+        <span class="pill pill-hijau" id="glossProgressPill">0 / 0 dipahami</span>
+        <button class="btn btn-sm btn-active" id="glossReadBtn">Mode Baca Utuh</button>
+        <button class="btn btn-sm" id="glossFlashBtn">Mode Flashcard</button>
+      </div>
+    </div>
+    <div class="gloss-toolbar no-print">
+      <div class="gloss-toolbar-row">
+        <input type="search" class="gloss-search" id="glossSearch" placeholder="Cari istilah, singkatan, atau konsep asing...">
+        <button class="btn btn-sm" id="glossTodoBtn">Belum Dipahami Saja</button>
+      </div>
+      <div class="gloss-cat-row" id="glossCatRow"></div>
     </div>
     <div class="gloss-grid" id="glossGrid"></div>
   </section>
@@ -1007,11 +1097,13 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 const PACK = __PACK_JSON__;
 const BANK = __BANK_JSON__;
 const PROFILE = __PROFILE_JSON__;
-const STORAGE_KEY = "sempro_studio_v2_" + (PACK.meta?.npm || "default");
+const SLIDE_IMGS = __SLIDE_IMGS_JSON__;
+const STORAGE_KEY = "sempro_studio_v3_5_" + (PACK.meta?.npm || "default");
 
 const state = Object.assign({
   theme: "light",
   qaProgress: {},   // id -> "mastered" | "review"
+  glossDone: {},    // term -> true
   revisions: (PACK.revision_checklist || []).map(r => ({...r})),
   simDone: {}
 }, JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"));
@@ -1020,6 +1112,7 @@ function saveState() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify({
     theme: state.theme,
     qaProgress: state.qaProgress,
+    glossDone: state.glossDone,
     revisions: state.revisions,
     simDone: state.simDone
   }));
@@ -1121,6 +1214,16 @@ function updateMasteryUI() {
 updateMasteryUI();
 
 document.getElementById("pitchText").textContent = meta.blind_pitch_60s || "";
+if (meta.schedule && meta.schedule.day_date) {
+  const sc = meta.schedule;
+  document.getElementById("schedWrap").innerHTML = `
+    <div class="sched-card reveal in">
+      <div><div class="gloss-sec-lbl">Jadwal Resmi</div><strong>${esc(sc.day_date)}</strong><div style="font-size:12px;color:var(--ink-muted)">${esc(sc.session || "")} · ${esc(sc.time_wib || "")}</div></div>
+      <div><div class="gloss-sec-lbl">Ruang &amp; Kelas</div><strong>${esc(sc.breakout_room || "-")}</strong><div style="font-size:12px;color:var(--ink-muted)">${esc(sc.class_name || "")} · ${esc(sc.field || "")}</div></div>
+      ${sc.zoom_meeting_id ? `<div><div class="gloss-sec-lbl">Akses Zoom</div><strong>ID ${esc(sc.zoom_meeting_id)}</strong><div style="font-size:12px;color:var(--ink-muted)">Pass: ${esc(sc.zoom_passcode || "-")} · ${esc(sc.zoom_name_format || "")}</div></div>` : ""}
+      ${sc.dress_code ? `<div><div class="gloss-sec-lbl">Tata Tertib</div><div>${esc(sc.dress_code)}</div><div style="font-size:11.5px;color:var(--ink-muted)">${esc(sc.ref_regulation || "")}</div></div>` : ""}
+    </div>`;
+}
 let pitchTimer = null, pitchLeft = 60;
 document.getElementById("btnPitchTimer").addEventListener("click", () => {
   const btn = document.getElementById("btnPitchTimer");
@@ -1172,7 +1275,23 @@ function renderSim() {
   document.getElementById("simCode").textContent = s.code || `Slide ${s.index}`;
   document.getElementById("simSection").textContent = s.section || "";
   document.getElementById("simTitle").textContent = s.title || "";
-  document.getElementById("simBullets").innerHTML = (s.bullets || []).map(b => `<li>${esc(b)}</li>`).join("");
+  const imgSrc = SLIDE_IMGS && SLIDE_IMGS[String(s.index)];
+  const stageTop = document.getElementById("simBullets");
+  const prevImg = document.getElementById("simImgPreview");
+  if (imgSrc) {
+    if (!prevImg) {
+      const im = document.createElement("img");
+      im.id = "simImgPreview"; im.className = "sim-preview-img"; im.alt = "Preview slide";
+      stageTop.parentElement.insertBefore(im, stageTop);
+    }
+    document.getElementById("simImgPreview").src = imgSrc;
+    document.getElementById("simImgPreview").style.display = "block";
+    stageTop.style.display = "none";
+  } else {
+    if (prevImg) prevImg.style.display = "none";
+    stageTop.style.display = "flex";
+    stageTop.innerHTML = (s.bullets || []).map(b => `<li>${esc(b)}</li>`).join("");
+  }
   document.getElementById("simScript").textContent = s.script || "(Tidak ada naskah tutur pada slide ini.)";
   document.getElementById("simScriptBox").style.display = showScript ? "block" : "none";
   document.getElementById("simNextCue").textContent = next ? `Berikutnya: ${next.code} · ${next.title.slice(0,48)}` : "Akhir dari seluruh slide.";
@@ -1432,21 +1551,152 @@ document.getElementById("vaultBody").innerHTML = vault.map(v => `
   </tr>
 `).join("");
 
-document.getElementById("glossGrid").innerHTML = (PACK.glossary_30s || []).map(g => `
-  <div class="gloss-card" onclick="this.classList.toggle('flipped')">
-    <div class="gloss-inner">
-      <div class="gloss-face gloss-front">
-        <span class="pill pill-info" style="align-self:flex-start">Istilah Kunci</span>
-        <div style="font-size:18px;font-weight:600;letter-spacing:-0.015em;line-height:1.25">${esc(g.term)}</div>
-        <div style="font-size:11.5px;color:var(--ink-muted)">Klik untuk definisi 30 detik →</div>
+/* ---------- Tab 6: Kamus Utuh Pra-Sempro (Search + Filter + Provenance) ---------- */
+const glossaryItems = PACK.glossary_30s || [];
+const glossCats = ["Semua", ...new Set(glossaryItems.map(g => g.category || "Umum"))];
+let glossCat = "Semua", glossMode = "read", glossTodoOnly = false;
+
+function renderGlossSources(g, compact) {
+  const parts = [];
+  if (g.proposal_loc) {
+    parts.push(`<div class="gloss-prop-loc">${esc(g.proposal_loc)}</div>`);
+  }
+  (g.sources || []).forEach(s => {
+    if (s.status === "PDF_VERIFIED" && s.pdf_page) {
+      parts.push(`<div class="gloss-src-item">
+        <div><strong>${esc(s.label)}</strong> · <span class="gloss-badge-ok">✓ hal. PDF ${s.pdf_page}${s.total_pages ? "/" + s.total_pages : ""}</span></div>
+        ${compact ? "" : `<div class="gloss-src-file">${esc(s.file || "")}</div>`}
+        ${(!compact && s.excerpt) ? `<div class="gloss-src-snip">“${esc(s.excerpt)}”</div>` : ""}
+      </div>`);
+    } else if (s.status === "PDF_SUMMARY" && s.pdf_page) {
+      parts.push(`<div class="gloss-src-item sum">
+        <div><strong>${esc(s.label)}</strong> · <span class="gloss-badge-sum">≈ Ringkasan hal. PDF ${s.pdf_page}${s.total_pages ? "/" + s.total_pages : ""}</span></div>
+        ${compact ? "" : `<div class="gloss-src-file">${esc(s.file || "")}</div>`}
+        ${(!compact && s.excerpt) ? `<div class="gloss-src-snip" style="font-style:normal">${esc(s.excerpt)}</div>` : ""}
+      </div>`);
+    } else {
+      parts.push(`<div class="gloss-src-item unv"><strong>${esc(s.label)}</strong> · <span style="opacity:.75">Daftar Pustaka</span></div>`);
+    }
+  });
+  if (g.source_note) {
+    parts.push(`<div style="font-size:11px;color:var(--ink-muted);font-style:italic">${esc(g.source_note)}</div>`);
+  }
+  return parts.length ? `<div class="gloss-src-box"><div class="gloss-sec-lbl" style="color:#0F766E;margin-bottom:0">Asal Sumber Terverifikasi (Cek PDF)</div>${parts.join("")}</div>` : "";
+}
+
+function updateGlossProgress() {
+  const doneCnt = glossaryItems.filter(g => state.glossDone[g.term]).length;
+  document.getElementById("glossProgressPill").textContent = `${doneCnt} / ${glossaryItems.length} dipahami`;
+  document.getElementById("glossHeading").textContent = `Kamus Utuh Pra-Sempro (${glossaryItems.length} Istilah)`;
+}
+
+function renderGlossCats() {
+  document.getElementById("glossCatRow").innerHTML = glossCats.map(c =>
+    `<button class="gloss-cat-btn ${glossCat===c?'active':''}" data-gc="${esc(c)}">${esc(c)}</button>`
+  ).join("");
+  document.querySelectorAll(".gloss-cat-btn").forEach(b => b.addEventListener("click", () => {
+    glossCat = b.dataset.gc; renderGlossCats(); renderGlossary();
+  }));
+}
+
+window.toggleGlossDone = (term) => {
+  state.glossDone[term] = !state.glossDone[term];
+  saveState(); updateGlossProgress(); renderGlossary();
+};
+
+function renderGlossary() {
+  const kw = (document.getElementById("glossSearch").value || "").trim().toLowerCase();
+  const filtered = glossaryItems.filter(g => {
+    if (glossCat !== "Semua" && (g.category || "Umum") !== glossCat) return false;
+    if (glossTodoOnly && state.glossDone[g.term]) return false;
+    if (kw) {
+      const hay = [g.term, g.simple_def, g.analogy, g.example_proposal, g.why_it_matters, g.proposal_loc, g.context_in_proposal].join(" ").toLowerCase();
+      if (!hay.includes(kw)) return false;
+    }
+    return true;
+  });
+  const grid = document.getElementById("glossGrid");
+  grid.classList.toggle("flash-mode", glossMode === "flash");
+
+  if (!filtered.length) {
+    grid.innerHTML = `<div class="card" style="grid-column:1/-1">Tidak ada istilah yang cocok dengan filter saat ini.</div>`;
+    return;
+  }
+
+  if (glossMode === "read") {
+    grid.innerHTML = filtered.map(g => {
+      const isDone = !!state.glossDone[g.term];
+      const safeKey = esc(g.term).replace(/'/g, "\\'");
+      return `
+        <article class="gloss-read-card ${isDone ? 'done' : ''}">
+          <div class="gloss-head">
+            <div>
+              <div class="gloss-term">${esc(g.term)}</div>
+              ${g.pronunciation ? `<div class="gloss-pron">Cara ucap: ${esc(g.pronunciation)}</div>` : ""}
+            </div>
+            <span class="pill pill-info" style="flex-shrink:0">${esc(g.category || "Istilah")}</span>
+          </div>
+          <div>
+            <div class="gloss-sec-lbl">Arti Bahasa Awam</div>
+            <div class="gloss-def">${esc(g.simple_def)}</div>
+          </div>
+          ${g.analogy ? `<div class="gloss-analogy"><strong>Analogi:</strong> ${esc(g.analogy)}</div>` : ""}
+          ${g.example_proposal ? `<div><div class="gloss-sec-lbl">Di Proposal Kamu</div><div class="gloss-def" style="font-size:13px">${esc(g.example_proposal)}</div></div>` : ""}
+          ${g.why_it_matters ? `<div class="gloss-why"><strong>Kenapa penting saat sidang:</strong> ${esc(g.why_it_matters)}</div>` : ""}
+          ${renderGlossSources(g, false)}
+          <div class="gloss-foot">
+            <span>${esc(g.context_in_proposal || "")}</span>
+            <button class="btn btn-sm ${isDone ? 'btn-primary' : ''}" onclick="toggleGlossDone('${safeKey}')">${isDone ? '✓ Sudah Paham' : 'Tandai Paham'}</button>
+          </div>
+        </article>`;
+    }).join("");
+  } else {
+    grid.innerHTML = filtered.map(g => `
+      <div class="gloss-card" onclick="this.classList.toggle('flipped')">
+        <div class="gloss-inner">
+          <div class="gloss-face gloss-front">
+            <span class="pill pill-info" style="align-self:flex-start">${esc(g.category || "Istilah Kunci")}</span>
+            <div>
+              <div style="font-size:17px;font-weight:600;letter-spacing:-0.015em;line-height:1.25">${esc(g.term)}</div>
+              ${g.pronunciation ? `<div class="gloss-pron">${esc(g.pronunciation)}</div>` : ""}
+            </div>
+            <div style="font-size:11.5px;color:var(--ink-muted)">Klik untuk membalik kartu →</div>
+          </div>
+          <div class="gloss-face gloss-back">
+            <div>
+              <strong style="color:#FFA26E;display:block;margin-bottom:5px">${esc(g.term)}</strong>
+              <div>${esc(g.simple_def)}</div>
+              <div style="font-size:11.2px;opacity:.9;margin-top:6px;border-top:1px solid rgba(255,255,255,0.18);padding-top:5px">${g.proposal_loc ? `<div><strong>${esc(g.proposal_loc)}</strong></div>` : ""}${(g.sources || []).map(s => `<div>• ${esc(s.label)}${s.pdf_page ? ` (hal. PDF ${s.pdf_page})` : ""}</div>`).join("") || (g.source_note ? `<div>${esc(g.source_note)}</div>` : "")}</div>
+            </div>
+            <div style="font-size:10.5px;opacity:.68;margin-top:6px">${esc(g.context_in_proposal || "")}</div>
+          </div>
+        </div>
       </div>
-      <div class="gloss-face gloss-back">
-        <div><strong style="color:#FFA26E;display:block;margin-bottom:6px">${esc(g.term)}</strong>${esc(g.simple_def)}</div>
-        <div style="font-size:11px;opacity:.72;margin-top:8px">${esc(g.context_in_proposal || "")}</div>
-      </div>
-    </div>
-  </div>
-`).join("");
+    `).join("");
+  }
+}
+
+document.getElementById("glossReadBtn").addEventListener("click", () => {
+  glossMode = "read";
+  document.getElementById("glossReadBtn").classList.add("btn-active");
+  document.getElementById("glossFlashBtn").classList.remove("btn-active");
+  renderGlossary();
+});
+document.getElementById("glossFlashBtn").addEventListener("click", () => {
+  glossMode = "flash";
+  document.getElementById("glossFlashBtn").classList.add("btn-active");
+  document.getElementById("glossReadBtn").classList.remove("btn-active");
+  renderGlossary();
+});
+document.getElementById("glossTodoBtn").addEventListener("click", () => {
+  glossTodoOnly = !glossTodoOnly;
+  document.getElementById("glossTodoBtn").classList.toggle("btn-active", glossTodoOnly);
+  renderGlossary();
+});
+document.getElementById("glossSearch").addEventListener("input", renderGlossary);
+updateGlossProgress();
+renderGlossCats();
+renderGlossary();
 
 /* ---------- Tab 7: Revision Tracker ---------- */
 function renderRev() {
@@ -1505,21 +1755,48 @@ requestAnimationFrame(() => { moveTabIndicator(); triggerReveals(); });
 """
 
 
+def load_slide_images(slides_dir: str) -> dict[str, str]:
+    """Encode slide_01.webp/png .. slide_N.webp/png as base64 data URIs for offline preview."""
+    if not slides_dir:
+        return {}
+    folder = pathlib.Path(slides_dir)
+    if not folder.exists():
+        return {}
+    imgs: dict[str, str] = {}
+    import re
+    for path in sorted(folder.iterdir()):
+        if path.suffix.lower() not in {".webp", ".png", ".jpg", ".jpeg"}:
+            continue
+        m = re.search(r"(\d+)", path.stem)
+        if not m:
+            continue
+        idx = str(int(m.group(1)))
+        mime = "image/webp" if path.suffix.lower() == ".webp" else (
+            "image/png" if path.suffix.lower() == ".png" else "image/jpeg"
+        )
+        b64 = base64.b64encode(path.read_bytes()).decode("ascii")
+        imgs[idx] = f"data:{mime};base64,{b64}"
+    return imgs
+
+
 def build_studio(
     pack_path: pathlib.Path,
     bank_path: pathlib.Path,
     out_path: pathlib.Path,
     profile_path: str = "",
+    slides_dir: str = "",
 ) -> None:
     pack = json.loads(pack_path.read_text(encoding="utf-8"))
     bank = json.loads(bank_path.read_text(encoding="utf-8"))
     profile = load_json_optional(profile_path) or {}
+    slide_imgs = load_slide_images(slides_dir)
 
     html = (
         HTML_TEMPLATE
         .replace("__PACK_JSON__", safe_embed_json(pack))
         .replace("__BANK_JSON__", safe_embed_json(bank))
         .replace("__PROFILE_JSON__", safe_embed_json(profile))
+        .replace("__SLIDE_IMGS_JSON__", safe_embed_json(slide_imgs))
     )
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(html, encoding="utf-8")
@@ -1527,16 +1804,19 @@ def build_studio(
     print(
         f"     core_qa={len(pack.get('questions', []))} | "
         f"deck_slides={len(pack.get('deck_slides', []))} | "
+        f"slide_imgs={len(slide_imgs)} | "
+        f"glossary={len(pack.get('glossary_30s', []))} | "
         f"bank={len(bank.get('core_sempro_patterns', []))}+{len(bank.get('bonus_optional_patterns', []))} | "
         f"dosen={len(profile.get('examiner_panels', []))}"
     )
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Build offline interactive Sempro_Defense_Studio.html (v2.0)")
+    parser = argparse.ArgumentParser(description="Build offline interactive Sempro_Defense_Studio.html (v3.5)")
     parser.add_argument("--pack", required=True, help="Path to sempro_defense_pack.json")
     parser.add_argument("--bank", required=True, help="Path to sempro_pattern_bank.json")
     parser.add_argument("--profile", default="", help="Optional path to private dosen_pembahas_profile.json")
+    parser.add_argument("--slides-dir", default="", help="Optional directory of slide_01.webp/png previews")
     parser.add_argument("--out", required=True, help="Output HTML path")
     args = parser.parse_args()
 
@@ -1549,7 +1829,7 @@ def main() -> int:
         print(f"[ERROR] Bank file not found: {bank_p}", file=sys.stderr)
         return 1
 
-    build_studio(pack_p, bank_p, pathlib.Path(args.out), args.profile)
+    build_studio(pack_p, bank_p, pathlib.Path(args.out), args.profile, args.slides_dir)
     return 0
 
 

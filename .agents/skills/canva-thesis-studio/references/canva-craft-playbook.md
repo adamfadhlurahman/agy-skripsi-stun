@@ -12,7 +12,7 @@ Canva MCP `format_text` applies formatting to the **entire** text element (not p
   - Element A (Heading / Kicker): `bold`, primary or accent color, clear vertical margin below.
   - Element B (Body / Description): `regular`, dark neutral or muted slate, relaxed line height.
 - **Be honest about `font_family`:** Some Canva MCP `format_text` schemas do not expose `font_family`. Match the template's sizes, weights, colors, and alignment faithfully, and let the student know they can swap the deck's font in Canva UI in ~10 seconds (or switch to **Sub-Path 3B / Track 2 `.pptx`** when exact font locking is required).
-- **Legible floor:** Body/bullet `>= 10.5 pt` (`10.0 pt` hard floor); keep kickers/badges wide enough so short labels never wrap awkwardly onto two lines.
+- **Legible floor & export scale:** On a standard `1920x1080` Canva canvas exported to `20x11.25 in` PPTX, **`1 px = 0.75 pt`** (`18 px = 13.5 pt`, `14 px = 10.5 pt`). Keep body/bullet text **`>= 10.5 pt`** (`13.5–15 pt` preferred on dense `Lampiran` matrices) and kickers/badges wide enough so short labels never wrap awkwardly onto two lines.
 
 ---
 
@@ -81,7 +81,15 @@ When using Canva MCP `create-upload-url` to upload local PNG charts or illustrat
 
 ---
 
-## 7. Art-Director Critic Gate (Mandatory Before Preview & Commit)
+## 7. Native Editable Slides Only & `add_page` Commit Rule
+
+- **Zero flat PNG text tables:** Never render dense text matrices, *Benang Merah* tables, literature comparisons, or data-readiness checklists as flat raster PNG images dropped onto Canva slides. Students cannot edit them during last-minute advisor revisions and text becomes tiny on projectors. Always build **100% native editable shapes and text boxes**, and **split cramped content across extra `Lampiran` slides** (e.g., 1 topic per slide at `13.5–15 pt` body) rather than squeezing two dense tables onto one page.
+- **`add_page` transaction quirk:** Canva MCP `read-design` validates `page_indices` against the **committed** page count. After calling `add_page`, call `edit-design(finalize="commit")` first, then open a fresh transaction to inspect the new `page_id`s and populate them cleanly.
+- **Avoid internal workflow leaks on visible slides:** Never display strings such as `Sempro_Defense_Studio`, `Citation Vault`, `Literature Matrix`, PDF counts, `segera dilengkapi`, or `Revisi: seragamkan` on slides visible to examiners.
+
+---
+
+## 8. Art-Director Critic Gate (Mandatory Before Preview & Commit)
 
 Never present the very first draft directly to the user for commit. After staging edits inside a transaction with `finalize: "keep_open"`, inspect the rendered **thumbnail of every modified page** and grade it strictly as both a **thesis examiner** and a **design critic**:
 

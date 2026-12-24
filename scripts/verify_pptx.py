@@ -44,7 +44,13 @@ PRONOUN_RE = re.compile(r"\b(saya|aku|kita|kami|anda)\b", re.IGNORECASE)
 CITATION_RE = re.compile(r"\[(\d+(?:[–,-]\d+)*)\]")
 ASCII_MATH_RE = re.compile(r"(?:\bCO2e?\b|<=|>=|!=)")
 FOOTER_TIMER_RE = re.compile(r"(?:·|\|)\s*\d{1,2}:\d{2}\b")
-INTERNAL_META_RE = re.compile(r"(?:skor\s+audit|0\s+pronoun|0\s+em-?dash|catatan\s+audit\s+pra-?sempro|basis\s+proposal\s+v\d|slide\s+backup)", re.IGNORECASE)
+INTERNAL_META_RE = re.compile(
+    r"(?:skor\s+audit|0\s+pronoun|0\s+em-?dash|catatan\s+audit\s+pra-?sempro|basis\s+proposal\s+v\d|"
+    r"slide\s+backup|sempro_defense_studio|citation\s+vault|literature\s+matrix|segera\s+dilengkapi|"
+    r"revisi:\s*seragamkan)",
+    re.IGNORECASE,
+)
+INFORMAL_COND_RE = re.compile(r"\bbila\b", re.IGNORECASE)
 
 
 def _expand_citation_tokens(text: str) -> set[int]:
@@ -196,6 +202,11 @@ def audit_pptx(
                         warnings.append(
                             f"Slide {s_idx} shape[{shp_idx}]: internal meta-jargon '{meta_hit.group(0)}' on slide '{full_p[:60]}'. "
                             "Move audit/draft notes into Sempro_Defense_Studio.html and label appendices 'Lampiran'."
+                        )
+                    bila_hit = INFORMAL_COND_RE.search(full_p)
+                    if bila_hit and s_idx >= 2:
+                        warnings.append(
+                            f"Slide {s_idx} shape[{shp_idx}]: prefer 'apabila'/'jika' over 'bila' in '{full_p[:60]}'."
                         )
                     if not is_footer_or_source and full_p.count("|") >= 2:
                         errors.append(

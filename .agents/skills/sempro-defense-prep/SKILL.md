@@ -28,7 +28,7 @@ Always filter pattern templates by `all` + the student's detected method tag(s) 
 
 ## 2. Three Simple Questions Before Building (Only Ask What's Missing)
 
-1. **Durasi paparan Sempro:** Default **`20 menit`** (konfirmasi bila prodi memberi `10`, `12`, atau `15` menit). Timer HANYA diletakkan di Speaker Notes dan tab `Simulasi Paparan` di HTML Studio, **tidak pernah ditampilkan di wajah slide**.
+1. **Durasi paparan Sempro:** Default **`20 menit`** (konfirmasi bila prodi menetapkan **`5 menit`**, `10`, `12`, atau `15` menit). Timer HANYA diletakkan di Speaker Notes dan tab `Simulasi Paparan` di HTML Studio, **tidak pernah ditampilkan di wajah slide**. Untuk format **`5 menit` ketat (~550–650 kata lisan)**, fokuskan slide inti pada *Latar Belakang & Gap*, *RM & Tujuan*, *Kerangka Pikir*, *Metode & Alasan*, serta *Kontribusi*, lalu siapkan **`Lampiran` 100% native editable** khusus sesi diskusi (Benang Merah, Metode vs Alternatif, Pembeda 2–3 Riset Terdahulu, dan Kesiapan Akses Data).
 2. **Nama *Dosen Pembahas* / Penguji (opsional):** Jelaskan jujur bahwa kalau sudah diumumkan, agent bisa meriset **latar belakang akademik publik** dosen (fokus riset, metode yang sering dipakai, regulasi terkait) untuk menyiapkan strategi argumen yang lebih tajam. **Semua data nama dosen disimpan 100% lokal** di `03. Drafts/dosen_pembahas_profile.json` (otomatis diabaikan `.gitignore` agar tidak pernah bocor ke Git).
 3. **Catatan gaya dosen dari senior (opsional):** Jika mahasiswa punya catatan pribadi gaya bertanya pembahasnya, agent merangkumnya secara lokal di tab *Tips Dosen Pembahas*. Jika belum tahu siapa pengujinya, lewati saja tanpa memblokir proses.
 
@@ -71,7 +71,11 @@ Using [`references/sempro_pattern_bank.json`](./references/sempro_pattern_bank.j
 2. **Build `golden_thread`** (1 row per `RM1..RMk`: `RM -> Tujuan -> Teori/Regulasi -> Variabel/Kriteria -> Data -> Metode -> Ekspektasi Output -> status`).
 3. **Build `method_alternatives`** (2-4 sharp comparisons answering *"Mengapa metode A dan bukan B?"* tailored strictly to the student's method).
 4. **Build `citation_vault`** (*"Tunjukkan Kalimat Aslinya!"*): 5-10 highest-risk claims mapped directly to verified local PDF filenames in `01. Literature/`, exact page number, and real excerpt/paraphrase. **Never fabricate a page number or quote!** If a PDF is not yet downloaded locally, label clearly `"PDF belum ada di 01. Literature/ (segera unduh sebelum Sempro)"`.
-5. **Build `glossary_30s`**: 8-12 key technical/foreign terms explained in 1 crisp plain-Indonesian sentence (*Explain Like I'm 5* style).
+5. **Build `glossary_30s` (Kamus Utuh Pra-Sempro, Anti-Halu & Terverifikasi PDF):** Bangun kamus istilah asing/teknis/akuntansi/metode yang komprehensif (minimal 12–50+ istilah sesuai kepadatan proposal) sehingga mahasiswa pemula benar-benar paham sebelum paparan. Untuk setiap istilah sertakan: `category`, `pronunciation`, `simple_def` (bahasa awam), `analogy`, `example_proposal`, `why_it_matters`, `proposal_loc` (halaman cetak & subbab **Daftar Isi** resmi, **bukan** `1.6 Sistematika Penulisan Skripsi`), dan `sources` (array kutipan **kalimat utuh substantif** dari PDF lokal `01. Literature/` dengan status `PDF_VERIFIED` — atau jujur `PDF_SUMMARY` untuk hasil pindai OCR lama / tabel angka, dan `DAFTAR_PUSTAKA_ONLY` bila belum ada PDF lokal). **Jalankan audit wajib:**
+   ```powershell
+   python scripts/verify_glossary_sources.py --pack "03. Drafts/sempro_defense_pack.json" --lit-dir "01. Literature" --audit
+   ```
+   *(Jangan pernah mengutip baris header penulis, email, kode JEL, katalog perpustakaan, daftar isi, atau potongan tengah kata!)*
 6. **Build `bonus_current_issue`** (separate **`Biru` tab**, 6-10 relevant items): Verified current public-finance/policy issues + core program concepts tied lightly to the topic, with explicit `verify_note` reminding the student to double-check latest APBN/regulation figures before Sempro day.
 7. **Build `blind_pitch_60s`**: 4-5 concise sentences summarizing *Fenomena -> Gap -> RM -> Metode/Data -> Batasan*, ready to practice without looking at slides.
 8. **Seed `revision_checklist`**: Actionable pre-Sempro items pulled straight from `sempro_audit_report.json` (plus space for the student to add examiner revision notes during Sempro).
@@ -88,7 +92,7 @@ This single self-contained warm-editorial HTML file (zero server, zero external 
 - **Tab 3 · Bank Q&A Inti (`>= 50`):** Dual view (**Mode Baca** + **Flashcard 3D** + **Mock-Sidang Acak**), instant search/filters, comprehensive `answer_oral` + expandable `answer_deep` + `followup_trap` & **`followup_answer`**, persisted mastery tracking (`localStorage`).
 - **Tab 4 · Pola Arsip (`72 + 18`):** All 72 universal core patterns + 18 optional `biru` bonus patterns, **every single one equipped with comprehensive `model_answer` + `followup_answer`**!
 - **Tab 5 · Panel Dosen (Privat / Lokal):** Editorial portrait cards with official `photo_data_uri` / `photo_url` (or clean monogram fallback), academic background, framing strategies, watch-outs, and likely probe angles.
-- **Tab 6 · Bukti & Kamus:** Exact *Citation Proof Vault* PDF/page table + *Kamus 30 Detik* interactive 3D flip cards.
+- **Tab 6 · Bukti & Kamus:** Exact *Citation Proof Vault* PDF/page table + **Kamus Utuh Pra-Sempro** (search, filter kategori & *"Belum Dipahami"*, `Mode Baca Utuh` default + `Mode Flashcard 3D`, analogi, cara ucap, contoh di proposal, progres `localStorage`, dan kotak **`Asal Sumber Terverifikasi (Cek PDF)`** ber-badge `PDF_VERIFIED` / `PDF_SUMMARY` / `Daftar Pustaka`).
 - **Tab 7 · Revisi Sempro:** Interactive checklist (`Belum / Proses / Selesai`), add examiner notes live during Sempro, 1-click **Export JSON / Markdown**, and **1-click `Cetak PDF`** (`@media print`).
 
 ### Step E: Sync With `Proposal_Presentation.pptx` (`Phase 5B`) & Hand Off Simply
