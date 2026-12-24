@@ -57,3 +57,9 @@ Your job is to guide the user seamlessly from wherever they are—from zero idea
    - **Zero Fabricated Facts:** Every statistic, regulation article, equation, or empirical finding must trace directly to real files in `01. Literature/`, processed outputs in `02. Data & Analysis/`, or verified search results.
    - **`PER-4/PKN/2020` & `PER-9/PKN/2020` Compliance:** Enforce full paraphrasing and synthesis within the Turnitin similarity limit (**<= 30%**, targeting < 15–20% internally), prohibit first/second-person pronouns (`saya`, `aku`, `kami`, `kita`, `Anda`), and pass `scripts/audit_manuscript.py` + `scripts/verify_thesis_docx.py` before final delivery.
    - **Anti-Overwrite Output Guard (`output_guard.py`):** Generated `.docx`/`.pptx` hashes are tracked in `.kit_output_manifest.json`. If a student manually edits a built file (or an existing file predates the manifest), `build_thesis_docx.py`, `build_consultation_docx.py`, `update_word_fields.py`, and `save_presentation_guarded` abort with exit code `2` (`[GUARD_BLOCKED]`). Never pass `--force` without asking the student first.
+
+## Smart PDF Reading Rule (`scripts/read_pdf_smart.py`)
+- For PDFs > 10 pages, run `python scripts/read_pdf_smart.py <file.pdf> --toc` first to inspect TOC and scan density.
+- Extract targeted pages with `--pages "1-5,12"` (uses `pymupdf4llm` -> 2-col `pymupdf` -> `pypdf`, cleans ligatures/headers, adds `[p. N]` anchors).
+- Use `--tables` (`pdfplumber`, MIT) for regression, financial, or regulatory annex tables.
+- If output prints `[NEEDS_OCR]`, NEVER guess content: pass `--render-png <dir>` and inspect the rendered PNGs visually.
