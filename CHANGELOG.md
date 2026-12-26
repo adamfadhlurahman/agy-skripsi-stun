@@ -4,6 +4,20 @@ Semua perubahan nyata dicatat berdasarkan riwayat commit di repository `adamfadh
 
 ---
 
+## v1.8.2 (2026-12-26) - Open-Access-First Auto-Download & Local-PDF Citation Gate
+
+Menutup celah bug pencarian jurnal yang sebelumnya membiarkan agen mengambil paper berbayar/abstract-only tanpa PDF lokal.
+
+- **Upgrade `scripts/search_papers.py` v2.0 (MIT, stdlib-only):**
+  - Default kini mengaktifkan **`--oa-only`** dan **`--download`** otomatis ke `01. Literature/` (override eksplisit: `--include-paywalled` / `--no-download`).
+  - **5-layer legal OA waterfall:** seluruh `locations[]` OpenAlex, transformasi URL repositori legal (`arXiv`, `Europe PMC`/`PMC`, `bioRxiv`/`medRxiv`, `HAL`, `OJS` view->download), Semantic Scholar Graph API (`openAccessPdf`), Unpaywall opsional (`--unpaywall-email` / `UNPAYWALL_EMAIL`), dan deteksi `<meta name="citation_pdf_url">` pada laman OJS/DSpace/ePrints.
+  - Memperbaiki *crash* `NoneType.lower()` saat `oa_url: null` dan menambahkan pengayaan OA OpenAlex/CrossRef pada `--doi`.
+  - Validasi biner ketat (`%PDF-` magic header, `>= 10 KB`, penulisan atomik, menolak halaman HTML/paywall) + deduplikasi cache (`LOCAL_CACHED`).
+  - Menulis `01. Literature/_download_manifest.json` dan membatasi ekspor `zotero_map.json`/`.ris`/`.bib` **hanya untuk PDF lokal terverifikasi** secara default (`--export-unverified` untuk override).
+- **Local-First Paper Gate (`AGENTS.md`, `.agents/rules/thesis-guard.md`, `docs/ECOSYSTEM_SETUP.md`):** wajib membaca PDF dari disk lokal via `read_pdf_smart.py`; **tidak ada PDF lokal = tidak disitasi** kecuali diunggah mahasiswa atau disetujui secara eksplisit dengan label `[ABSTRACT_ONLY]`. Paper `PAYWALLED` / `FAILED_OA_UNAVAILABLE` wajib dilaporkan **sebelum** menulis.
+
+---
+
 ## v1.8.1 (2026-12-24) - Reliable & Accurate Offline Lecturer Portraits
 
 Memperbaiki masalah foto dosen yang tidak muncul pada sebagian pengguna `Sempro_Defense_Studio.html` akibat tautan eksternal (`photo_url`) yang diblokir *firewall*/offline atau token `?itok=` Drupal yang berubah, tanpa mengorbankan akurasi identitas dosen.
