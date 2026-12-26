@@ -4,6 +4,24 @@ Semua perubahan nyata dicatat berdasarkan riwayat commit di repository `adamfadh
 
 ---
 
+## v1.8.3 (2026-12-26) - All-Device Responsive Sempro Studio v3.6 & Multi-Device Share / Local Wi-Fi QR
+
+Memperbarui `Sempro_Defense_Studio.html` agar nyaman dipakai penuh di HP, tablet, maupun desktop tanpa potongan layout, sekaligus menambahkan opsi berbagi & pindah progres lintas perangkat tanpa konfigurasi rumit.
+
+- **Responsivitas penuh 3-tier & perbaikan UX sentuh (`scripts/build_sempro_studio.py` v3.6):**
+  - Mendukung *safe-area insets* (`viewport-fit=cover`, `env(safe-area-inset-*)`), `overflow-x: clip`, `min-width: 0`, `overflow-wrap: anywhere`, dan **zero horizontal overflow** terverifikasi di `360px`, `500px`, `768px`, `1024px`, dan `1280px`.
+  - **Reflow 3-state untuk tablet & HP:** grid `Panel Dosen` & `grid-3` kini memakai `3 -> 2 -> 1` kolom; tabel lebar (`Matriks Benang Merah` & `Citation Proof Vault`) otomatis berubah menjadi **kartu berlabel** di layar `<= 720px` (tetap kembali menjadi tabel normal di tablet/desktop/cetak PDF).
+  - **Tab `Simulasi Paparan` lebih nyaman di HP/tablet:** kartu kontrol timer & tombol `Sebelumnya / Mulai / Lanjut` otomatis pindah ke atas preview slide dalam tata letak ringkas, dengan target sentuh `>= 44 px` dan auto-scroll dot slide aktif.
+  - **Perbaikan Flashcard 3D (`Bank Q&A` & `Kamus Utuh`):** beralih dari `position: absolute` ke **CSS Grid stacking (`grid-area: 1 / 1`)** sehingga kartu otomatis mengikuti tinggi konten tanpa teks terpotong, plus gestur **swipe kiri/kanan** di HP dan `pointer-events` aman.
+  - **Aksesibilitas & kontras WCAG AA:** aksen mode terang `#C2410C` (`>= 4.65:1` di semua latar), `var(--accent-ink)` pada tombol aktif mode gelap (`7.30:1`), `font-size: 16px` pada input HP (mencegah *auto-zoom* iOS), `aria-label` lengkap, inline SVG favicon, dan perbaikan event delegation `data-term` pada Kamus Utuh.
+- **Berbagi & pindah perangkat super simpel (Modal `Bagikan / HP` + `scripts/share_sempro.py`):**
+  - **1-klik Unduh HTML Offline** lengkap dengan centang opsional **"Sertakan progres latihan saat ini"** (menanamkan snapshot `semproSeedState` ke dalam salinan `.html`).
+  - **Web Share API (`Kirim Langsung`)** otomatis aktif di browser yang mendukung share file ke WhatsApp/Telegram/AirDrop/Drive.
+  - **Export / Import Progres JSON** untuk menyinkronkan penguasaan Q&A, Kamus, Simulasi, dan Tracker Revisi antara laptop dan HP.
+  - **Skrip baru `scripts/share_sempro.py` (stdlib-only, zero pip install) + flag `--serve-qr`:** membuat server Wi-Fi lokal read-only (hanya menyajikan 1 file HTML target, rute lain `404`) lengkap dengan **QR Code SVG/ASCII pure-Python** (terverifikasi ISO/IEC 18004) yang otomatis tampil di laman `/__share` maupun di dalam modal `Bagikan / HP`.
+
+---
+
 ## v1.8.2 (2026-12-26) - Open-Access-First Auto-Download & Local-PDF Citation Gate
 
 Menutup celah bug pencarian jurnal yang sebelumnya membiarkan agen mengambil paper berbayar/abstract-only tanpa PDF lokal.

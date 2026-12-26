@@ -1,15 +1,19 @@
-"""Build self-contained offline interactive Sempro_Defense_Studio.html (v3.5).
+"""Build self-contained offline interactive Sempro_Defense_Studio.html (v3.6).
 
-Warm editorial cream-and-espresso aesthetic:
+Warm editorial cream-and-espresso aesthetic, fully responsive across phones,
+tablets, and desktops with built-in multi-device sharing:
 - Ambient floating warm mesh orbs, scroll reveals, animated count-ups, SVG progress rings
-- Sliding tab indicator, 3D flashcard flip, smooth accordions, dark/light warm theme
+- Sliding tab indicator (auto-scroll active tab), 3D auto-sizing flashcard flip + swipe
+- Tablet & mobile reflow (3-state grids, card-reflow tables, compact transport bar, >=44px targets)
+- Multi-device Share modal: 1-click offline HTML download (with optional progress snapshot),
+  Web Share API file transfer, Progress Export/Import JSON, and live QR via --serve-qr
 - Dedicated synced 'Simulasi Paparan' tab (flexible 5/10/15/20 min, optional WebP/PNG slide previews)
 - Optional official schedule card (Zoom / room / session / dress code via pack.meta.schedule)
 - Comprehensive Q&A cards (>=50 core + 72 universal + 18 bonus) WITH deep notes & follow-up answers
 - Official lecturer portrait support (`photo_data_uri` / `photo_url`) with monogram fallback
 - Full 'Kamus Utuh Pra-Sempro' (search, category filters, Mode Baca Utuh + Flashcard 3D, localStorage
   mastery tracking, and verified PDF provenance boxes: PDF_VERIFIED / PDF_SUMMARY / Daftar Pustaka)
-- Zero external CDN dependencies, full keyboard accessibility, @media print PDF
+- Zero external CDN dependencies, full keyboard accessibility, WCAG AA contrast, @media print PDF
 """
 
 from __future__ import annotations
@@ -43,7 +47,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 <html lang="id" data-theme="light">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FFFCF7">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23C2410C'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-size='36' font-weight='700' fill='white'%3ES%3C/text%3E%3C/svg%3E">
 <title>Sempro Defense Studio</title>
 <style>
   :root {
@@ -57,8 +63,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     --ink-muted: #664D3B;
     --border: #EADBC5;
     --border-strong: #D9C3A3;
-    --accent: #D94600;
-    --accent-bright: #FC5800;
+    --accent: #C2410C;
+    --accent-bright: #EA580C;
     --accent-soft: #FFF0E6;
     --accent-ink: #FFFFFF;
     --espresso: #1E0D01;
@@ -124,7 +130,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   }
 
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
   body {
     margin: 0;
     padding: 0;
@@ -134,12 +140,14 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     font-size: 15px;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
+    overflow-x: clip;
     transition: background 0.35s var(--ease), color 0.35s var(--ease);
   }
+  img { max-width: 100%; }
   button, input, select, textarea { font: inherit; color: inherit; }
-  button, summary, select, [role="tab"] { cursor: pointer; }
-  button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+  button, summary, select, [role="tab"], a[href] { cursor: pointer; }
+  button:disabled, select:disabled { cursor: not-allowed; opacity: 0.55; }
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
     outline: 2px solid var(--accent-bright);
     outline-offset: 2px;
   }
@@ -173,18 +181,19 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     position: sticky;
     top: 0;
     z-index: 50;
-    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
     border-bottom: 1px solid var(--border);
+    padding-top: env(safe-area-inset-top, 0px);
   }
   .topbar-inner {
     max-width: 1240px;
     margin: 0 auto;
-    padding: 12px 22px;
+    padding: 11px max(18px, env(safe-area-inset-right, 0px)) 11px max(18px, env(safe-area-inset-left, 0px));
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 10px 14px;
     justify-content: space-between;
     flex-wrap: wrap;
   }
@@ -194,28 +203,34 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     gap: 10px;
     font-weight: 600;
     letter-spacing: -0.02em;
-    font-size: 16px;
+    font-size: 15.5px;
+    min-width: 0;
   }
+  .brand > div:last-child { min-width: 0; }
+  .brand-title-txt { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .brand-mark {
     width: 34px; height: 34px;
     border-radius: 11px;
-    background: linear-gradient(135deg, var(--accent-bright), #D94600);
+    background: linear-gradient(135deg, #EA580C, #B83B00);
     color: #fff;
     display: grid;
     place-items: center;
     font-weight: 700;
     font-size: 15px;
-    box-shadow: 0 6px 18px rgba(252, 88, 0, 0.28);
+    flex-shrink: 0;
+    box-shadow: 0 6px 18px rgba(194, 65, 12, 0.28);
   }
-  .brand-sub { font-size: 11px; font-weight: 500; color: var(--ink-muted); letter-spacing: 0.04em; text-transform: uppercase; display: block; line-height: 1.1; }
-  .top-actions { display: flex; gap: 8px; align-items: center; }
+  .brand-sub { font-size: 11px; font-weight: 500; color: var(--ink-muted); letter-spacing: 0.04em; text-transform: uppercase; display: block; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .top-actions { display: flex; gap: 7px; align-items: center; flex-wrap: nowrap; }
 
   .tab-strip-wrap {
     max-width: 1240px;
     margin: 0 auto;
-    padding: 0 18px 10px;
+    padding: 0 max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px));
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
+    scroll-padding-inline: 16px;
   }
   .tab-strip-wrap::-webkit-scrollbar { display: none; }
   .tabs {
@@ -304,7 +319,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     z-index: 1;
     max-width: 1240px;
     margin: 0 auto;
-    padding: 26px 22px 80px;
+    padding: 24px max(20px, env(safe-area-inset-right, 0px)) 72px max(20px, env(safe-area-inset-left, 0px));
   }
   .panel { display: none; }
   .panel.active {
@@ -328,14 +343,15 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     border-radius: var(--radius-lg);
     background: linear-gradient(135deg, var(--bg-tint) 0%, var(--bg-cream) 55%, var(--surface) 100%);
     border: 1px solid var(--border);
-    padding: 40px 42px;
+    padding: 38px 40px;
     overflow: hidden;
     box-shadow: var(--shadow-md);
     display: grid;
-    grid-template-columns: 1.45fr 0.85fr;
-    gap: 32px;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
+    gap: 28px;
     align-items: center;
   }
+  .hero > * { min-width: 0; }
   .hero-kicker {
     display: inline-flex;
     align-items: center;
@@ -351,19 +367,20 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     border-radius: 999px;
     margin-bottom: 16px;
   }
-  .hero-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-bright); animation: pulseDot 2s ease-in-out infinite; }
+  .hero-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-bright); flex-shrink: 0; animation: pulseDot 2s ease-in-out infinite; }
   @keyframes pulseDot {
     0%, 100% { transform: scale(1); opacity: 1; }
     50% { transform: scale(1.4); opacity: 0.55; }
   }
   .hero h1 {
     font-family: var(--font-display);
-    font-size: clamp(26px, 3.2vw, 40px);
+    font-size: clamp(22px, 3.2vw, 40px);
     font-weight: 300;
-    line-height: 1.15;
-    letter-spacing: -0.028em;
+    line-height: 1.18;
+    letter-spacing: -0.025em;
     margin: 0 0 14px;
     color: var(--ink);
+    overflow-wrap: break-word;
   }
   .hero-meta { font-size: 14px; color: var(--ink-muted); margin: 0 0 22px; }
   .hero-meta strong { color: var(--ink); font-weight: 600; }
@@ -432,8 +449,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease), border-color 0.28s var(--ease);
   }
   .card-hover:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--border-strong); }
-  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .grid-2 > *, .grid-3 > *, .sim-layout > *, .dosen-grid > *, .gloss-grid > * { min-width: 0; }
 
   /* ---------- Pills / Badges ---------- */
   .pill {
@@ -473,10 +491,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   /* ---------- SIMULASI PAPARAN (Dedicated Rehearsal Studio) ---------- */
   .sim-layout {
     display: grid;
-    grid-template-columns: 1.35fr 0.65fr;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
     gap: 18px;
     align-items: start;
   }
+  .sim-stage-col { min-width: 0; display: flex; flex-direction: column; }
   .sim-stage {
     background: linear-gradient(145deg, #1E0D01 0%, #311707 100%);
     color: #FFFCF7;
@@ -534,14 +553,17 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     display: flex; gap: 6px; overflow-x: auto; padding: 12px 2px 4px; scrollbar-width: thin;
   }
   .sim-dot-btn {
-    min-width: 44px; padding: 6px 12px; border-radius: 10px;
+    min-width: 44px; min-height: 38px; padding: 6px 12px; border-radius: 10px;
     border: 1px solid var(--border); background: var(--surface);
     font-size: 12px; font-weight: 600; color: var(--ink-muted);
     white-space: nowrap; flex-shrink: 0;
     transition: all 0.22s var(--ease);
   }
-  .sim-dot-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); transform: translateY(-2px); }
+  .sim-dot-btn.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); transform: translateY(-2px); }
   .sim-dot-btn.done { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+  .sim-meta-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; opacity: .82; margin-bottom: 6px; }
+  .sim-nav-btns { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; width: 100%; }
+  .sim-controls-hint { font-size: 12px; color: var(--ink-muted); margin: 4px 0 0; }
   .script-box {
     background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius);
     padding: 18px 22px; margin-top: 14px; font-family: var(--font-serif); font-size: 16px; line-height: 1.75;
@@ -624,23 +646,28 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   .qa-foot {
     margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border);
     display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
-    font-size: 12px; color: var(--ink-muted);
+    font-size: 12px; color: var(--ink-muted); overflow-wrap: anywhere;
   }
 
-  /* ---------- 3D Flashcard Mode ---------- */
+  /* ---------- 3D Flashcard Mode (Auto-Sizing Grid Faces) ---------- */
   .flash-stage { perspective: 1400px; max-width: 780px; margin: 18px auto; }
   .flash-card {
-    position: relative; width: 100%; min-height: 360px;
+    position: relative; width: 100%; min-height: 320px;
+    display: grid;
     transform-style: preserve-3d;
-    transition: transform 0.65s var(--ease);
+    transition: transform 0.62s var(--ease);
     cursor: pointer;
+    touch-action: pan-y;
+    user-select: none;
   }
   .flash-card.flipped { transform: rotateY(180deg); }
   .flash-face {
-    position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
-    border-radius: var(--radius-lg); padding: 34px; border: 1px solid var(--border);
+    grid-area: 1 / 1;
+    width: 100%;
+    backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    border-radius: var(--radius-lg); padding: 30px 32px; border: 1px solid var(--border);
     box-shadow: var(--shadow-lg); display: flex; flex-direction: column; justify-content: space-between;
-    overflow-y: auto;
+    gap: 14px; overflow-wrap: break-word;
   }
   .flash-front {
     background: linear-gradient(145deg, var(--bg-tint), var(--surface));
@@ -650,13 +677,17 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     background: var(--espresso);
     color: var(--espresso-ink);
     transform: rotateY(180deg);
+    pointer-events: none;
   }
+  .flash-card.flipped .flash-front { pointer-events: none; }
+  .flash-card.flipped .flash-back { pointer-events: auto; }
   [data-theme="dark"] .flash-back { background: #26150B; color: #FFF6EB; border-color: var(--border-strong); }
-  .flash-q { font-family: var(--font-display); font-size: 24px; font-weight: 300; line-height: 1.3; letter-spacing: -0.02em; margin: 16px 0; }
-  .flash-controls { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .flash-q { font-family: var(--font-display); font-size: clamp(19px, 2.4vw, 24px); font-weight: 300; line-height: 1.32; letter-spacing: -0.02em; margin: 8px 0; }
+  .flash-controls { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .flash-hint-touch { font-size: 12px; color: var(--ink-muted); }
 
   /* ---------- Lecturer Portrait Cards ---------- */
-  .dosen-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .dosen-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
   .dosen-card {
     background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
     overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column;
@@ -703,7 +734,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   }
   .gloss-cat-btn.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
   [data-theme="dark"] .gloss-cat-btn.active { background: var(--accent); color: #160902; border-color: var(--accent); }
-  .gloss-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; }
+  .gloss-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 14px; }
   .gloss-read-card {
     background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
     padding: 18px 20px; display: flex; flex-direction: column; gap: 10px;
@@ -738,54 +769,198 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   .gloss-badge-sum { color: #B45309; font-weight: 700; }
   [data-theme="dark"] .gloss-badge-ok { color: #5EEAD4; }
   [data-theme="dark"] .gloss-badge-sum { color: #FCD34D; }
-  .gloss-src-file { font-size: 10.8px; color: var(--ink-muted); word-break: break-word; }
-  .gloss-src-snip { font-family: var(--font-serif); font-size: 11.3px; color: var(--ink-muted); font-style: italic; margin-top: 1px; line-height: 1.48; }
+  .gloss-src-file { font-size: 10.8px; color: var(--ink-muted); overflow-wrap: anywhere; }
+  .gloss-src-snip { font-family: var(--font-serif); font-size: 11.3px; color: var(--ink-muted); font-style: italic; margin-top: 1px; line-height: 1.48; overflow-wrap: anywhere; }
   .gloss-foot {
     display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
     border-top: 1px dashed var(--border); padding-top: 8px; margin-top: auto; font-size: 11.5px; color: var(--ink-muted);
   }
-  .gloss-grid.flash-mode { grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); }
-  .gloss-grid.flash-mode .gloss-card { perspective: 1000px; height: 278px; cursor: pointer; }
-  .gloss-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.55s var(--ease); }
+  .gloss-grid.flash-mode { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+  .gloss-grid.flash-mode .gloss-card { perspective: 1000px; min-height: 230px; cursor: pointer; display: grid; }
+  .gloss-inner { position: relative; width: 100%; display: grid; transform-style: preserve-3d; transition: transform 0.55s var(--ease); }
   .gloss-card.flipped .gloss-inner { transform: rotateY(180deg); }
   .gloss-face {
-    position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    grid-area: 1 / 1; width: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden;
     border-radius: var(--radius); padding: 18px; border: 1px solid var(--border);
-    display: flex; flex-direction: column; justify-content: space-between; overflow-y: auto;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    overflow-wrap: break-word;
   }
   .gloss-front { background: linear-gradient(145deg, var(--surface), var(--bg-cream)); }
-  .gloss-back { background: var(--espresso); color: var(--espresso-ink); transform: rotateY(180deg); font-size: 12.6px; line-height: 1.48; }
+  .gloss-back { background: var(--espresso); color: var(--espresso-ink); transform: rotateY(180deg); font-size: 12.6px; line-height: 1.48; pointer-events: none; }
+  .gloss-card.flipped .gloss-front { pointer-events: none; }
+  .gloss-card.flipped .gloss-back { pointer-events: auto; }
   [data-theme="dark"] .gloss-back { background: #2A170C; color: #FFF6EB; border-color: var(--border-strong); }
-  .sim-preview-img { width: 100%; border-radius: 14px; display: block; box-shadow: 0 12px 30px rgba(0,0,0,0.35); margin-bottom: 14px; }
+  .sim-preview-img { width: 100%; height: auto; border-radius: 14px; display: block; box-shadow: 0 12px 30px rgba(0,0,0,0.35); margin-bottom: 14px; }
   .sched-card {
     background: linear-gradient(120deg, var(--surface), var(--bg-cream));
     border: 1px solid var(--border); border-left: 4px solid #002060;
     border-radius: var(--radius); padding: 18px 22px; margin-top: 18px;
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px 18px;
-    font-size: 13.5px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px 18px;
+    font-size: 13.5px; overflow-wrap: break-word;
   }
   [data-theme="dark"] .sched-card { border-left-color: #93C5FD; }
 
-  /* ---------- Responsive ---------- */
-  @media (max-width: 980px) {
-    .hero { grid-template-columns: 1fr; padding: 28px 24px; }
-    .sim-layout { grid-template-columns: 1fr; }
-    .dosen-grid { grid-template-columns: 1fr; }
-    .grid-3 { grid-template-columns: 1fr; }
+  /* ---------- Share / Multi-Device Modal & Toast ---------- */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 120;
+    background: rgba(19, 11, 6, 0.56);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    display: grid; place-items: center;
+    padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+    overflow-y: auto;
   }
-  @media (max-width: 680px) {
-    .grid-2 { grid-template-columns: 1fr; }
-    main { padding: 18px 14px 64px; }
-    .flash-face { padding: 22px; }
+  .modal-backdrop[hidden] { display: none; }
+  .modal-card {
+    width: min(100%, 560px);
+    max-height: calc(100dvh - 36px);
+    overflow-y: auto;
+    background: var(--surface); color: var(--ink);
+    border: 1px solid var(--border); border-radius: var(--radius-lg);
+    padding: 24px 24px 20px; box-shadow: var(--shadow-lg);
+    animation: panelEnter 0.28s var(--ease) both;
+  }
+  .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+  .modal-head h2 { font-family: var(--font-display); font-size: 21px; font-weight: 600; margin: 0; letter-spacing: -0.02em; }
+  .modal-close {
+    width: 38px; height: 38px; min-width: 38px; border-radius: 999px;
+    border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--ink);
+    font-size: 18px; line-height: 1; display: grid; place-items: center;
+  }
+  .share-section {
+    border: 1px solid var(--border); background: var(--surface-2);
+    border-radius: 16px; padding: 14px 16px; margin-bottom: 12px;
+  }
+  .share-section h3 { font-size: 13.5px; font-weight: 650; margin: 0 0 6px; color: var(--ink); }
+  .share-section p { font-size: 12.8px; color: var(--ink-muted); margin: 0 0 10px; line-height: 1.5; }
+  .share-check { display: flex; align-items: center; gap: 8px; font-size: 12.8px; color: var(--ink-soft); margin-bottom: 10px; cursor: pointer; }
+  .share-check input { width: 18px; height: 18px; accent-color: var(--accent); flex-shrink: 0; }
+  .share-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .share-qr-wrap { text-align: center; background: #FFFFFF; border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
+  .share-qr-wrap svg { width: min(210px, 60vw); height: auto; display: block; margin: 0 auto; }
+  .share-cmd {
+    display: block; font-family: var(--font-mono); font-size: 12px;
+    background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+    padding: 9px 11px; overflow-wrap: anywhere; margin-bottom: 8px; color: var(--ink-soft);
+  }
+  .toast {
+    position: fixed; left: 50%; bottom: max(20px, env(safe-area-inset-bottom, 0px));
+    transform: translate(-50%, 16px); opacity: 0; pointer-events: none; z-index: 150;
+    background: var(--espresso); color: var(--espresso-ink);
+    padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 500;
+    box-shadow: var(--shadow-lg); max-width: calc(100vw - 28px); text-align: center;
+    transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ---------- Responsive (3-State: Desktop >=1080, Tablet 680-1079, Phone <680) ---------- */
+  @media (max-width: 1079px) {
+    .hero { grid-template-columns: 1fr; padding: 28px 24px; gap: 22px; }
+    .dosen-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sim-layout { grid-template-columns: 1fr; }
+    /* Compact horizontal transport card directly usable right below slide preview */
+    .sim-controls-card {
+      order: -1;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-rows: auto auto;
+      gap: 10px 18px;
+      align-items: center;
+      text-align: left;
+      padding: 16px 20px;
+    }
+    .sim-controls-card .section-kicker { display: none; }
+    .sim-ring-box { width: 96px; height: 96px; grid-row: 1 / 3; }
+    .sim-ring-box svg { width: 96px; height: 96px; }
+    .sim-clock { font-size: 22px; }
+    .sim-clock-sub { font-size: 10px; margin-top: 2px; }
+    .sim-nav-btns { justify-content: flex-start; }
+    .sim-controls-hint { margin: 0; font-size: 11.5px; }
+    #btnSimReset { justify-self: start; }
+  }
+  @media (max-width: 720px) {
+    /* Reflow wide tables into stacked labeled cards on phones (zero sideways scroll) */
+    .table-wrap { background: transparent; border: none; overflow: visible; }
+    .table-wrap table, .table-wrap thead, .table-wrap tbody, .table-wrap tr, .table-wrap td { display: block; width: 100%; }
+    .table-wrap thead { display: none; }
+    .table-wrap tbody tr {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 12px 14px; margin-bottom: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+    .table-wrap td {
+      padding: 6px 0; border-bottom: 1px dashed var(--border);
+      overflow-wrap: anywhere;
+    }
+    .table-wrap td:last-child { border-bottom: none; padding-bottom: 0; }
+    .table-wrap td::before {
+      content: attr(data-label);
+      display: block; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 2px;
+    }
+  }
+  @media (max-width: 679px) {
+    .topbar-inner { padding: 8px 12px; gap: 8px; flex-wrap: nowrap; }
+    .brand-mark { width: 30px; height: 30px; border-radius: 9px; font-size: 13.5px; }
+    .brand-title-txt { font-size: 14px; }
+    .brand-sub { display: none; }
+    .top-actions { gap: 5px; flex-shrink: 0; }
+    .top-actions .btn-sm { padding: 6px 10px; font-size: 12px; min-height: 38px; }
+    .hide-xs { display: none; }
+    .tab-strip-wrap { padding: 0 12px 8px; }
+    .tab-btn { padding: 8px 12px; font-size: 12.5px; min-height: 40px; }
+    main { padding: 16px max(12px, env(safe-area-inset-right, 0px)) 56px max(12px, env(safe-area-inset-left, 0px)); }
+    .hero { padding: 20px 16px; border-radius: 20px; gap: 18px; }
+    .hero-stats-card { padding: 16px; }
+    .hero-ctas .btn { flex: 1 1 auto; justify-content: center; min-height: 44px; }
+    .section-head { margin: 22px 0 12px; gap: 10px; }
+    .section-head h2 { font-size: 20px; }
+    .grid-2, .grid-3, .dosen-grid { grid-template-columns: 1fr; gap: 12px; }
+    .card, .qa-card, .gloss-read-card { padding: 15px 14px; border-radius: 16px; }
+    .qa-q { font-size: 16px; }
+    .pitch-box { padding: 16px 16px; }
+    .pitch-text { font-size: 15.5px; }
+    .sim-stage { padding: 18px 16px; min-height: auto; border-radius: 20px; }
+    .sim-controls-card {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      text-align: center;
+      padding: 14px 14px;
+      gap: 10px;
+    }
+    .sim-ring-box { width: 84px; height: 84px; grid-row: auto; }
+    .sim-ring-box svg { width: 84px; height: 84px; }
+    .sim-clock { font-size: 20px; }
+    .sim-nav-btns { justify-content: center; }
+    .sim-nav-btns .btn { flex: 1 1 auto; justify-content: center; min-height: 44px; padding: 8px 10px; font-size: 13px; }
+    #btnSimReset { justify-self: center; }
+    .sim-controls-hint { display: none; }
+    .toolbar { padding: 12px; gap: 8px; }
+    .toolbar input[type="search"], .gloss-search { flex: 1 1 100%; min-width: 0; font-size: 16px; min-height: 44px; }
+    .toolbar select { flex: 1 1 calc(50% - 4px); min-width: 0; font-size: 16px; min-height: 44px; }
+    #revSec { flex: 1 1 40%; }
+    #btnAddRev { flex: 1 1 55%; justify-content: center; min-height: 44px; }
+    .dosen-hero { padding: 18px 16px; gap: 12px; }
+    .dosen-photo-wrap { width: 68px; height: 80px; border-radius: 13px; }
+    .flash-face { padding: 20px 18px; border-radius: 20px; }
+    .flash-controls .btn { flex: 1 1 calc(50% - 4px); justify-content: center; min-height: 44px; }
+    .modal-card { padding: 18px 16px; border-radius: 20px; }
+    .share-row .btn { flex: 1 1 100%; justify-content: center; min-height: 44px; }
+    .studio-footer { padding: 16px 14px max(28px, env(safe-area-inset-bottom, 0px)); }
+  }
+  @media (pointer: coarse) {
+    .btn, .tab-btn, .gloss-cat-btn, .sim-dot-btn, .modal-close { min-height: 44px; }
+    .top-actions .btn-sm { min-height: 40px; }
+    .qa-head .btn-sm { min-height: 40px; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     .orb { display: none; }
   }
   .studio-footer {
-    max-width: 1180px;
+    max-width: 1240px;
     margin: 36px auto 0;
-    padding: 18px 20px 34px;
+    padding: 18px max(20px, env(safe-area-inset-right, 0px)) max(34px, env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px));
     border-top: 1px solid var(--border);
     display: flex;
     flex-wrap: wrap;
@@ -802,10 +977,17 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     font-weight: 600;
   }
   @media print {
-    .topbar, .ambient-wrap, .no-print, .hero-ctas, .toolbar, .flash-controls, .sim-controls-card, .sim-strip { display: none !important; }
+    .topbar, .ambient-wrap, .no-print, .hero-ctas, .toolbar, .flash-controls, .sim-controls-card, .sim-strip, .modal-backdrop, .toast { display: none !important; }
     .panel { display: block !important; page-break-after: always; }
     .reveal { opacity: 1 !important; transform: none !important; }
     body { background: #fff !important; color: #000 !important; font-size: 11px; }
+    .table-wrap { border: 1px solid #ccc !important; overflow: visible !important; }
+    .table-wrap table { display: table !important; }
+    .table-wrap thead { display: table-header-group !important; }
+    .table-wrap tbody { display: table-row-group !important; }
+    .table-wrap tr { display: table-row !important; border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; }
+    .table-wrap td { display: table-cell !important; padding: 6px 8px !important; border-bottom: 1px solid #ddd !important; }
+    .table-wrap td::before { content: none !important; }
     .card, .qa-card, .dosen-card, .hero { box-shadow: none !important; border: 1px solid #ccc !important; break-inside: avoid; }
     details.deep-box { border: 1px solid #ddd !important; }
     details.deep-box > div { display: block !important; }
@@ -821,15 +1003,16 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand">
-      <div class="brand-mark">S</div>
+      <div class="brand-mark" aria-hidden="true">S</div>
       <div>
-        <span>Sempro Defense Studio</span>
+        <span class="brand-title-txt">Sempro Defense Studio</span>
         <span class="brand-sub" id="brandSub">PKN STAN · Offline Companion</span>
       </div>
     </div>
     <div class="top-actions no-print">
-      <button class="btn btn-sm" id="btnTheme" title="Ganti tema terang/gelap">Mode Gelap</button>
-      <button class="btn btn-sm btn-dark" onclick="window.print()">Cetak PDF</button>
+      <button type="button" class="btn btn-sm btn-primary" id="btnShare" aria-haspopup="dialog" aria-controls="shareModal" title="Bagikan, unduh, atau buka di HP">Bagikan<span class="hide-xs"> / HP</span></button>
+      <button type="button" class="btn btn-sm" id="btnTheme" aria-label="Ganti tema terang atau gelap" title="Ganti tema terang/gelap">Gelap</button>
+      <button type="button" class="btn btn-sm btn-dark hide-xs" onclick="window.print()">Cetak PDF</button>
     </div>
   </div>
   <div class="tab-strip-wrap no-print">
@@ -855,9 +1038,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         <h1 id="heroTitle">Judul Proposal</h1>
         <p class="hero-meta" id="heroMeta"></p>
         <div class="hero-ctas">
-          <button class="btn btn-primary" onclick="switchTab('simulasi')">Mulai Simulasi Paparan</button>
-          <button class="btn" onclick="switchTab('qa')">Pelajari Bank Q&amp;A</button>
-          <button class="btn" onclick="switchTab('dosen')">Kenali Panel Dosen</button>
+          <button type="button" class="btn btn-primary" onclick="switchTab('simulasi')">Mulai Simulasi Paparan</button>
+          <button type="button" class="btn" onclick="switchTab('qa')">Pelajari Bank Q&amp;A</button>
+          <button type="button" class="btn" onclick="switchTab('dosen')">Kenali Panel Dosen</button>
+          <button type="button" class="btn" onclick="openShareModal()">Buka di HP</button>
         </div>
       </div>
       <div class="hero-stats-card">
@@ -939,18 +1123,18 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       </div>
     </div>
     <div class="sim-layout">
-      <div>
+      <div class="sim-stage-col">
         <div class="sim-stage" id="simStage">
           <div>
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
               <span class="sim-code" id="simCode">SLIDE 01</span>
-              <span style="font-size:12px;opacity:.75" id="simSection">Pembuka</span>
+              <span style="font-size:12px;opacity:.82" id="simSection">Pembuka</span>
             </div>
             <h3 class="sim-title" id="simTitle">Memuat slide...</h3>
             <ul class="sim-bullets" id="simBullets"></ul>
           </div>
           <div>
-            <div style="display:flex;justify-content:space-between;font-size:12px;opacity:.75;margin-bottom:6px">
+            <div class="sim-meta-row">
               <span id="simNextCue">Berikutnya: -</span>
               <span id="simGlobalTxt">00:00 / 20:00</span>
             </div>
@@ -966,19 +1150,19 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       <div class="sim-controls-card">
         <div class="section-kicker">Timer Slide Saat Ini</div>
         <div class="sim-ring-box">
-          <svg viewBox="0 0 176 176"><circle class="sim-ring-bg" cx="88" cy="88" r="78"></circle><circle class="sim-ring-fg" id="simRingFg" cx="88" cy="88" r="78" stroke-dasharray="490.1" stroke-dashoffset="0"></circle></svg>
+          <svg viewBox="0 0 176 176" aria-hidden="true"><circle class="sim-ring-bg" cx="88" cy="88" r="78"></circle><circle class="sim-ring-fg" id="simRingFg" cx="88" cy="88" r="78" stroke-dasharray="490.1" stroke-dashoffset="0"></circle></svg>
           <div class="sim-ring-center">
             <div class="sim-clock" id="simSlideClock">01:00</div>
             <div class="sim-clock-sub" id="simTargetLbl">Target 01:00</div>
           </div>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
-          <button class="btn" id="btnSimPrev">← Sebelum</button>
-          <button class="btn btn-primary" id="btnSimPlay">Mulai</button>
-          <button class="btn" id="btnSimNext">Lanjut →</button>
+        <div class="sim-nav-btns">
+          <button type="button" class="btn" id="btnSimPrev">&larr; Sebelum</button>
+          <button type="button" class="btn btn-primary" id="btnSimPlay">Mulai</button>
+          <button type="button" class="btn" id="btnSimNext">Lanjut &rarr;</button>
         </div>
-        <button class="btn btn-sm" id="btnSimReset">Reset Seluruh Simulasi</button>
-        <p style="font-size:12px;color:var(--ink-muted);margin:4px 0 0">Pintasan keyboard: <strong>← / →</strong> pindah slide, <strong>Spasi</strong> mulai/jeda timer.</p>
+        <button type="button" class="btn btn-sm" id="btnSimReset">Reset Simulasi</button>
+        <p class="sim-controls-hint">Pintasan keyboard: <strong>&larr; / &rarr;</strong> pindah slide, <strong>Spasi</strong> mulai/jeda timer.</p>
       </div>
     </div>
     <div class="sim-strip" id="simStrip"></div>
@@ -996,10 +1180,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     </div>
 
     <div class="toolbar no-print">
-      <input type="search" id="qaSearch" placeholder="Cari pertanyaan, konsep, rumus, atau nama penulis...">
-      <select id="qaDiff"><option value="">Semua Level</option><option value="hijau">Hijau (Standar)</option><option value="kuning">Kuning (Kritis)</option><option value="merah">Merah (Killer)</option></select>
-      <select id="qaSec"><option value="">Semua Bab</option></select>
-      <select id="qaStatus"><option value="">Semua Progres</option><option value="mastered">Dikuasai</option><option value="review">Perlu Latihan</option><option value="unseen">Belum Ditandai</option></select>
+      <input type="search" id="qaSearch" aria-label="Cari pertanyaan Bank Q&A" placeholder="Cari pertanyaan, konsep, rumus, atau nama penulis...">
+      <select id="qaDiff" aria-label="Filter level kesulitan Q&A"><option value="">Semua Level</option><option value="hijau">Hijau (Standar)</option><option value="kuning">Kuning (Kritis)</option><option value="merah">Merah (Killer)</option></select>
+      <select id="qaSec" aria-label="Filter bab Q&A"><option value="">Semua Bab</option></select>
+      <select id="qaStatus" aria-label="Filter status progres Q&A"><option value="">Semua Progres</option><option value="mastered">Dikuasai</option><option value="review">Perlu Latihan</option><option value="unseen">Belum Ditandai</option></select>
     </div>
 
     <div id="qaListView" class="qa-list"></div>
@@ -1046,8 +1230,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       </div>
     </div>
     <div class="toolbar no-print">
-      <input type="search" id="arsipSearch" placeholder="Cari pola pertanyaan, metode, teori, atau isu terkini...">
-      <select id="arsipDiff"><option value="">Semua Level</option><option value="hijau">Hijau</option><option value="kuning">Kuning</option><option value="merah">Merah</option><option value="biru">Biru (Bonus)</option></select>
+      <input type="search" id="arsipSearch" aria-label="Cari pola pertanyaan arsip" placeholder="Cari pola pertanyaan, metode, teori, atau isu terkini...">
+      <select id="arsipDiff" aria-label="Filter level pola arsip"><option value="">Semua Level</option><option value="hijau">Hijau</option><option value="kuning">Kuning</option><option value="merah">Merah</option><option value="biru">Biru (Bonus)</option></select>
     </div>
     <div id="arsipBonusCustom" style="margin-bottom:18px;display:none"></div>
     <div id="arsipList" class="qa-list"></div>
@@ -1086,8 +1270,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     </div>
     <div class="gloss-toolbar no-print">
       <div class="gloss-toolbar-row">
-        <input type="search" class="gloss-search" id="glossSearch" placeholder="Cari istilah, singkatan, atau konsep asing...">
-        <button class="btn btn-sm" id="glossTodoBtn">Belum Dipahami Saja</button>
+        <input type="search" class="gloss-search" id="glossSearch" aria-label="Cari istilah di Kamus Pra-Sempro" placeholder="Cari istilah, singkatan, atau konsep asing...">
+        <button type="button" class="btn btn-sm" id="glossTodoBtn">Belum Dipahami Saja</button>
       </div>
       <div class="gloss-cat-row" id="glossCatRow"></div>
     </div>
@@ -1104,9 +1288,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       </div>
     </div>
     <div class="toolbar no-print">
-      <input type="search" id="revInput" placeholder="Catat revisi baru dari dosen pembahas saat Sempro berlangsung...">
-      <select id="revSec"><option>Bab I</option><option>Bab II</option><option>Bab III</option><option>Data / Slide</option></select>
-      <button class="btn btn-primary btn-sm" id="btnAddRev">+ Tambah Catatan</button>
+      <input type="search" id="revInput" aria-label="Tulis catatan revisi baru" placeholder="Catat revisi baru dari dosen pembahas saat Sempro berlangsung...">
+      <select id="revSec" aria-label="Pilih bab untuk revisi baru"><option>Bab I</option><option>Bab II</option><option>Bab III</option><option>Data / Slide</option></select>
+      <button type="button" class="btn btn-primary btn-sm" id="btnAddRev">+ Tambah Catatan</button>
     </div>
     <div id="revList" class="qa-list"></div>
   </section>
@@ -1117,6 +1301,68 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   <span>Opsional: bantu biaya token AI pengembang di <a href="https://saweria.co/adamfadhlurahman" target="_blank" rel="noopener noreferrer">Saweria</a></span>
 </footer>
 
+<div class="modal-backdrop no-print" id="shareModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+    <div class="modal-head">
+      <div>
+        <div class="section-kicker" style="margin-bottom:2px">Akses HP &amp; Tablet</div>
+        <h2 id="shareModalTitle">Bagikan / Buka di Perangkat Lain</h2>
+      </div>
+      <button type="button" class="modal-close" id="btnCloseShare" aria-label="Tutup jendela bagikan">&times;</button>
+    </div>
+
+    <div class="share-section" id="shareQrSection" hidden>
+      <h3>Scan QR Wi-Fi Lokal</h3>
+      <p>Pastikan HP/tablet berada di jaringan Wi-Fi yang sama dengan laptop, lalu arahkan kamera ke QR ini.</p>
+      <div class="share-qr-wrap" id="shareQrBox"></div>
+      <div class="share-cmd" id="shareLanUrl"></div>
+      <div class="share-row">
+        <button type="button" class="btn btn-primary btn-sm" id="btnCopyLanUrl">Salin Tautan Wi-Fi</button>
+      </div>
+    </div>
+
+    <div class="share-section">
+      <h3>1. Unduh / Kirim File HTML Offline</h3>
+      <p>Semua materi, foto dosen, dan preview slide ikut tersimpan dalam 1 file. Bisa dikirim lewat WhatsApp, Telegram Saved Messages, Google Drive, atau AirDrop lalu dibuka offline di Chrome/Safari.</p>
+      <label class="share-check">
+        <input type="checkbox" id="chkIncludeProgress" checked>
+        <span>Sertakan progres latihan, kamus &amp; catatan revisi saat ini</span>
+      </label>
+      <div class="share-row">
+        <button type="button" class="btn btn-primary" id="btnDownloadHtml">Unduh File HTML</button>
+        <button type="button" class="btn" id="btnNativeShare" hidden>Kirim Langsung</button>
+      </div>
+    </div>
+
+    <div class="share-section">
+      <h3>2. Pindahkan Progres Antar Perangkat (JSON)</h3>
+      <p>Sudah latihan di laptop dan mau lanjut di HP (atau sebaliknya)? Ekspor progres kecilnya saja, lalu impor di perangkat tujuan.</p>
+      <div class="share-row">
+        <button type="button" class="btn" id="btnExportProgress">Export Progres JSON</button>
+        <button type="button" class="btn" id="btnImportProgress">Import Progres JSON</button>
+        <input type="file" id="inpImportProgress" accept="application/json,.json" hidden>
+      </div>
+    </div>
+
+    <div class="share-section" id="shareQrHintSection">
+      <h3>3. Mau Pakai QR Code dari Laptop (Tanpa Setting)?</h3>
+      <p>File <code>file://</code> offline tidak bisa jadi tautan HP secara langsung. Untuk membuka lewat scan QR di Wi-Fi yang sama, minta AI atau jalankan 1 perintah ini di laptop:</p>
+      <code class="share-cmd" id="shareCliCmd">python scripts/share_sempro.py "06. Output PPTX/Sempro_Defense_Studio.html"</code>
+      <div class="share-row">
+        <button type="button" class="btn btn-sm" id="btnCopyCliCmd">Salin Perintah QR</button>
+      </div>
+    </div>
+
+    <div class="share-row" style="margin-top:4px;justify-content:space-between;align-items:center">
+      <button type="button" class="btn btn-sm" onclick="window.print()">Cetak / Simpan PDF</button>
+      <button type="button" class="btn btn-sm" id="btnDoneShare">Selesai</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
+
+<script id="semproSeedState" type="application/json">null</script>
 <script>
 const PACK = __PACK_JSON__;
 const BANK = __BANK_JSON__;
@@ -1124,23 +1370,56 @@ const PROFILE = __PROFILE_JSON__;
 const SLIDE_IMGS = __SLIDE_IMGS_JSON__;
 const STORAGE_KEY = "sempro_studio_v3_5_" + (PACK.meta?.npm || "default");
 
+function readSeedState() {
+  try {
+    const el = document.getElementById("semproSeedState");
+    if (!el || !el.textContent) return null;
+    const parsed = JSON.parse(el.textContent);
+    return (parsed && typeof parsed === "object") ? parsed : null;
+  } catch (e) { return null; }
+}
+const _storedState = (() => {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); } catch (e) { return null; }
+})();
+const _seedState = readSeedState();
+const _baseState = (() => {
+  if (_storedState && _seedState) {
+    return (Number(_seedState.savedAt || 0) > Number(_storedState.savedAt || 0)) ? _seedState : _storedState;
+  }
+  return _storedState || _seedState || {};
+})();
+
 const state = Object.assign({
   theme: "light",
   qaProgress: {},   // id -> "mastered" | "review"
   glossDone: {},    // term -> true
   revisions: (PACK.revision_checklist || []).map(r => ({...r})),
-  simDone: {}
-}, JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"));
+  simDone: {},
+  savedAt: 0
+}, _baseState);
 
 function saveState() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify({
-    theme: state.theme,
-    qaProgress: state.qaProgress,
-    glossDone: state.glossDone,
-    revisions: state.revisions,
-    simDone: state.simDone
-  }));
+  state.savedAt = Date.now();
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      theme: state.theme,
+      qaProgress: state.qaProgress,
+      glossDone: state.glossDone,
+      revisions: state.revisions,
+      simDone: state.simDone,
+      savedAt: state.savedAt
+    }));
+  } catch (e) {}
   updateMasteryUI();
+}
+let _toastTimer = null;
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(_toastTimer);
+  _toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
 }
 function esc(s) {
   return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
@@ -1158,7 +1437,10 @@ function initials(name) {
 function applyTheme(t) {
   state.theme = t;
   document.documentElement.setAttribute("data-theme", t);
-  document.getElementById("btnTheme").textContent = t === "dark" ? "Mode Terang" : "Mode Gelap";
+  const btn = document.getElementById("btnTheme");
+  btn.textContent = t === "dark" ? "Terang" : "Gelap";
+  const tc = document.querySelector('meta[name="theme-color"]');
+  if (tc) tc.setAttribute("content", t === "dark" ? "#130B06" : "#FFFCF7");
 }
 applyTheme(state.theme);
 document.getElementById("btnTheme").addEventListener("click", () => {
@@ -1178,7 +1460,13 @@ function moveTabIndicator() {
 }
 function switchTab(id) {
   currentTab = id;
-  document.querySelectorAll(".tab-btn").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === id ? "true" : "false"));
+  document.querySelectorAll(".tab-btn").forEach(b => {
+    const sel = b.dataset.tab === id;
+    b.setAttribute("aria-selected", sel ? "true" : "false");
+    if (sel && typeof b.scrollIntoView === "function") {
+      b.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    }
+  });
   document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + id));
   requestAnimationFrame(moveTabIndicator);
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1186,6 +1474,8 @@ function switchTab(id) {
 }
 document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
 window.addEventListener("resize", moveTabIndicator);
+window.addEventListener("load", moveTabIndicator);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveTabIndicator);
 
 /* ---------- Scroll Reveals & Count-Ups ---------- */
 const io = new IntersectionObserver(entries => {
@@ -1263,11 +1553,11 @@ document.getElementById("btnPitchTimer").addEventListener("click", () => {
 
 document.getElementById("gtBody").innerHTML = (PACK.golden_thread || []).map(g => `
   <tr>
-    <td><span class="pill pill-info">${esc(g.rm_id)}</span></td>
-    <td>${esc(g.research_question)}</td>
-    <td>${esc(g.objective)}</td>
-    <td><strong>${esc(g.variables_or_criteria)}</strong><br><span style="font-size:12px;color:var(--ink-muted)">${esc(g.data_source)}</span></td>
-    <td>${esc(g.method)}<br><span style="font-size:12px;color:var(--ink-muted)">→ ${esc(g.expected_output)}</span></td>
+    <td data-label="RM"><span class="pill pill-info">${esc(g.rm_id)}</span></td>
+    <td data-label="Rumusan Masalah">${esc(g.research_question)}</td>
+    <td data-label="Tujuan">${esc(g.objective)}</td>
+    <td data-label="Variabel / Data"><strong>${esc(g.variables_or_criteria)}</strong><br><span style="font-size:12px;color:var(--ink-muted)">${esc(g.data_source)}</span></td>
+    <td data-label="Metode & Output">${esc(g.method)}<br><span style="font-size:12px;color:var(--ink-muted)">&rarr; ${esc(g.expected_output)}</span></td>
   </tr>
 `).join("");
 
@@ -1350,6 +1640,10 @@ function renderSim() {
     state.simDone[slides[simIdx].index] = true;
     simIdx = Number(b.dataset.si); simSlideElapsed = 0; saveState(); renderSim();
   }));
+  const activeDot = document.querySelector(".sim-dot-btn.active");
+  if (activeDot && typeof activeDot.scrollIntoView === "function") {
+    activeDot.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+  }
 }
 function toggleSimPlay() {
   simRunning = !simRunning;
@@ -1568,10 +1862,10 @@ document.getElementById("dosenGrid").innerHTML = panels.length ? panels.map(d =>
 /* ---------- Tab 6: Citation Vault & Kamus 30s Flip ---------- */
 document.getElementById("vaultBody").innerHTML = vault.map(v => `
   <tr>
-    <td><strong>${esc(v.claim)}</strong></td>
-    <td>${esc(v.citation)}<br><span style="font-size:11.5px;color:var(--ink-muted)">${esc(v.pdf_file)} · ${esc(v.page)}</span></td>
-    <td style="font-family:var(--font-serif);font-size:13px">${esc(v.excerpt)}</td>
-    <td><span class="pill pill-neutral">${esc(v.used_in)}</span></td>
+    <td data-label="Klaim Kunci"><strong>${esc(v.claim)}</strong></td>
+    <td data-label="Sumber & Halaman PDF">${esc(v.citation)}<br><span style="font-size:11.5px;color:var(--ink-muted)">${esc(v.pdf_file)} · ${esc(v.page)}</span></td>
+    <td data-label="Cuplikan Terverifikasi" style="font-family:var(--font-serif);font-size:13px">${esc(v.excerpt)}</td>
+    <td data-label="Posisi"><span class="pill pill-neutral">${esc(v.used_in)}</span></td>
   </tr>
 `).join("");
 
@@ -1650,7 +1944,6 @@ function renderGlossary() {
   if (glossMode === "read") {
     grid.innerHTML = filtered.map(g => {
       const isDone = !!state.glossDone[g.term];
-      const safeKey = esc(g.term).replace(/'/g, "\\'");
       return `
         <article class="gloss-read-card ${isDone ? 'done' : ''}">
           <div class="gloss-head">
@@ -1670,10 +1963,13 @@ function renderGlossary() {
           ${renderGlossSources(g, false)}
           <div class="gloss-foot">
             <span>${esc(g.context_in_proposal || "")}</span>
-            <button class="btn btn-sm ${isDone ? 'btn-primary' : ''}" onclick="toggleGlossDone('${safeKey}')">${isDone ? '✓ Sudah Paham' : 'Tandai Paham'}</button>
+            <button type="button" class="btn btn-sm gloss-toggle-btn ${isDone ? 'btn-primary' : ''}" data-term="${esc(g.term)}">${isDone ? '✓ Sudah Paham' : 'Tandai Paham'}</button>
           </div>
         </article>`;
     }).join("");
+    grid.querySelectorAll(".gloss-toggle-btn").forEach(btn => {
+      btn.addEventListener("click", () => toggleGlossDone(btn.dataset.term));
+    });
   } else {
     grid.innerHTML = filtered.map(g => `
       <div class="gloss-card" onclick="this.classList.toggle('flipped')">
@@ -1758,9 +2054,167 @@ document.getElementById("btnExpMd").addEventListener("click", () => {
 });
 renderRev();
 
+/* ---------- Multi-Device Share Modal, Export/Import & Touch Swipe ---------- */
+let _lastFocusEl = null;
+function buildStandaloneHtml(includeProgress) {
+  const clone = document.documentElement.cloneNode(true);
+  const modalEl = clone.querySelector("#shareModal");
+  if (modalEl) modalEl.setAttribute("hidden", "");
+  const qrSec = clone.querySelector("#shareQrSection");
+  if (qrSec) qrSec.setAttribute("hidden", "");
+  const qrBox = clone.querySelector("#shareQrBox");
+  if (qrBox) qrBox.innerHTML = "";
+  const toastEl = clone.querySelector("#toast");
+  if (toastEl) { toastEl.classList.remove("show"); toastEl.textContent = ""; }
+  const seedEl = clone.querySelector("#semproSeedState");
+  if (seedEl) {
+    const snap = includeProgress ? {
+      theme: state.theme,
+      qaProgress: state.qaProgress,
+      glossDone: state.glossDone,
+      revisions: state.revisions,
+      simDone: state.simDone,
+      savedAt: Date.now()
+    } : null;
+    seedEl.textContent = JSON.stringify(snap).replace(/</g, "\\u003c");
+  }
+  return "<!DOCTYPE html>\n" + clone.outerHTML;
+}
+function getShareFileName() {
+  const slug = String(PACK.meta?.npm || "offline").replace(/[^A-Za-z0-9_-]/g, "");
+  return `Sempro_Defense_Studio_${slug || "offline"}.html`;
+}
+function openShareModal() {
+  _lastFocusEl = document.activeElement;
+  const m = document.getElementById("shareModal");
+  m.hidden = false;
+  document.body.style.overflow = "hidden";
+  document.getElementById("btnCloseShare").focus();
+}
+function closeShareModal() {
+  const m = document.getElementById("shareModal");
+  if (m.hidden) return;
+  m.hidden = true;
+  document.body.style.overflow = "";
+  if (_lastFocusEl && typeof _lastFocusEl.focus === "function") _lastFocusEl.focus();
+}
+document.getElementById("btnShare").addEventListener("click", openShareModal);
+document.getElementById("btnCloseShare").addEventListener("click", closeShareModal);
+document.getElementById("btnDoneShare").addEventListener("click", closeShareModal);
+document.getElementById("shareModal").addEventListener("click", e => {
+  if (e.target.id === "shareModal") closeShareModal();
+});
+document.getElementById("btnDownloadHtml").addEventListener("click", () => {
+  const inc = document.getElementById("chkIncludeProgress").checked;
+  downloadFile(getShareFileName(), buildStandaloneHtml(inc), "text/html;charset=utf-8");
+  showToast(inc ? "HTML + progres berhasil diunduh!" : "File HTML offline berhasil diunduh!");
+});
+document.getElementById("btnCopyCliCmd").addEventListener("click", () => {
+  const cmd = document.getElementById("shareCliCmd").textContent;
+  navigator.clipboard?.writeText(cmd).then(() => showToast("Perintah QR disalin!"), () => showToast("Salin manual perintah di kotak."));
+});
+document.getElementById("btnExportProgress").addEventListener("click", () => {
+  const payload = {
+    schema: "sempro_studio_progress_v1",
+    npm: PACK.meta?.npm || "",
+    savedAt: Date.now(),
+    theme: state.theme,
+    qaProgress: state.qaProgress,
+    glossDone: state.glossDone,
+    revisions: state.revisions,
+    simDone: state.simDone
+  };
+  downloadFile(`sempro_progress_${PACK.meta?.npm || "backup"}.json`, JSON.stringify(payload, null, 2), "application/json");
+  showToast("Progres berhasil diekspor!");
+});
+document.getElementById("btnImportProgress").addEventListener("click", () => document.getElementById("inpImportProgress").click());
+document.getElementById("inpImportProgress").addEventListener("change", e => {
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(String(reader.result || "{}"));
+      if (typeof data !== "object" || !data) throw new Error("Format tidak valid");
+      if (data.qaProgress && typeof data.qaProgress === "object") state.qaProgress = Object.assign({}, state.qaProgress, data.qaProgress);
+      if (data.glossDone && typeof data.glossDone === "object") state.glossDone = Object.assign({}, state.glossDone, data.glossDone);
+      if (data.simDone && typeof data.simDone === "object") state.simDone = Object.assign({}, state.simDone, data.simDone);
+      if (Array.isArray(data.revisions)) state.revisions = data.revisions;
+      if (data.theme === "dark" || data.theme === "light") applyTheme(data.theme);
+      saveState(); updateGlossProgress(); renderQA(); renderGlossary(); renderRev(); renderSim();
+      showToast("Progres berhasil diimpor!");
+    } catch (err) {
+      showToast("Gagal membaca file JSON progres.");
+    }
+    e.target.value = "";
+  };
+  reader.readAsText(f);
+});
+
+// Show Web Share API button when device browser supports sharing HTML files
+(() => {
+  const btn = document.getElementById("btnNativeShare");
+  if (!navigator.share || !navigator.canShare) return;
+  try {
+    const probe = new File(["ok"], "probe.html", { type: "text/html" });
+    if (navigator.canShare({ files: [probe] })) {
+      btn.hidden = false;
+      btn.addEventListener("click", async () => {
+        try {
+          const inc = document.getElementById("chkIncludeProgress").checked;
+          const file = new File([buildStandaloneHtml(inc)], getShareFileName(), { type: "text/html" });
+          await navigator.share({ title: "Sempro Defense Studio", text: meta.title || "Studio latihan Sempro offline", files: [file] });
+        } catch (err) {
+          if (err && err.name !== "AbortError") showToast("Gagal membuka menu bagikan. Gunakan tombol Unduh HTML.");
+        }
+      });
+    }
+  } catch (e) {}
+})();
+
+// Auto-display live QR code inside modal when opened via scripts/share_sempro.py
+if (location.protocol === "http:" || location.protocol === "https:") {
+  fetch("/__share_info.json", { cache: "no-store" })
+    .then(r => r.ok ? r.json() : null)
+    .then(info => {
+      if (!info || !info.qr_svg || !info.lan_url) return;
+      document.getElementById("shareQrSection").hidden = false;
+      document.getElementById("shareQrBox").innerHTML = info.qr_svg;
+      document.getElementById("shareLanUrl").textContent = info.lan_url;
+      document.getElementById("btnCopyLanUrl").addEventListener("click", () => {
+        navigator.clipboard?.writeText(info.lan_url).then(() => showToast("Tautan Wi-Fi disalin!"), () => showToast("Salin tautan secara manual."));
+      });
+    })
+    .catch(() => {});
+}
+
+// Swipe left/right on mobile 3D Flashcard
+(() => {
+  const fc = document.getElementById("flashCard");
+  let sx = 0, sy = 0;
+  fc.addEventListener("touchstart", e => {
+    if (!e.touches.length) return;
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+  }, { passive: true });
+  fc.addEventListener("touchend", e => {
+    if (!e.changedTouches.length) return;
+    const dx = e.changedTouches[0].clientX - sx;
+    const dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      if (dx < 0) { flashIdx++; renderFlash(); }
+      else { flashIdx--; renderFlash(); }
+    }
+  }, { passive: true });
+})();
+
 /* ---------- Keyboard Shortcuts ---------- */
 document.addEventListener("keydown", e => {
-  if (["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName)) return;
+  const modalOpen = !document.getElementById("shareModal").hidden;
+  if (e.key === "Escape" && modalOpen) { closeShareModal(); return; }
+  if (modalOpen) return;
+  const tag = document.activeElement ? document.activeElement.tagName : "";
+  if (["INPUT","TEXTAREA","SELECT"].includes(tag)) return;
+  if (e.code === "Space" && ["BUTTON","A"].includes(tag)) return;
   if (currentTab === "simulasi") {
     if (e.key === "ArrowRight") document.getElementById("btnSimNext").click();
     if (e.key === "ArrowLeft") document.getElementById("btnSimPrev").click();
@@ -1864,17 +2318,21 @@ def build_studio(
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Build offline interactive Sempro_Defense_Studio.html (v3.5)")
+    parser = argparse.ArgumentParser(description="Build offline interactive Sempro_Defense_Studio.html (v3.6)")
     parser.add_argument("--pack", required=True, help="Path to sempro_defense_pack.json")
     parser.add_argument("--bank", required=True, help="Path to sempro_pattern_bank.json")
     parser.add_argument("--profile", default="", help="Optional path to private dosen_pembahas_profile.json")
     parser.add_argument("--slides-dir", default="", help="Optional directory of slide_01.webp/png previews")
     parser.add_argument("--skip-photo-fetch", action="store_true", help="Do not auto-fetch missing lecturer photos at build time")
     parser.add_argument("--out", required=True, help="Output HTML path")
+    parser.add_argument("--serve-qr", action="store_true", help="Start local Wi-Fi QR server after building so phone/tablet can scan")
+    parser.add_argument("--port", type=int, default=8765, help="Preferred port for --serve-qr (default: 8765)")
+    parser.add_argument("--no-open", action="store_true", help="Do not auto-open browser when --serve-qr is set")
     args = parser.parse_args()
 
     pack_p = pathlib.Path(args.pack)
     bank_p = pathlib.Path(args.bank)
+    out_p = pathlib.Path(args.out)
     if not pack_p.exists():
         print(f"[ERROR] Pack file not found: {pack_p}", file=sys.stderr)
         return 1
@@ -1882,7 +2340,11 @@ def main() -> int:
         print(f"[ERROR] Bank file not found: {bank_p}", file=sys.stderr)
         return 1
 
-    build_studio(pack_p, bank_p, pathlib.Path(args.out), args.profile, args.slides_dir, args.skip_photo_fetch)
+    build_studio(pack_p, bank_p, out_p, args.profile, args.slides_dir, args.skip_photo_fetch)
+    if args.serve_qr:
+        sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+        import share_sempro
+        return share_sempro.serve_html_with_qr(out_p, port=args.port, open_browser=not args.no_open)
     return 0
 
 

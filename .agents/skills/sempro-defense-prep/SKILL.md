@@ -92,9 +92,9 @@ Using [`references/sempro_pattern_bank.json`](./references/sempro_pattern_bank.j
 ```powershell
 python scripts/build_sempro_studio.py --pack "03. Drafts/sempro_defense_pack.json" --bank ".agents/skills/sempro-defense-prep/references/sempro_pattern_bank.json" --profile "03. Drafts/dosen_pembahas_profile.json" --out "06. Output PPTX/Sempro_Defense_Studio.html"
 ```
-*(If `03. Drafts/dosen_pembahas_profile.json` does not exist yet, omit `--profile` or let the script handle it gracefully.)*
+*(If `03. Drafts/dosen_pembahas_profile.json` does not exist yet, omit `--profile` or let the script handle it gracefully. To immediately open on a phone/tablet on the same Wi-Fi via QR code, append `--serve-qr` OR run `python scripts/share_sempro.py "06. Output PPTX/Sempro_Defense_Studio.html"`.)*
 
-This single self-contained warm-editorial HTML file (zero server, zero external CDN/JS dependencies, animated scroll reveals, SVG progress rings, 3D flashcard flips, dark/light warm theme, works offline on laptop or phone) ships **7 tabs**:
+This single self-contained warm-editorial HTML file (v3.6, zero server, zero external CDN/JS dependencies, **fully responsive on phone/tablet/desktop** with 3-state grids, card-reflow tables on `<=720px`, auto-sizing 3D Flashcards + swipe, WCAG AA contrast, dark/light warm theme, and built-in **Bagikan / HP modal** for 1-click HTML download with progress snapshot, Web Share API, Export/Import Progress JSON, and live QR when served via `share_sempro.py`) ships **7 tabs**:
 - **Tab 1 · Ringkasan:** Animated hero with mastery ring, *Blind Pitch 60 Detik* countdown, *Golden Thread* matrix, *Why This Method vs Alternative*, *Scope In / Out*, and collapsible **Catatan Kesiapan Internal** (housing draft/audit reminders removed from visible slides!).
 - **Tab 2 · Simulasi Paparan (`20'`):** Dedicated rehearsal studio synced to `deck_slides`! Live dark projector preview card, bullets, toggleable oral script (*Mode Hafal*), per-slide animated SVG countdown ring + global `20:00` bar, keyboard shortcuts (`←/→`, `Space`), pace delta badge, and slide jump strip.
 - **Tab 3 · Bank Q&A Inti (`>= 50`):** Dual view (**Mode Baca** + **Flashcard 3D** + **Mock-Sidang Acak**), instant search/filters, comprehensive `answer_oral` + expandable `answer_deep` + `followup_trap` & **`followup_answer`**, persisted mastery tracking (`localStorage`).
