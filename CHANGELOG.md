@@ -4,6 +4,17 @@ Semua perubahan nyata dicatat berdasarkan riwayat commit di repository `adamfadh
 
 ---
 
+## v1.8.4 (2026-12-28) - Smart PDF Reader v2.0 (Automated Table QA & Page-Split Detection)
+
+Meningkatkan ketelitian ekstraksi tabel dari PDF dua kolom atau laporan keuangan dengan validasi otomatis sebelum masuk ke tahap penulisan.
+
+- **Upgrade `scripts/read_pdf_smart.py` v2.0 (MIT):**
+  - Menghapus impor `pymupdf` yang tidak perlu pada jalur `--tables` sehingga ekstraksi tabel berjalan murni memakai `pdfplumber` (MIT, tanpa dependensi AGPL).
+  - Menambahkan `validate_table()` **sebelum** *right-padding* Markdown untuk mendeteksi `ragged_rows`, `merged_cell_suspect` (celah `None` *colspan* di header atau *rowspan* di isi), `high_empty_ratio`, `numeric_drift` (pergeseran teks atau angka ganda yang tergabung seperti `"12.4 58.9"`), `empty_header`, dan `single_col_table`.
+  - Menambahkan `detect_page_splits()` (`repeated_header` / `headerless_continuation`), opsi `--stitch-tables` (menggabungkan *split* `repeated_header` berkeyakinan tinggi dengan jangkar `[p. X-Y]`), `--json` pada `--tables`, dan `--strict-tables` (kode keluar `2` bila ada `TABLE_NEEDS_VISUAL_CHECK`).
+
+---
+
 ## v1.8.3 (2026-12-26) - All-Device Responsive Sempro Studio v3.6 & Multi-Device Share / Local Wi-Fi QR
 
 Memperbarui `Sempro_Defense_Studio.html` agar nyaman dipakai penuh di HP, tablet, maupun desktop tanpa potongan layout, sekaligus menambahkan opsi berbagi & pindah progres lintas perangkat tanpa konfigurasi rumit.
