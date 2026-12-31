@@ -94,3 +94,11 @@ During onboarding, your AI agent asks whether you want to connect a personal kno
 
 ### B. Obsidian Vault Sync
 - Share your local Obsidian Vault folder path (e.g., `D:\Notes\MyVault`) during Phase 0 so your agent saves `[[wikilink]]` Markdown literature notes, the Literature Matrix, and the Blueprint directly into a subfolder in your vault.
+
+---
+
+## 6. Quantitative & Qualitative App Bridges (Verify-Your-Own-App + Optional MCPs)
+
+See [`QUANT_QUAL_APPS.md`](./QUANT_QUAL_APPS.md) for:
+- **Layer 1 built-in verification exporters:** `scripts/export_quant_bundle.py` (**Stata/SPSS/EViews/R/Jamovi/SmartPLS**) and `scripts/export_qual_bundle.py` (REFI-QDA `.qdpx`/`.qdc` for **NVivo/ATLAS.ti/MAXQDA/QualCoder/Dedoose**).
+- **Layer 2 optional live MCP bridges** (all verified MIT repos + honest commercial/`LGPL-3.0` licensing notes).

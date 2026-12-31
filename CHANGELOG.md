@@ -4,6 +4,19 @@ Semua perubahan nyata dicatat berdasarkan riwayat commit di repository `adamfadh
 
 ---
 
+## v1.9.0 (2026-12-31) - Quantitative & Qualitative App Bridges (Layer 1 Bundles + Layer 2 MCP Guide)
+
+Menambahkan jembatan verifikasi silang lintas aplikasi kuantitatif dan kualitatif sehingga mahasiswa tidak hanya menerima hasil Python, tetapi juga bisa mengecek langsung di aplikasi pilihannya.
+
+- **Layer 1: Exporter "Verify-Your-Own-App" bawaan (tanpa wajib MCP):**
+  - `scripts/export_quant_bundle.py` (MIT): ekspor paket siap buka untuk **Stata** (`data.dta` + `verify_stata.do`), **SPSS** (`data.sav` via opsional `pyreadstat` + `verify_spss.sps`), **EViews** (`data.xlsx` + `verify_eviews.prg`), **R / RStudio / Jamovi / JASP** (`data.csv` + `verify_r.R`), dan **SmartPLS** (`data_smartpls.csv` + `model_spec.md`).
+  - `scripts/export_qual_bundle.py` (MIT, 100% stdlib): ekspor standar terbuka **REFI-QDA** (`project.qdpx` + `codebook.qdc`) untuk **NVivo, ATLAS.ti, MAXQDA, dan QualCoder** (serta `coding_matrix.csv` untuk **Dedoose/Excel**) lengkap dengan validasi XML GUID, *offset* karakter `PlainTextSelection`, dan pelaporan kutipan yang tidak cocok.
+- **Layer 2: Panduan Live MCP & Deteksi Aplikasi Lokal:**
+  - `docs/QUANT_QUAL_APPS.md` memuat daftar repo MCP berlisensi **MIT** yang terverifikasi serta catatan jujur lisensi aplikasi komersial / `LGPL-3.0`.
+  - `scripts/setup_check.py` kini mendeteksi aplikasi kuantitatif/kualitatif desktop yang sudah terinstall dan status opsional `pyreadstat`.
+
+---
+
 ## v1.8.4 (2026-12-28) - Smart PDF Reader v2.0 (Automated Table QA & Page-Split Detection)
 
 Meningkatkan ketelitian ekstraksi tabel dari PDF dua kolom atau laporan keuangan dengan validasi otomatis sebelum masuk ke tahap penulisan.
